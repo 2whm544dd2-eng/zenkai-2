@@ -1,5 +1,169 @@
 # ZENKAI — build 78 (mise en ligne du 14/10/2026)
 
+## 19/11 (6) — Confidentialité, lisibilité, haut de Jour, « Plus tard », rappels (bêta sauf mention) — index.html, confidentialite.html, beta.html
+- Nouvelle page `confidentialite.html` (à mettre à la racine du site, à côté d'index.html) : ce qui reste sur le téléphone, ce qui part sur le serveur, qui y a accès, combien de temps, comment tout supprimer. Liens depuis l'Éveil (« En continuant, tu acceptes… »), l'écran du code, Réglages → Données et la page bêta. Contact à remplir (`ZK_CONTACT` dans index.html, `CONTACT` dans confidentialite.html).
+- Bouton « 💬 Un bug, une idée ? » (Réglages) : s'affiche dès que `ZK_CONTACT` est rempli ; il ouvre ton e-mail ou ton Instagram avec la version de l'app.
+- Lisibilité : plus aucun texte sous 12 px (avant : 60 à 82 % des textes de Jour, Quêtes, Succès, Journal). Seuls restent les « ? » ronds (11 px) et les chiffres des graphiques.
+- Haut de Jour : bandeau d'installation sur une ligne (« 📲 Installer l'app ») ; sur Android, l'installation se fait d'un geste ; ailleurs, la consigne s'ouvre au toucher. Il n'apparaît plus que sur Jour.
+- Pendant l'initiation, en-tête compact avec le prénom (la grande carte de rang revient après) : la carte d'initiation remonte d'environ 80 px.
+- Rappels : après la 1re action, une ligne « 🔔 Active les rappels » active les notifications d'un geste. ✕ = plus tard (revient 3 jours après), 2e ✕ = jamais.
+- Cartes d'objectif et de quête : « CT/MT » → « Court terme / Moyen terme », la lettre → « Diff. C » (difficulté, détail au survol).
+- Démarrage : « Plus tard » sur chaque formulaire d'objectif. L'objectif va dans une carte « À PRÉCISER » sur Jour (Compléter / ✕). Un formulaire fermé sans enregistrer y va aussi.
+- Après l'initiation : carte « QUÊTES BONUS » facultative (non-négociable de demain, 3 journées d'affilée, rappels, carte de chasseur), +10 XP chacune, masquable.
+- Focus : pendant une session, plus d'astuce, plus d'en-tête ni de bandeau, plus de « + » flottant : Pause et Arrêter restent au-dessus de la barre d'onglets.
+- Cibles tactiles : boutons d'icône, petits boutons, onglets et choix de Réglages à 40 px minimum ; cases, interrupteurs et « ? » avec une zone de toucher élargie.
+- Succès : 12 écussons, puis « Voir les N autres ».
+- Saisies : date d'examen passée → avertissement (2e « Enregistrer » pour garder) ; plus de 30 chapitres → message au lieu d'une coupe silencieuse ; cible 0 ou négative refusée avec message ; poids visé = poids actuel → « C'est ton poids actuel ».
+- Pour tous : « 2 / semaine »… (rythme sportif) n'ont plus le fond blanc du navigateur ; niveau et encouragements du Serment venant du serveur affichés comme nombres seulement ; compte à rebours « J-x » juste aussi la semaine du changement d'heure.
+
+## 19/11 (5) — 2e analyse : 8 jours d'affilée, petits écrans, annulations, suppression (bêta sauf mention) — index.html
+Un nouvel utilisateur suivi 8 jours (un jour sauté, l'app laissée ouverte à minuit), écrans de 360 px, toutes les façons de quitter le démarrage, liens d'invitation (Android, iPhone, Instagram), suppression d'un examen en cours. Corrigé :
+- Démarrage : toucher à côté le fermait, et il ne revenait jamais, même après rechargement (aucun module, aucun objectif). Il ne se ferme plus par erreur, et s'il a été interrompu il revient à la prochaine ouverture.
+- Démarrage : annuler un formulaire d'objectif passe à l'objectif suivant (avant : les suivants étaient perdus).
+- App restée ouverte à minuit (pour tous) : le jour change tout seul dans la minute (avant : « +53 XP auj. » et « Journée tenue » de la veille restaient affichés, et les actions après minuit comptaient pour la veille, tant que l'app n'était pas masquée puis rouverte). Le bilan de la semaine s'ouvre aussi dans ce cas le lundi.
+- Bilan de la semaine : « journées tenues » compte les jours depuis ton arrivée (avant : « 2/7 » pour quelqu'un arrivé le jeudi).
+- Sécurité des données (pour tous) : si la sauvegarde principale est introuvable au démarrage alors que des sauvegardes automatiques existent, l'app reprend la plus récente au lieu de repartir de zéro.
+- Petits écrans : les boutons de la fenêtre « Un module pour toi ? » ne débordent plus (« L'activer » en grand, puis « Pas pour moi » / « Plus tard ») ; boutons du Focus sur deux lignes si besoin ; Nutrition : « Calories » et « objectif ? » ne se chevauchent plus.
+- « 1 séances », « 1 livres », « 1 jours » → « 1 séance », « 1 livre », « 1 jour ».
+
+## 19/11 (4) — Audit complet : même genre de problèmes cherchés partout (bêta) — index.html
+Les 6 parcours du démarrage rejoués de bout en bout (examens, sport, journées, lecture, manger, projet, et sport + manger), et chaque quête d'initiation ouverte comme depuis la carte. Corrigé :
+- Journée tenue : faire avancer un objectif à la main (compteur +, palier coché, pesée) compte aussi comme une action (une par objectif). La fenêtre « Journée tenue » liste tout ce qui compte.
+- Quêtes d'initiation qui menaient au mauvais endroit : « Atteins ton objectif d'eau » ouvrait Quêtes, où l'eau n'est pas (maintenant : la carte Hydratation de Jour s'affiche et brille) ; « Ajoute ton premier examen » ouvrait la liste de tous les types (maintenant : le formulaire Examen) ; « Fais ta première action » ne faisait rien (maintenant : la prochaine quête brille).
+- Projet en étapes : une étape tapée sans toucher « + » est gardée à l'enregistrement (avant : « Ajoute au moins un palier » et l'objectif n'était pas créé). Consigne claire dans le formulaire du démarrage ; « Aucune sous-tâche » devient « Aucun palier pour l'instant : écris une étape, puis + ».
+- Les objectifs du démarrage prennent la compétence de la réponse (lecture → Apprentissage, manger → Nutrition, journées → Discipline) ; avant, ils allaient tous sur Focus.
+- « Perdre 5 kg » au démarrage : en tapant ton poids actuel, la cible se calcule seule (84 → 79).
+- Paliers entiers pour les livres et les jours de protéines (avant : « Prochain palier : 2,5 jours »).
+- Premier jour : l'eau affiche « Objectif du jour : 3000 ml » au lieu de « En retard de 1950 ml » à quelqu'un qui vient d'arriver.
+- Suggestions qui doublaient une quête d'initiation : lecture → « Lire 5 pages maintenant » (au lieu de « Choisir mon livre », déjà demandé par « Ajoute le livre que tu lis ») ; manger → « Une portion de protéines à chaque repas » et « Faire ma liste de courses » (au lieu de « Noter mon repas », déjà une quête).
+- Analyse du joueur (Succès) : « — » tant qu'il n'y a rien à mesurer (avant : « 100 % » de complétion et « Focus » catégorie la plus productive à 0 XP).
+
+## 19/11 (3) — Lecture, journée tenue, nutrition, séance, compétences (bêta) — index.html
+- Lecture : bouton « ▶ Je commence à lire · 25 min » sur le livre pas encore commencé, et « Lire 25 min » dans sa fiche, même pendant l'initiation (avant : aucun bouton tant que le Focus était fermé). Commencer à lire ouvre le Focus pour le livre. Sans module Focus : « 📖 Je commence à lire ».
+- Journée tenue : avoir lu aujourd'hui (pages ou session de lecture), chaque livre fini et chaque repas noté comptent comme des actions (avant : finir un livre ne comptait pas). La quête « Tiens ta première journée » affiche « 1 sur 2 actions aujourd'hui » et ce qui compte.
+- Nutrition : « Estimer » devient « ✓ J'ai mangé » (et « ✓ J'ai mangé ça » après avoir choisi la taille du repas) ; le repas noté s'appelle « Mangé · repas normal · ~25 g de protéines ». Dans Jour : « ✓ J'ai mangé (dîner) ».
+- Nouvel objectif « 🍗 Protéines » : il avance chaque jour où l'objectif de protéines est atteint. Conseillé au démarrage pour « Mieux manger » (ou un texte avec « manger », « repas »…). Le créer allume Nutrition.
+- Première séance en deux touches : type + durée, « ✓ Séance faite » ; « Détailler les exercices » ouvre le formulaire complet.
+- Stats : « Tes compétences » en liste, avec le rang, le niveau, l'XP jusqu'au niveau suivant, l'XP gagnée aujourd'hui et ce qui fait monter chaque compétence (d'après tes réglages).
+
+## 19/11 (2) — Objectif « Livres lus » relié à Lecture (bêta) — index.html
+- Nouveau type d'objectif « 📖 Livres lus » : il avance tout seul à chaque livre marqué « fini » dans Lecture (comptés à partir de la création de l'objectif). Exemples : « Lire 12 livres cette année », « Finir 1 livre ce mois ».
+- Démarrage : avec « Lire plus », ou si l'objectif contient « livre », c'est ce type qui est conseillé ; la cible est tirée du texte (« Lire 12 livres » → 12).
+- Créer un objectif « Livres lus » allume le module Lecture s'il était éteint (sinon rien ne le ferait avancer).
+- Source aussi disponible dans le formulaire : « Livres finis (module Lecture) ».
+
+## 19/11 — Retours sur la simulation d'un nouvel utilisateur (bêta) — index.html
+Parcours rejoué avec de vrais touchers (Android, serveur simulé) : un étudiant « Examens + Sport », puis « Passer » à l'Éveil et « Passer » au démarrage. Corrigé :
+- Le prénom tapé à l'Éveil s'affiche dans l'en-tête, dans tous les thèmes (avant : « Chasseur » écrit en dur).
+- « Passer » à l'Éveil ne saute que le prénom : la suite est la même qu'avec « Accepter » (avant : ancien accueil, sans initiation ni bêta). « J'ai déjà un compte » ne change pas.
+- Démarrage : un objectif par réponse, deux au plus (« Ton objectif 1 sur 2 », « 2 sur 2 » avec « Pas d'objectif pour ça »). Le type conseillé suit la réponse en cours : examens → Examen, sport → Régularité au sport, lire → Compter.
+- Examens : « Un examen = une matière, avec sa date » ; si la personne écrit « session », « semestre », « examens »…, l'avertissement passe en orange et demande une seule matière. Après chaque examen enregistré : « ✓ Examen ajouté · Tu as d'autres examens ? » avec « + Une autre matière » ou « C'est tout ». Le formulaire rappelle de ne mettre que les chapitres de cette matière.
+- Étape « Ton premier pas » : ce qu'est une habitude (routine, série de jours) et une quête (une fois) est expliqué ; suggestions tirées des deux objectifs (3 au plus). Lecture : « Lire 20 min chaque soir ». Objectif « Lire 12 livres » : unité « livres » et cible 12 déjà remplies.
+- Les bandeaux (« Ta route est tracée », « Succès débloqué », quêtes d'initiation) attendent la fin des formulaires du démarrage au lieu de les recouvrir ; la fiche de l'examen ne s'ouvre plus d'office pendant le démarrage.
+- Un seul compteur partout : « DÉBLOCAGES 0/3 », puis « 2/3 »… (carte, fenêtre, feuille de route). Plus de « Étape 1 sur 3 » qui saute à « 3 sur 3 », ni de « Dernière étape » à l'arrivée.
+- Ce qui s'ouvre en même temps est annoncé dans une seule fenêtre (« SESSION DE FOCUS + AGENDA »). Seules les conditions qui restent sont écrites (plus de « crée ton premier objectif » quand il existe).
+- Focus, 1re visite : « Comment ça marche » (session, pause, ce que ça compte) et le jeu expliqué (ombres, armée, boss de la semaine), avec le choix « ⏱ Pomodoro classique » ou « ⚔ Le jeu ». Changeable à tout moment : ⚙ du Focus → Armée des ombres. Le boss n'ouvre plus sa propre fenêtre par-dessus.
+- Plus de doublons sur Jour : l'étape d'examen n'est plus répétée sous l'objectif quand « Révisions » l'affiche ; la 1re action n'est plus aussi en « Prochaine quête » quand la carte d'initiation l'affiche.
+- Plan de révision : le jour où il est créé ne compte plus comme un jour raté (avant : « 1 jour sans révision » dès le jour 2).
+- « 0/5 j de révision » devient « 0/5 jours révisés pour l'XP complète ».
+- Nouveau : à partir du 2e jour, au plus un jour sur deux, une fenêtre propose un module encore éteint (sport, lecture, nutrition, eau) avec une image : « L'activer », « Plus tard » (revient dans 7 jours) ou « Pas pour moi » (plus jamais).
+
+## 18/11 (7) — Relecture complète de l'initiation (bêta) — index.html, beta.html
+Parcours rejoué de bout en bout avec des comptes neufs (examens + sport ; lire ; journées). Corrigé :
+- La fenêtre « ⚡ Débloqué » annonce l'onglet qui vient vraiment de s'ouvrir (avant : « Session de focus débloquée » alors que c'était l'Agenda). Une fenêtre à la fois, dans l'ordre ; si deux onglets s'ouvrent ensemble : « Et agenda s'ouvre aussi : c'est la fenêtre suivante ». Numéro juste (« 1 sur 3 »).
+- Ordre garanti : l'Agenda attend que le Focus soit ouvert (le plan de révision lance des sessions de focus).
+- La carte du plan de révision n'apparaît dans Jour qu'une fois l'Agenda ouvert (avant : « ▶ Lancer » menait à un Focus encore fermé).
+- « Ta première action aujourd'hui » du démarrage devient la prochaine quête du jour (« PROCHAINE QUÊTE · TA PREMIÈRE ACTION ») ; avant, l'app affichait « Tout est fait » alors qu'elle n'était pas faite.
+- Carte d'initiation : « Fais ta première action — « Ouvrir mon cours » » avec un bouton ✓ pour la cocher.
+- La quête qui ouvre un onglet rapporte bien ses +10 XP, et le bandeau dit « Fais ta première action » (avant : « Valide ta première routine » même pour une quête).
+- Bouton « Continuer » grisé tant qu'aucune réponse n'est cochée.
+- beta.html : « Tes premiers pas » suit le nouveau démarrage (plusieurs choix ; Agenda par focus ou par examen).
+
+## 18/11 (6) — Démarrage guidé : ce qui est conseillé est mis en avant (bêta) — index.html
+- Type d'objectif conseillé, surligné en doré « ★ conseillé », d'après ce que la personne écrit (« être régulier au sport » → Régularité au sport, « perdre 5 kg » → Poids, « courir un semi » → Course, « lire 12 livres » → Compter, « réussir mes partiels » → Examen, « lancer mon site » → Projet en étapes) ; sinon d'après ses réponses. Il est présélectionné ; si elle choisit autre chose, un rappel « ★ Conseillé pour toi » reste affiché.
+- « Tu veux aussi suivre ? » : les modules conseillés selon l'objectif sont surlignés (poids → Sport, Eau, Nutrition ; sport → Eau ; lecture → Lecture…). Rien n'est coché d'office.
+- Écran « Ton premier pas » : une habitude et une première action proposées selon le type d'objectif (la première « ★ conseillé ») ; un toucher remplit le champ.
+
+## 18/11 (5) — Démarrage guidé : le type d'objectif est choisi (bêta) — index.html
+- Écran « Ton objectif » : « Quel genre d'objectif ? » avec les types proposés selon tes réponses (examens → Examen ; sport → Régularité, Force, Course, Poids ; lire → Habitude, Compter ; manger → Poids, Habitude ; projet → Projet en étapes, Heures de travail), « ✅ Simple (réussi ou pas) » et « ➕ Autre ».
+- Objectif typé : après « C'est parti », le vrai formulaire de l'objectif s'ouvre avec le bon type et ton nom déjà rempli (« Dernière étape : précise ta cible et ta date »). Plus d'objectif « oui / non » à court terme créé par défaut.
+- Objectif simple : « Pour quand ? » (ce mois-ci, dans 3 mois, cette année, pas de date) ; l'horizon (court, moyen, long) suit la date.
+
+## 18/11 (4) — Initiation selon tes réponses, plusieurs choix au début (bêta) — index.html
+- Démarrage guidé, écran 1 : plusieurs réponses possibles (cases à cocher + « Continuer »). Les modules de toutes les réponses sont allumés ; « Tu veux aussi suivre ? » ne repropose pas ceux déjà inclus.
+- Les réponses sont gardées (`settings.zjPaths`) et la carte d'initiation affiche « TON PARCOURS : … ».
+- Les quêtes d'initiation suivent les réponses : examens → « Ajoute ton premier examen », sport → « Enregistre ta première séance », lire → « Ajoute le livre que tu lis », mieux manger → « Note ton premier repas » et l'eau, projet → « Fais avancer un objectif », journées → « Choisis un non-négociable ». Puis celles des modules allumés. La carte en montre 3 à la fois.
+- Pour un étudiant (réponse « examens »), l'Agenda s'ouvre avec son premier examen (au lieu d'une session de focus).
+- Nouvelles quêtes : « Ajoute ton premier examen » et « Note ton premier repas » (+10 XP chacune).
+
+## 18/11 (3) — Questions du début et compteur de l'initiation (bêta) — index.html
+- Compteur : seules les étapes à débloquer comptent (Focus, Agenda, Stats). Un compte neuf démarre à « ÉTAPE 1 SUR 3 » (avant : « 2 sur 4 », Jour et Quêtes comptés comme une étape). Une seule étape : « DERNIÈRE ÉTAPE ».
+- Démarrage guidé : deux nouveaux choix, « 📖 Lire plus » (modules Lecture et Focus) et « 🍽 Mieux manger » (Nutrition et Eau).
+- Écran « Ton objectif » : question facultative « Tu veux aussi suivre ? » (Sport, Lecture, Eau, Nutrition, Focus) ; les modules cochés sont allumés dès le début.
+- Nouvelle quête d'initiation quand la Lecture est allumée : « Ajoute le livre que tu lis » (+10 XP).
+
+## 18/11 (2) — Initiation : chaque onglet se débloque par ses quêtes (bêta) — index.html, beta.html
+- Jour et Quêtes sont ouverts dès le début (avant : Quêtes fermé le premier jour, impossible de faire la quête demandée).
+- Les autres onglets s'ouvrent par des quêtes, plus par des jours tenus : Focus = valider sa première action (routine OU quête) ; Agenda = terminer une session de focus ; Stats, Succès, Journal = tenir une journée et créer un objectif. Ouverture le jour même.
+- Toucher un onglet verrouillé ouvre sa fiche : à quoi il sert, les quêtes pour l'ouvrir (« Montre-moi »), et « Débloquer maintenant ».
+- Carte « [ SYSTÈME ] · INITIATION · ÉTAPE x SUR y » : prochain déblocage et ses quêtes ; lien « ⚙ Choisir mes modules (sport, lecture, nutrition…) ». Les étapes d'un module éteint (Focus, Agenda) sont sautées.
+- Démarrage guidé « Réussir mes examens » : le module Agenda est allumé aussi (le plan de révision y vit).
+- beta.html : la section « Tes 7 premiers jours » devient « Tes premiers pas : chaque onglet s'ouvre par une quête ».
+- Module Prière : inchangé, éteint pour tout le monde ; l'interrupteur n'existe que sur un appareil admin.
+
+## 18/11 (1) — Page bêta + nouveaux comptes en bêta avec le parcours des 7 jours — beta.html, index.html
+- Nouveau fichier `beta.html` (à la racine du dépôt) : page pour recruter les testeurs (pour qui, captures réelles de l'app, les 7 premiers jours, déroulé de la bêta, formulaire, installation iPhone / Android, questions). Aucun prix, aucune promesse.
+- Formulaire « beta » géré par Netlify Forms (prénom, contact, les 3 questions, téléphone). À activer une fois : Netlify → Site → Forms → « Enable form detection », puis redéployer. Réponses visibles dans Netlify → Forms.
+- Formulaire : question facultative « Si ZENKAI t'aide, je peux raconter ton histoire ? » (non / oui sans mon nom / oui avec mon prénom), accord redemandé avant toute publication.
+- index.html : l'essai du parcours sur un compte existant (Réglages → Synchro → Admin → 🧭) montre aussi les quêtes d'initiation ; l'initiation d'origine est remise à la fin de l'essai.
+- index.html : `ZK_NEW_BETA = true`. Un NOUVEAU compte (Éveil terminé, 0 XP) démarre en bêta, donc avec le parcours des 7 jours et l'initiation fusionnée. Les comptes existants ne changent pas. Un lien avec `?beta=0` garde l'ancienne app. Retour arrière : mettre `ZK_NEW_BETA = false`.
+
+## 17/11 (8) — Plan de révision : « Mon rythme », jour de rattrapage, marge, taille des chapitres (bêta) — index.html
+- Nouvelle fenêtre « ⚙ Mon rythme » (bouton dans le plan) : chaque jour de la semaine en Normal / Léger (la moitié du maximum) / Off ; jour de rattrapage au choix (dimanche par défaut, ou aucun) ; maximum d'étapes par jour ; marge avant l'examen (courte, normale, longue) ; dates off (voyage, stage…).
+- Jour de rattrapage : rien n'y est prévu d'avance. Les jours ratés depuis le dernier rattrapage y sont reportés, au lieu de charger les autres jours. À jour : « Rattrapage · tu es à jour ».
+- Marge : le programme finit avant l'examen, environ 15 % du délai (3 à 7 jours en normale, 2 à 4 en courte, 4 à 10 en longue). Ces jours servent aux reprises et au rattrapage. Avant : 3 jours fixes.
+- Taille des chapitres : bouton P / M / G sur chaque chapitre de la fiche de l'examen. Une étape d'un petit chapitre compte une demi-étape dans la journée, d'un gros une étape et demie.
+- Rythme réel et date « prêt le » : calculés sur tes jours de travail prévus seulement (un jour off ne te met pas en retard).
+- Le planning jour par jour affiche « Jour off », « Date off », « Rattrapage : seulement si tu as pris du retard ». Explications « Comment c'est calculé ? » mises à jour.
+
+## 17/11 (7) — Plan de révision : reprises plus tôt, relecture explicite (bêta) — index.html
+- La reprise d'un point de théorie arrive 1 à 3 jours après « Comprendre » (avant : 20 % du délai avant l'examen, soit 10 jours pour un examen à 50 jours, d'où des journées de « comprendre » seulement).
+- L'étape 2 de la théorie s'appelle « Réexpliquer, puis relire » : réexpliquer de mémoire, puis relire le cours et corriger d'une autre couleur.
+- « Comprendre » annonce la relecture à l'étape suivante. Explication « Comment c'est calculé ? » mise à jour.
+
+## 17/11 (6) — Plan de révision : chaque étape lancée a sa quête (bêta) — index.html
+- Lancer une étape du plan en pomodoro crée sa quête (« Théorie 1 · comprendre »), liée à la session comme une quête normale : elle s'affiche dans « Quête en cours » et dans Quêtes.
+- Fin de session : « Quête validée » donne l'XP de la quête et coche l'étape ; « Pas encore » garde la même quête pour la session suivante (pas de doublon).
+- Cocher l'étape à la main (carte du Jour, « C'est fait ») valide aussi sa quête ; cocher la quête dans Quêtes fait aussi avancer l'étape.
+- Une quête du plan dont l'étape a été franchie autrement (fiche de l'examen) disparaît toute seule.
+
+## 17/11 (5) — Bug : quête liée restée accrochée à la révision espacée — index.html
+- « Réviser » (révision espacée) gardait la quête liée de la session précédente : maths faites hier → maths encore liée à la révision de chimie aujourd'hui. La quête est maintenant détachée, la session porte seulement le chapitre révisé.
+
+## 17/11 (4) — Parcours des 7 jours et initiation fusionnés (bêta) — index.html
+- Un seul accueil pour un nouveau compte : pendant le parcours, les quêtes d'initiation apparaissent dans la carte « JOUR X SUR 7 », le jour où ce qu'elles demandent est ouvert (J1 : première routine ou quête, journée tenue ; J2 : premier objectif, non-négociable ; J3 : un pomodoro ; J4 : eau, séance ; J5 : semaine type ; J6 : faire avancer un objectif ; J7 : rappels, carte de chasseur).
+- Plus d'étapes « Éveil / Discipline / Chasseur » en parallèle ni de bandeau « étape terminée » pendant le parcours. +10 XP par quête comme avant.
+- Jour 7 atteint : le parcours et l'initiation se terminent ensemble (« INITIATION TERMINÉE », +30 XP).
+- « Tout ouvrir maintenant » : l'initiation classique reprend là où elle en était, avec les quêtes déjà faites.
+- Les astuces d'onglet ne répètent plus ce que la fenêtre « Débloqué » vient d'expliquer.
+
+## 17/11 (3) — Révision espacée chapitre par chapitre (bêta) — index.html
+- Bouton 🔁 sur chaque chapitre de la fiche d'un examen : allumé, le chapitre peut être révisé en espacé (« 📄 Réviser » apparaît) ; éteint, rien.
+- L'interrupteur de la matière allume ou éteint tous ses chapitres d'un coup et indique « 2/3 chapitres ».
+- « CHOISIR LES MATIÈRES » (Agenda → Mes révisions) montre aussi les chapitres de chaque matière à toucher un par un.
+- La question « quel chapitre ? », « Mes révisions », « À revoir aujourd'hui » et le choix dans Focus ne montrent que les chapitres choisis.
+
+## 17/11 (2) — Révision espacée au choix, matière par matière (bêta) — index.html
+- La révision espacée s'active pour chaque examen, éteinte par défaut : interrupteur « 🔁 Révision espacée » en bas de la fiche de l'examen, et « CHOISIR LES MATIÈRES » dans Agenda → Mes révisions.
+- Matière éteinte : pas de « 📄 Réviser » sur ses chapitres, pas de bouton dans Focus, pas de question « quel chapitre ? », ses chapitres n'apparaissent ni dans « Mes révisions » ni dans « À revoir aujourd'hui ».
+- Les chapitres déjà planifiés sont gardés (cachés) et reviennent si on rallume la matière.
+- Le plan de révision garde sa feuille blanche pour les reprises de théorie, mais ne planifie rien dans la révision espacée pour une matière éteinte.
+
+## 17/11 (1) — Questions de fin de session (bêta pour le point 2 et 3) — index.html
+- Quête reliée au Pomodoro : « c'est fini ? » revient à chaque session tant que la quête n'est pas validée (avant : plus de question après un « Pas encore »).
+- « Tu as bossé sur quel chapitre ? » n'apparaît plus quand l'examen est déjà dans le plan de révision (le plan gère lui-même les reprises). Elle reste pour un examen sans date.
+- Carte « À revoir aujourd'hui » dans Jour : un ✕ pour retirer une révision planifiée (comme dans Agenda → Mes révisions).
+
 ## 16/11 (10) — Agenda plus clair : planning jour par jour, fiche d'étape, un seul calendrier (bêta) — index.html
 - « Ma journée » revient en haut d'Agenda ; le plan de révision passe dessous.
 - Le plan montre ce que tu fais jour par jour, avec le nom de chaque étape (7 jours, puis « Voir tout le plan » jusqu'au dernier examen). La bande de chiffres est retirée.

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZENKAI — Confidentialité</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#030509; --panel:#0b1424; --line:#22334c; --glow:#2fb8ff; --cyan:#22e5ff; --gold:#ffc94d; --text:#e6eefb; --dim:#8a9bba;}
+*{box-sizing:border-box;}
+body{margin:0; background:radial-gradient(1200px 600px at 50% -200px, rgba(47,184,255,.14), transparent 70%), var(--bg); color:var(--text); font:16px/1.6 Inter, system-ui, -apple-system, Segoe UI, sans-serif; -webkit-font-smoothing:antialiased;}
+a{color:var(--cyan);}
+.wrap{max-width:760px; margin:0 auto; padding:0 20px 60px;}
+header{display:flex; align-items:center; gap:12px; padding:20px 0 6px;}
+header b{font:700 22px system-ui, sans-serif; letter-spacing:.14em;}
+header a{margin-left:auto; font-size:14px;}
+h1{font-size:34px; line-height:1.15; margin:22px 0 6px;}
+h2{font-size:20px; margin:34px 0 10px;}
+.date{color:var(--dim); font-size:14px;}
+.card{background:linear-gradient(180deg, rgba(11,20,36,.95), rgba(7,12,22,.95)); border:1px solid var(--line); border-radius:16px; padding:16px 18px; margin:14px 0;}
+.card.key{border-color:rgba(47,184,255,.55);}
+ul{padding-left:20px; margin:8px 0;} li{margin:6px 0;}
+.dim{color:var(--dim);}
+table{width:100%; border-collapse:collapse; font-size:15px;}
+td{border-top:1px solid var(--line); padding:10px 6px; vertical-align:top;}
+td:first-child{width:38%; font-weight:600;}
+.todo{color:var(--gold);}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><b>ZENKAI</b><a href="/">← Retour à l'app</a></header>
+<h1>Confidentialité</h1>
+<div class="date">Mise à jour : 19 novembre 2026 · bêta fermée</div>
+
+<div class="card key">
+<b>En bref</b>
+<ul>
+<li>Tes données servent à une seule chose : faire marcher l'app et la retrouver sur tes autres appareils.</li>
+<li>Aucune pub, aucune revente, aucun outil de suivi ou de statistiques d'audience.</li>
+<li>Tu peux tout effacer toi-même dans l'app, ou me demander de le faire.</li>
+</ul>
+</div>
+
+<h2>Qui s'en occupe</h2>
+<p><span id="who">Moustapha, étudiant et créateur de ZENKAI</span>. Contact : <span id="contact" class="todo">(à compléter)</span>.</p>
+
+<h2>Ce qui reste sur ton téléphone</h2>
+<p>Tout ce que tu fais dans l'app est d'abord enregistré dans ton navigateur (stockage local), avec des sauvegardes automatiques sur le même appareil. Ça ne quitte pas ton téléphone, sauf dans les cas ci-dessous.</p>
+
+<h2>Ce qui part sur le serveur, et pourquoi</h2>
+<table>
+<tr><td>Ton code d'accès, un identifiant d'appareil et le type d'appareil (ex. « Android · Chrome »)</td><td>Vérifier que tu fais partie de la bêta, et savoir combien d'appareils utilisent ton code.</td></tr>
+<tr><td>Une copie de ta progression</td><td>La synchro entre tes appareils et la récupération si tu changes de téléphone. Elle contient ce que tu as mis dans l'app : prénom, routines, quêtes, objectifs, examens, plan de révision, séances, livres, sessions de focus, journées, bilans du soir, eau, et, seulement si tu utilises ces modules, tes repas, ton poids et tes prières.</td></tr>
+<tr><td>Ton abonnement aux notifications et les noms de tes rappels</td><td>T'envoyer les rappels même quand l'app est fermée (seulement si tu as accepté les notifications).</td></tr>
+<tr><td>Ton pseudo, ta phrase, ton rang, ton niveau et tes journées tenues de la semaine</td><td>Le Serment, seulement si tu en prêtes un. Ces informations sont visibles par les autres membres de la bêta.</td></tr>
+<tr><td>Tes réponses au formulaire de la page bêta</td><td>Choisir les testeurs et te recontacter.</td></tr>
+</table>
+
+<h2>Données sensibles</h2>
+<p>Le poids et les repas peuvent être des données de santé, et le module Prière peut révéler une religion. Ils ne sont enregistrés que si tu actives ces modules et que tu les remplis toi-même. Tu peux éteindre un module à tout moment (Réglages ⚙ → Gameplay) et effacer ce que tu y as noté. En les utilisant, tu acceptes qu'ils fassent partie de la copie synchronisée décrite plus haut.</p>
+
+<h2>Qui y a accès</h2>
+<ul>
+<li>Toi, depuis tes appareils.</li>
+<li>Moi, en tant qu'administrateur de l'app : la liste des codes et des appareils, et techniquement le stockage du serveur. Je ne consulte pas le contenu de ta progression, sauf si tu me demandes de l'aide.</li>
+<li>Les autres membres voient seulement ce que tu publies dans le Serment.</li>
+</ul>
+
+<h2>Prestataires</h2>
+<ul>
+<li><b>Netlify, Inc.</b> (États-Unis) héberge l'app, les fonctions du serveur, le stockage et le formulaire de la bêta. Tes données peuvent donc être stockées hors de l'Union européenne.</li>
+<li><b>Google Fonts</b> : l'app charge ses polices chez Google, ce qui transmet ton adresse IP à Google au chargement.</li>
+</ul>
+
+<h2>Combien de temps</h2>
+<p>Tant que ton compte est actif. À la fin de la bêta, ou sur simple demande, ta copie et ton code sont supprimés.</p>
+
+<h2>Tes droits</h2>
+<ul>
+<li><b>Voir et récupérer tes données</b> : Réglages ⚙ → Données → « Exporter » (un fichier que tu gardes).</li>
+<li><b>Tout effacer</b> : Réglages ⚙ → Données → « Réinitialiser tout » → « Tout effacer, en ligne compris ». Ta copie en ligne est remplacée par un compte vide. Pour supprimer aussi ton code, ton abonnement aux notifications et ton Serment, écris-moi.</li>
+<li><b>Corriger ou retirer ton accord</b> à tout moment, en m'écrivant.</li>
+<li><b>Te plaindre</b> si tu penses que tes données sont mal traitées : en Belgique, l'Autorité de protection des données (autoriteprotectiondonnees.be) ; en France, la CNIL (cnil.fr).</li>
+</ul>
+</div>
+<script>
+// À remplir (même contact que la page bêta) : ton Instagram ou ton e-mail
+var CONTACT = '';
+if(CONTACT){ var c = document.getElementById('contact'); c.textContent = CONTACT; c.className = ''; }
+</script>
+</body>
+</html>
