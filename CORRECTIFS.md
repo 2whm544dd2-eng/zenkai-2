@@ -1,5 +1,13 @@
 # ZENKAI — build 78 (mise en ligne du 14/10/2026)
 
+## 28/11 (6) — Pénalités sans dette, compétences, blocus réorganisable, Pomodoro — index.html
+- Pénalités (TOUS les styles) : une pénalité s'arrête à 0 (ex. 0 / 120), elle ne crée plus de dette. Avant, la dette (eau ratée → Nutrition, chaque nuit) absorbait les gains suivants : « +60 aujourd'hui » mais la barre restait à 0. Les dettes déjà accumulées sont effacées une fois au chargement (`settings.noPenaltyDebt`). Décocher une action après un passage de niveau garde sa dette (sinon cocher/décocher = XP infinie) ; Stats l'affiche en Monarque.
+- Compétences (tous les styles) : « Monte avec » cite aussi « hydratation » (l'eau donne de l'XP à sa compétence, Nutrition par défaut, mais ce n'était écrit nulle part).
+- Agenda (Monarque) : les étapes du blocus du jour sont réparties sur TOUTES les plages « Étude » du jour (au prorata de la durée, matières groupées), plus seulement la 1re. Toucher une plage → « Étapes du blocus de ce créneau » : ✕ pour en retirer une, « + Mettre une étape du blocus ici… » pour en mettre une (sur n'importe quelle plage, même Travail). Gardé par jour (`schedule.zpPin`).
+- Score du jour : anneau sans carré (la lueur était un filtre CSS sur le cercle SVG, rendu en carré sur iPhone → posée sur le SVG entier ; même correction pour l'anneau Nutrition et le radar des stats).
+- Pomodoro (Monarque) : quand la quête choisie (liée, ou tapée dans « Cette session, je vais… ») est liée à un examen, l'examen se coche tout seul ; si elle n'a pas d'examen (ex. travail), le menu « Pour un examen ? » disparaît.
+- À vérifier : Stats > Nutrition (plus de blocage) ; Agenda avec 2 plages Étude, puis toucher une plage et déplacer une étape ; Focus : taper une quête de révision puis une quête de travail ; carte du score sur iPhone.
+
 ## 28/11 (5) — Score de productivité et blocus dans l'Agenda (Monarque) — index.html
 - Score du jour (0 à 100) : routines du jour 30 · minutes de focus / objectif 25 · quêtes du jour 20 · étapes du blocus 15 · journée tenue 10. Ce qui n'est pas prévu ce jour-là ne compte pas (poids retiré, le reste ramené sur 100). Il remplace la carte « Tout est fait » sur Jour, avec le détail par ligne et « reste : … ». « Tout est fait. » seulement si tout est à 100 %.
 - Progrès > Stats : « Score des 7 derniers jours » (barres + moyenne). Historique dans `stats.zmScores` (60 jours).

@@ -3297,8 +3297,9 @@ body.zm2 .zk-rk{background:
 body.zm2 .zk-rk-t{font-family:'Cinzel', serif; letter-spacing:1px;}
 /* Radar des stats : grille violette, zone remplie violet → points verts, libellés lisibles */
 body.zm2 .panel svg polygon[stroke="#1b2942"], body.zm2 .panel svg line[stroke="#1b2942"]{stroke:rgba(167,139,250,.20);}
-body.zm2 .panel svg polygon[style*="drop-shadow"]{fill:rgba(139,92,246,.28); stroke:#a78bfa; stroke-width:1.5; filter:drop-shadow(0 0 10px rgba(139,92,246,.75)) !important;}
-body.zm2 .panel svg circle[fill="#22e5ff"]{fill:#6ee7b7; filter:drop-shadow(0 0 4px rgba(52,211,153,.9));}
+body.zm2 .panel svg polygon[style*="drop-shadow"]{fill:rgba(139,92,246,.28); stroke:#a78bfa; stroke-width:1.5; filter:none !important;}
+body.zm2 .panel svg:has(polygon[style*="drop-shadow"]){filter:drop-shadow(0 0 8px rgba(139,92,246,.45));}
+body.zm2 .panel svg circle[fill="#22e5ff"]{fill:#6ee7b7;}
 body.zm2 .panel svg text[fill="#8fa3c4"]{fill:#cfc8ea; font-family:'Sora', sans-serif; font-size:11px; font-weight:600; letter-spacing:.5px;}
 body.zm2 .panel svg text[fill="#22e5ff"]{fill:#6ee7b7; font-family:'Sora', sans-serif; font-size:11px;}
 body.zm2 .rank-seg{height:6px;}
@@ -3375,7 +3376,7 @@ body.zm2 #app .today-card:has(.nu-hero){margin:12px -4px; padding:16px 14px 14px
   box-shadow:inset 0 1px 0 rgba(255,220,200,.08), 0 18px 40px -26px rgba(255,110,60,.55);}
 body.zm2 .today-card:has(.nu-hero) .today-card-title{color:#ffd2bd;}
 body.zm2 .today-card:has(.nu-hero) .today-card-title::before, body.zm2 .modal:has(.nu-sum) .nu-sec::before{background:linear-gradient(180deg,#ffb08f,#f59e0b);}
-body.zm2 .nu-ring circle[stroke="#ff8a5c"]{stroke:#ff9d72; filter:drop-shadow(0 0 6px rgba(255,138,92,.9));}
+body.zm2 .nu-ring circle[stroke="#ff8a5c"]{stroke:#ff9d72;} body.zm2 .nu-ring svg{filter:drop-shadow(0 0 6px rgba(255,138,92,.6));}
 body.zm2 .nu-ring circle[stroke="rgba(255,255,255,.08)"]{stroke:rgba(255,170,120,.14);}
 body.zm2 .nu-ring b{color:#fff; text-shadow:0 0 14px rgba(255,138,92,.7);}
 body.zm2 .nu-hero-r > span{color:#ffb08f; font-weight:700; letter-spacing:1.5px;}
@@ -3461,7 +3462,8 @@ body.zm2 .today-card .zp-row{background:rgba(0,0,0,.18) !important;}
 body.zm2 .zk-allset.zm-score{text-align:left; padding:16px;}
 .zs-top{display:flex; align-items:center; gap:16px;}
 .zs-ring{position:relative; width:84px; height:84px; flex:none;} .zs-ring svg{position:absolute; inset:0; width:100%; height:100%;}
-.zs-bg{fill:none; stroke:rgba(255,255,255,.07); stroke-width:7;} .zs-fg{fill:none; stroke:url(#zsGrad); stroke-width:7; stroke-linecap:round; filter:drop-shadow(0 0 6px rgba(139,92,246,.6)); transition:stroke-dashoffset .9s ease;}
+.zs-bg{fill:none; stroke:rgba(255,255,255,.07); stroke-width:7;} .zs-fg{fill:none; stroke:url(#zsGrad); stroke-width:7; stroke-linecap:round; transition:stroke-dashoffset .9s ease;}
+.zs-ring svg{overflow:visible; filter:drop-shadow(0 0 6px rgba(139,92,246,.55));}   /* lueur sur le SVG entier : un filtre CSS sur un <circle> s'affiche en carré sur iPhone */
 .zs-ring > div{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1;}
 .zs-ring b{font-size:26px; font-weight:700; color:#fff; font-variant-numeric:tabular-nums;} .zs-ring span{font-size:10.5px; color:var(--text-faint); margin-top:2px;}
 .zs-txt{min-width:0;} body.zm2 .zm-score .zk-allset-t{font-size:20px;} body.zm2 .zm-score .zs-txt .zk-allset-s{margin-top:4px;}
@@ -3480,6 +3482,7 @@ body.zm2 .zm-score .btn{width:100%;}
 /* Agenda : le blocus dans la plage « Étude » */
 .sb-zp{margin-top:6px; padding:6px 10px; border-radius:10px; font-size:12.5px; line-height:1.35; background:rgba(139,92,246,.12); border:1px solid rgba(196,181,253,.22); color:var(--text); cursor:pointer;}
 .sb-zp span{font-weight:600;} .sb-zp.done{background:rgba(52,211,153,.10); border-color:rgba(52,211,153,.3); color:#a7f3d0; cursor:default;}
+.zk-sk-d{margin-top:4px; padding:6px 10px; border-radius:10px; font-size:12px; line-height:1.4; color:#fcd34d; background:rgba(245,196,81,.08); border:1px solid rgba(245,196,81,.22);}
 /* « Annuler » après une quête validée : vert (réussite) */
 body.zm2 .nu-undo.q{border-color:rgba(52,211,153,.35);} body.zm2 .nu-undo.q button{background:rgba(52,211,153,.16); color:#a7f3d0;}
 /* Le + recouvre un bouton : il se range à moitié contre le bord, toujours touchable */
@@ -3860,6 +3863,8 @@ function fillMissingState(){
 }
 function migrateState(){
   fillMissingState();
+  if(!STATE.settings.noPenaltyDebt){   // 28/11 : les pénalités ne créent plus de dette → on efface une fois celles déjà accumulées
+    Object.values(STATE.skills || {}).forEach(k=>{ if(k) k.debt = 0; }); STATE.hunterDebt = 0; STATE.settings.noPenaltyDebt = true; }
   { const m = location.search.match(/[?&]beta=([01])\b/); if(m){ try{ localStorage.setItem('zenkai-beta', m[1]); }catch(e){} if(!window.__zkBetaUrl){ window.__zkBetaUrl = 1; setTimeout(()=>{ try{ showToast('BÊTA', m[1] === '1' ? 'Nouvelles fonctions activées' : 'Nouvelles fonctions masquées', 'sur ce compte'); }catch(e){} }, 1500); } }
     let l = null; try{ l = localStorage.getItem('zenkai-beta'); }catch(e){}
     if((l === '1' || l === '0') && !!STATE.settings.beta !== (l === '1')){ STATE.settings.beta = l === '1'; setTimeout(()=>{ try{ queueSave(); render(); }catch(e){} }, 1600); } }
@@ -5614,10 +5619,11 @@ function xpApply(obj, xpKey, debtKey, amount){
 // Pénalité silencieuse (changement de jour) : touche la compétence ET le niveau chasseur, sans rendu.
 function xpPenalty(key, amount){
   const s = STATE.skills[key]; if(!s || amount <= 0) return;
-  xpApply(s, 'xp', 'debt', -amount);
-  xpApply(STATE, 'hunterXP', 'hunterDebt', -amount);
-  STATE.stats.lifetimeXP = Math.max(0, (STATE.stats.lifetimeXP||0) - amount);
-  STATE.stats.xpBySkill[key] = Math.max(0, (STATE.stats.xpBySkill[key]||0) - amount);
+  // 28/11 : une pénalité s'arrête à 0 (ex. 0 / 120) — elle ne crée plus jamais de dette qui bloquait les gains suivants
+  const take = Math.min(amount, Math.max(0, s.xp || 0)), hTake = Math.min(amount, Math.max(0, STATE.hunterXP || 0));
+  s.xp = (s.xp || 0) - take; STATE.hunterXP = (STATE.hunterXP || 0) - hTake;
+  STATE.stats.lifetimeXP = Math.max(0, (STATE.stats.lifetimeXP||0) - take);
+  STATE.stats.xpBySkill[key] = Math.max(0, (STATE.stats.xpBySkill[key]||0) - take);
 }
 function addSkillXP(key, amount, rewardText){
   const s = STATE.skills[key];
@@ -6865,6 +6871,7 @@ function startPomoForTask(taskId){
   pomoLinkedTaskId = taskId;
   const t = STATE.tasks.find(x=>x.id===taskId);
   if(t) pomoIntent = t.name.slice(0, 80);
+  if(t && zmMode()){ STATE.pomo.examId = (t.examLink && examGoals().some(g=>g.id === t.examLink.g)) ? t.examLink.g : null; queueSave(); }   // 28/11 : l'examen de la quête se coche tout seul
   pomoPersist();
   // switchTab (et pas seulement currentTab) : remonte en haut de page. Sinon, lancé depuis le
   // bas d'une longue liste de quêtes, l'écran restait plus bas que le minuteur → page vide.
@@ -8356,6 +8363,15 @@ function zmUndoToast(main, sub, onUndo, cls){
 // 6. Nutrition : les aliments notés ces 14 derniers jours passent en tête de « Aliment précis » (avant : toujours poulet, dinde, steak…)
 function nuRecentNames(){ const n = nuS(), out = []; Object.keys(n.days || {}).sort().reverse().slice(0, 14).forEach(d=>(n.days[d] || []).slice().reverse().forEach(e=>{ if(!e.est && e.n && !out.includes(e.n)) out.push(e.n); })); return out; }
 // 7. Pomodoro : passer la pause pour enchaîner (pendant la pause, « Arrêter » ne coûte rien et garde le combo)
+// 8. Pomodoro : la quête choisie (liée, ou tapée dans « Cette session, je vais… ») coche son examen ; sans examen (ex. travail), le menu examen disparaît
+function zmIntentTask(linked){ return linked || STATE.tasks.find(x=>!x.done && pomoIntent && x.name.slice(0, 80) === pomoIntent) || null; }
+function zmExamOf(t){ return t && t.examLink && examGoals().some(g=>g.id === t.examLink.g) ? t.examLink.g : null; }
+function zmExamHidden(linked){ const t = zmMode() ? zmIntentTask(linked) : null; return !!(t && !zmExamOf(t)); }
+function zmIntentPick(){
+  if(!zmMode()) return; const sel = document.getElementById('pomoExam'), t = zmIntentTask(null); if(!sel) return;
+  if(!t){ sel.style.display = ''; return; }
+  const g = zmExamOf(t); sel.style.display = g ? '' : 'none'; STATE.pomo.examId = g; sel.value = g || ''; sel.classList.toggle('zk-opt', !g); queueSave();
+}
 function zmSkipBreak(){ if(pomoMode !== 'break') return; pomoReset(); pomoToggle(); }
 
 /* ========================= 28/11 : SCORE DE PRODUCTIVITÉ (Monarque) =========================
@@ -8404,25 +8420,51 @@ function zmScoreWeekHtml(){
     <div class="q-hint" style="margin-top:8px;">Routines 30 · Focus 25 · Quêtes du jour 20 · Blocus 15 · Journée tenue 10. Ce qui n'est pas prévu ce jour-là ne compte pas.</div></div>`;
 }
 
-/* ========================= 28/11 : AGENDA — le blocus dans la plage « Étude » (Monarque) =========================
-   La 1re plage « Étude » d'un jour affiche les étapes de révision prévues ce jour-là (« 📚 6 étapes du blocus · Analyse ×4 · Algèbre ×2 »).
-   Un toucher descend jusqu'au plan. Calculé une fois par jour affiché (pas une fois par plage). */
+/* ========================= 28/11 : AGENDA — le blocus dans les plages (Monarque) =========================
+   Les étapes du blocus d'un jour sont réparties sur les plages « Étude » de ce jour, au prorata de leur durée, matières groupées.
+   Toucher une plage → section « Étapes du blocus de ce créneau » : retirer une étape (✕) ou en mettre une ici (n'importe quelle plage,
+   même Travail). Les choix sont mémorisés par jour dans STATE.schedule.zpPin[date][clé de l'étape] = id de plage (« - » = nulle part). */
 let zmSbCache = {k:'', v:null};
-function zmBlocusFor(ds){
-  if(!zmMode() || !zpOn() || ds < todayStr()) return null;
-  const key = ds + '|' + (STATE.goals.length) + '|' + Date.now().toString().slice(0, -3); if(zmSbCache.k === key) return zmSbCache.v;
-  let v = null;
+function zmHm(t){ const [h, m] = String(t || '0:0').split(':'); return (+h || 0) * 60 + (+m || 0); }
+function zmBlocusSteps(ds){
+  if(!zmMode() || !zpOn() || ds < todayStr()) return {steps:[], done:0};
+  const key = ds + '|' + Date.now().toString().slice(0, -3) + '|' + STATE.goals.length; if(zmSbCache.k === key) return zmSbCache.v;
+  let v = {steps:[], done:0};
   try{ const P = zpPlan(); if(P.E.length){ const i = zpDays(todayStr(), ds);
-    if(i === 0){ const rows = P.rest || P.left === 0 ? [] : zpRows(P); v = {n:rows.length, done:P.doneToday, rows:rows.map(r=>r.e)}; }
-    else if(i < 45){ const d = zpSchedule(P, i + 1)[i]; v = {n:d.rows.length, done:0, rows:d.rows.map(r=>r.e)}; } } }catch(e){ v = null; }
+    if(i === 0) v = {steps: P.rest || P.left === 0 ? [] : zpRows(P).map(r=>({key:r.e.g.id + '|' + r.it.id, e:r.e, name:r.it.name, c:r.c.name, how:zpHow(r.it)[0]})), done:P.doneToday};
+    else if(i < 45) v = {steps: zpSchedule(P, i + 1)[i].rows.map(r=>({key:r.e.g.id + '|' + r.id, e:r.e, name:r.name, c:r.c.name, how:r.how})), done:0}; } }catch(e){}
   zmSbCache = {k:key, v}; return v;
 }
+function zmBlocusAlloc(ds){
+  const S = zmBlocusSteps(ds), blocks = schedBlocksOn(ds), out = new Map(blocks.map(b=>[b.id, []])), pins = ((STATE.schedule && STATE.schedule.zpPin) || {})[ds] || {};
+  const etu = blocks.filter(b=>b.kind === 'etude').sort((x, y)=>x.start.localeCompare(y.start)), free = [], off = [];
+  S.steps.forEach(st=>{ const p = pins[st.key]; if(p === '-') off.push(st); else if(p && out.has(p)) out.get(p).push(st); else free.push(st); });
+  if(etu.length && free.length){ const dur = b=>Math.max(15, zmHm(b.end) - zmHm(b.start)), tot = etu.reduce((a, b)=>a + dur(b), 0); let k = 0;
+    etu.forEach((b, j)=>{ const n = j === etu.length - 1 ? free.length - k : Math.min(free.length - k, Math.round(free.length * dur(b) / tot)); out.get(b.id).push(...free.slice(k, k + n)); k += n; }); }
+  else off.push(...free);
+  return {out, steps:S.steps, done:S.done, etu, off};
+}
 function zmBlocusInPlage(b, ds){
-  if(b.kind !== 'etude') return ''; const first = schedBlocksOn(ds).filter(x=>x.kind === 'etude').sort((x, y)=>x.start.localeCompare(y.start))[0];
-  if(!first || first.id !== b.id) return ''; const v = zmBlocusFor(ds); if(!v) return '';
-  if(!v.n) return v.done ? `<div class="sb-zp done">📚 Blocus du jour fait ✓</div>` : '';
-  const m = new Map(); v.rows.forEach(e=>m.set(e, (m.get(e) || 0) + 1));
-  return `<div class="sb-zp" role="button" onclick="event.stopPropagation(); document.querySelector('.zp-panel')?.scrollIntoView({behavior:'smooth', block:'start'})">📚 ${zpN(v.n, 'étape')} du blocus · ${[...m].map(([e, k])=>`<span style="color:${e.col}">${escapeHtml(e.g.name)} ×${k}</span>`).join(' · ')} ›</div>`;
+  if(!zmMode() || !zpOn()) return ''; const A = zmBlocusAlloc(ds), list = A.out.get(b.id) || [];
+  if(!list.length) return (!A.steps.length && A.done && A.etu[0] && A.etu[0].id === b.id) ? `<div class="sb-zp done">📚 Blocus du jour fait ✓</div>` : '';
+  const m = new Map(); list.forEach(st=>m.set(st.e, (m.get(st.e) || 0) + 1));
+  return `<div class="sb-zp" role="button" onclick="event.stopPropagation(); schedOpenBlock('${b.id}', '${ds}')">📚 ${zpN(list.length, 'étape')} du blocus · ${[...m].map(([e, k])=>`<span style="color:${e.col}">${escapeHtml(e.g.name)} ×${k}</span>`).join(' · ')} ›</div>`;
+}
+function zmBlocusModalHtml(b, ds){
+  if(!zmMode() || !zpOn()) return ''; const A = zmBlocusAlloc(ds); if(!A.steps.length) return '';
+  const mine = A.out.get(b.id) || [], where = st=>{ for(const [id, l] of A.out) if(l.includes(st)){ const x = schedBlocksOn(ds).find(y=>y.id === id); return x ? `${x.start} ${x.name}` : ''; } return 'non placée'; };
+  const others = A.steps.filter(st=>!mine.includes(st));
+  return `<div class="sp-quests" style="--sc:#8b5cf6; margin-top:10px;"><div class="sp-kind">ÉTAPES DU BLOCUS DE CE CRÉNEAU</div>
+    ${mine.map(st=>`<div class="item"><i class="zp-bar" style="background:${st.e.col}"></i><div class="item-body"><div class="item-name">${escapeHtml(st.name)}</div><div class="item-meta"><span style="color:${st.e.col}; font-weight:700;">${escapeHtml(st.e.g.name)}</span><span>${escapeHtml(st.c)} · ${escapeHtml(st.how)}</span></div></div>
+      <button class="icon-btn" aria-label="Retirer de ce créneau" title="Retirer de ce créneau" onclick="zmPin('${ds}', '${st.key}', '-', '${b.id}')">✕</button></div>`).join('')
+      || `<div class="q-hint" style="margin:6px 0;">Aucune étape ici. Choisis celles que tu fais pendant ce créneau.</div>`}
+    ${others.length ? `<select class="sp-add" onchange="if(this.value) zmPin('${ds}', this.value, '${b.id}', '${b.id}')"><option value="">+ Mettre une étape du blocus ici…</option>${others.map(st=>`<option value="${st.key}">${escapeHtml(st.e.g.name)} · ${escapeHtml(st.name)} (${escapeHtml(where(st))})</option>`).join('')}</select>` : ''}
+    <div class="q-hint" style="margin-top:6px;">Par défaut, les étapes du jour sont réparties sur tes plages « Étude ». Ce que tu changes ici est gardé pour ce jour.</div></div>`;
+}
+function zmPin(ds, key, target, reopen){
+  const sc = STATE.schedule || (STATE.schedule = {}), P = sc.zpPin || (sc.zpPin = {}), t = todayStr();
+  Object.keys(P).forEach(d=>{ if(d < t) delete P[d]; });
+  (P[ds] || (P[ds] = {}))[key] = target; zmSbCache = {k:'', v:null}; queueSave(); render(); if(reopen) schedOpenBlock(reopen, ds);
 }
 let zmSw = null;
 document.addEventListener('touchstart', e=>{ zmSw = null;
@@ -14784,6 +14826,7 @@ function zkSkillFeeds(k){   // ce qui donne de l'XP à cette compétence, d'apr�
   if(modOn('focus') && STATE.pomo.skill === k) out.push('sessions de focus');
   try{ if(modOn('lecture') && zlSkill() === k) out.push('lecture'); }catch(e){}
   if(modOn('nutrition') && STATE.nutri && STATE.nutri.skill === k) out.push('repas notés');
+  if(modOn('water') && STATE.water && STATE.water.skill === k) out.push('hydratation');   // 28/11 : l'eau donne de l'XP (25/50/75/100 %) mais n'était pas affichée
   if(dayHeldSkill() === k) out.push('journée tenue');
   const r = STATE.routines.filter(x=>x.skill === k).length, q = STATE.tasks.filter(x=>x.skill === k && !x.done).length, g = STATE.goals.filter(x=>x.skill === k && !x.done).length;
   if(r) out.push(`${r} routine${r > 1 ? 's' : ''}`); if(q) out.push(`${q} quête${q > 1 ? 's' : ''}`); if(g) out.push(`${g} objectif${g > 1 ? 's' : ''}`);
@@ -14836,6 +14879,7 @@ function zkSkillsHtml(){
       return `<div class="zk-sk"><div class="zk-sk-h"><b>${escapeHtml(sk.name)}</b><span class="zk-sk-r" style="color:${r.color}">RANG ${r.label}</span><em>Niv. ${sk.level}</em></div>
         <div class="zk-sk-bar"><i style="width:${pct}%"></i></div>
         <div class="zk-sk-m"><span>${Math.max(0, Math.round(sk.xp || 0))} / ${need} XP pour le niveau ${sk.level + 1}</span>${t > 0 ? `<span class="zk-sk-t">+${t} aujourd'hui</span>` : ''}</div>
+        ${zmMode() && (sk.debt || 0) > 0 ? `<div class="zk-sk-d">⚠ ${Math.round(sk.debt)} XP à rattraper (une action décochée après un passage de niveau) : tes prochains gains les remboursent d'abord.</div>` : ''}
         <div class="zk-sk-f">${f.length ? 'Monte avec : ' + f.join(' · ') : 'Rien ne la fait monter pour l\'instant : relie-lui une routine ou une quête.'}</div></div>`; }).join('')}</div>`; }
 /* ========================= JOURNÉE TYPE (build 78) =========================
    Plages horaires récurrentes par jour de la semaine (ex. Travail 9h-12h du lundi au vendredi),
@@ -15178,6 +15222,7 @@ function schedOpenBlock(id, dateStr){
       ${avail.length ? `<select class="sp-add" onchange="schedAttach('${b.id}', '${dateStr}', this.value)"><option value="">+ Attacher une quête…</option>${avail.map(t=>`<option value="${t.id}">${escapeHtml(taskName(t))}</option>`).join('')}</select>` : ''}
       <button type="button" class="q-more" style="margin-top:6px;" onclick="schedQuickQuest('${b.id}', '${dateStr}')">+ Créer une nouvelle quête pour ce créneau</button>
     </div>
+    ${zmBlocusModalHtml(b, dateStr)}
     ${link ? `<div class="q-hint" style="margin-top:8px;">Objectif de fond (chaque semaine) : ${link.kind==='goal'?'🎯':'⚔'} ${escapeHtml(link.name)}${link.kind==='goal' ? ` · ${link.pct||0} %` : ''}</div>` : ''}
     <div style="display:flex; flex-direction:column; gap:8px; margin-top:12px;">
       ${b.kind==='sport' && isToday ? (schedSportLogged(b) ? `<div class="sp-done" style="text-align:center;">✓ Séance du jour enregistrée</div>` : `<button class="btn wide" onclick="schedLogSport('${b.id}')">🏋️ SÉANCE FAITE — L'ENREGISTRER</button>`) : ''}
@@ -15733,9 +15778,9 @@ function tabPomodoro(){
   const intentBlock = (pomoRunning && pomoMode==='work')
     ? ((pomoIntent ? `<div class="pomo-intent-show">🎯 ${escapeHtml(pomoIntent)}</div>` : '') + (pomoExamG && !linked ? `<div class="pomo-intent-show" style="font-size:12px; color:#ffc94d;">📚 ${escapeHtml(pomoExamG.name)}</div>` : ''))
     : linked ? '' : `<div class="pomo-intent">
-        <input type="text" id="pomoIntentInput" list="pomoIntentList" maxlength="80" placeholder="Cette session, je vais… (optionnel)" value="${escapeHtml(pomoIntent)}" oninput="pomoIntent=this.value">
+        <input type="text" id="pomoIntentInput" list="pomoIntentList" maxlength="80" placeholder="Cette session, je vais… (optionnel)" value="${escapeHtml(pomoIntent)}" oninput="pomoIntent=this.value; zmIntentPick()">
         <datalist id="pomoIntentList">${pendingTasks.map(t=>`<option value="${escapeHtml(t.name)}"></option>`).join('')}${pomoExamG ? pomoExamG.exam.chapters.flatMap(c=>(c.items||[]).filter(i=>(i.lvl||0)<2).map(i=>`<option value="${escapeHtml(c.name+' — '+i.name)}"></option>`)).join('') : ''}</datalist>
-        ${examGoals().length ? `<select id="pomoExam" class="${STATE.pomo.examId ? '' : 'zk-opt'}" style="margin-top:6px; width:100%;" onchange="STATE.pomo.examId=this.value||null; queueSave(); render();"><option value="">📚 Pour un examen ? (optionnel)</option>${examGoals().map(g=>`<option value="${g.id}" ${STATE.pomo.examId===g.id?'selected':''}>📚 ${escapeHtml(g.name)}</option>`).join('')}</select>` : ''}
+        ${examGoals().length ? `<select id="pomoExam" class="${STATE.pomo.examId ? '' : 'zk-opt'}" style="margin-top:6px; width:100%;${zmExamHidden(linked) ? ' display:none;' : ''}" onchange="STATE.pomo.examId=this.value||null; queueSave(); render();"><option value="">📚 Pour un examen ? (optionnel)</option>${examGoals().map(g=>`<option value="${g.id}" ${STATE.pomo.examId===g.id?'selected':''}>📚 ${escapeHtml(g.name)}</option>`).join('')}</select>` : ''}
         ${pomoExamG && zsOn(pomoExamG.id) ? `<button type="button" class="zw-strict" style="margin-top:8px;" onclick="zsPick('${pomoExamG.id}')">📄 Révision espacée · sans notes</button>` : ''}
       </div>`;
   const review = (pomoReview && linked && !linked.done) ? `
