@@ -2894,6 +2894,621 @@ body.zkb .g-chip{min-height:36px; display:inline-flex; align-items:center;}
 body.zkb .zk-gstep.sm button{min-height:36px;}
 body.zkb .btn.small, body.zkb .tab-btn.small, body.zkb .radio-opt{min-height:40px;}
 body.zkb .mini-switch::before{content:''; position:absolute; inset:-13px -6px;}
+
+/* 22/11 : barre d'onglets */
+.tabbar[style*="--zk-ntab"]{grid-template-columns:repeat(var(--zk-ntab), minmax(0,1fr)) !important;}
+.zk-pnav{display:flex; gap:6px; margin:0 0 14px;}
+.zk-pnav .tab-btn.small{flex:1; justify-content:center; text-align:center; min-height:40px;}
+body.zkb .tabbar .tab-btn .tb-short{white-space:nowrap; font-size:12px;}
+body.zkb.theme-systeme .tabbar .tab-btn .tb-short{letter-spacing:0;}
+@media (max-width:340px){ .fd-wrap{gap:3px; padding-left:6px;} .fd{width:16px; height:16px;} }
+
+/* 22/11 : retours à la ligne */
+body.zkb .mo-eyebrow{letter-spacing:1.2px; padding-right:84px;}
+body.zkb .mo-ey{display:inline-block; white-space:nowrap;}
+body.zkb .mo-ey-r{color:var(--text-dim); margin-left:6px;}
+body.zkb .dh-t, body.zkb .fd-l{letter-spacing:.3px;}
+@media (max-width:360px){ body.zkb .dh-dots{display:none;} }
+@media (max-width:340px){ body.zkb .fd-wrap{gap:2px; padding-left:5px;} body.zkb .fd{width:15px; height:15px;} body.zkb .dh-t{letter-spacing:0;} }
+body.zkb .hero-tools .icon-btn{width:34px; height:34px; min-width:34px; min-height:34px; position:relative;}
+body.zkb .hero-tools .icon-btn::after{content:''; position:absolute; inset:-4px;}
+body.zkb .sub, body.zkb .foot-note, body.zkb .pomo-count, body.zkb .today-card-title, body.zkb .q-hint{letter-spacing:.4px !important;}
+body.zkb .eyebrow{letter-spacing:2px;}
+body.zkb .item .icon-btn, body.zkb .zk-later .icon-btn{width:34px; height:34px; min-width:34px; min-height:34px; position:relative;}
+body.zkb .item .icon-btn::after, body.zkb .zk-later .icon-btn::after{content:''; position:absolute; inset:-4px;}
+body.zkb .item{gap:8px;}
+body.zkb .g-head{flex-wrap:wrap; align-items:center;}
+body.zkb .g-head .item-name{flex:1 1 150px; min-width:150px;}
+body.zkb .g-head .icon-btn.g-mini{width:32px; height:32px; min-width:32px; min-height:32px;}
+.zk-tmore{display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 4px;}
+.zk-tmore .btn{flex:1 1 140px;}
+.zk-tmore .zk-del{color:var(--danger); border-color:rgba(255,77,94,.4);}
+
+/* 22/11 (3) : Stats */
+.zk-rk-row{display:flex; align-items:center; gap:16px;}
+@media (max-width:340px){ .zk-rk-b{width:92px;} .zk-rk-t{font-size:21px;} }
+.zk-rk-b{flex:0 0 auto; width:112px;}
+.zk-rk-i{flex:1; min-width:0;}
+.zk-rk-t{font-family:var(--font-display); font-weight:700; font-size:24px; line-height:1.15;}
+.zk-rk-t span{display:block; margin-top:2px; font-family:var(--font-mono); font-size:12px; letter-spacing:.4px; color:var(--text-dim); white-space:nowrap;}
+.zk-rk-n{font-size:14px; color:var(--text-dim); margin:4px 0 8px;}
+.zk-rk .rank-track{margin:0;}
+.zk-rk-a{display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;}
+.zk-rk-a .btn{flex:1 1 120px;}
+body.zkb .panel.head .icon-btn{width:34px; height:34px; min-width:34px; min-height:34px; position:relative;}
+body.zkb .panel.head .icon-btn::after{content:''; position:absolute; inset:-4px;}
+
+/* 22/11 (5) */
+.zk-bonus .zk-bonus-h{display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; background:none; border:none; color:var(--text); font:inherit; font-size:15px; text-align:left; padding:4px 0; min-height:40px; cursor:pointer;}
+.zk-bonus .zk-bonus-h b{color:var(--glow); margin-left:4px;}
+.zk-bonus .zk-bonus-h em{font-style:normal; font-size:13px; color:var(--text-dim); white-space:nowrap;}
+.zk-bonus.open .zj-qs{margin-top:8px;}
+.zk-bonus .zk-bonus-h span{white-space:nowrap;}
+@media (max-width:360px){ body.zkb .day-held.has-fd{flex-wrap:wrap; row-gap:8px;} body.zkb .day-held.has-fd .fd-wrap{margin-left:auto;} }
+body.zkb .mh-name{font-size:min(32px, 8.6vw); overflow-wrap:anywhere;}
+body.zkb .panel.head.compact .head-top{gap:6px;}
+body.zkb .panel.head.compact .rank-badge{letter-spacing:1px; padding:5px 10px;}
+body.zkb .zk-hname{max-width:34vw;}
+body.zkb .fab{width:48px !important; height:48px !important; min-width:48px; font-size:24px !important; right:12px !important;}
+@media (max-width:360px){
+  body.zkb .field-row{flex-direction:column; align-items:stretch; gap:6px;}
+  body.zkb .field-row > label{width:auto !important;}
+}
+body.zkb .ex-row2-h .nm{white-space:normal; overflow:visible; overflow-wrap:anywhere;}
+body.zkb .zk-gstep.sm b{white-space:normal; overflow:visible; text-overflow:clip;}
+body.zkb.theme-classic{--text-dim:#8193b5;}
+body.zkb.theme-manhwa .rk-next b{color:#111 !important;}
+
+/* 22/11 (6) : sous-onglets de Quêtes, objectifs en une ligne sur Jour */
+.zk-qnav{gap:4px;}
+.zk-qnav .tab-btn.small{flex:1 1 0; min-width:0; padding-left:2px; padding-right:2px; font-size:13px; letter-spacing:0;}
+.zk-gl-h{display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;}
+.zk-gl-h .eyebrow{margin:0;}
+.zk-gl-all{background:none; border:none; color:var(--glow); font:inherit; font-size:13px; padding:8px 0 8px 12px; min-height:40px; cursor:pointer;}
+.zk-gl-r{display:grid; grid-template-columns:minmax(0,1fr) 40px 38px 42px; align-items:center; gap:8px; width:100%; background:none; border:none; border-top:1px solid var(--line); color:var(--text); font:inherit; text-align:left; padding:10px 0; min-height:44px; cursor:pointer;}
+.zk-gl-r:first-of-type{border-top:none;}
+.zk-gl-n{font-size:14px; line-height:1.3; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow-wrap:break-word; hyphens:auto;}
+.zk-gl-b{height:6px; border-radius:3px; background:rgba(255,255,255,.08); overflow:hidden;}
+.zk-gl-b i{display:block; height:100%; background:linear-gradient(90deg, var(--glow-dim), var(--cyan)); border-radius:3px;}
+.zk-gl-p{font-family:var(--font-mono); font-size:12px; color:var(--cyan); text-align:right;}
+.zk-gl-j{font-family:var(--font-mono); font-size:12px; text-align:right; white-space:nowrap;}
+
+/* 23/11 : armée */
+body.zkb .za-scene{height:196px;}
+body.zkb .za-sc-t{right:14px; z-index:2;}
+.za-sub .za-comp{display:block;}
+.za-sub .za-next{display:block; font-size:13px; opacity:.8; margin-top:2px; text-align:left;}
+.za-sc-row .za-gen-f{position:relative; height:84px; aspect-ratio:15/16; margin-left:8px; filter:drop-shadow(0 0 10px rgba(161,132,255,.45));}
+.za-sc-row .za-gen-f i{position:absolute; bottom:-4px; left:50%; transform:translateX(-50%); font-style:normal; font-size:12px; letter-spacing:.5px; color:#ffcf5c; white-space:nowrap; text-shadow:0 1px 3px #000;}
+.za-sc-row .za-gen-f .za-img, .za-sc-row .za-gen-f svg{width:100%; height:100%; object-fit:contain;}
+@media (max-width:420px){ .za-sc-row > span:not(.za-gen-f):nth-last-child(n+4){display:none;} .za-sc-row .za-gen-f{height:70px;} body.zkb .za-scene{height:210px;} }
+
+/* ==================== 28/11 : FINITIONS « PRO » ET ANIMATIONS ====================
+   Couche ajoutée en fin de feuille : elle ne réécrit aucune règle existante et s'appuie sur les jetons de chaque style
+   (--glow, --cyan, --ok…), donc les 8 styles gardent leurs couleurs. Animations : transform et opacity seulement,
+   jouées une fois (ouverture de l'app, changement d'onglet), coupées si « réduire les animations » est activé. */
+:root{--zk-ease:cubic-bezier(.22,1,.36,1); --zk-spring:cubic-bezier(.34,1.56,.64,1);}
+html{-webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; text-rendering:optimizeLegibility;}
+::selection{background:color-mix(in srgb, var(--glow) 35%, transparent);}
+body.theme-manhwa ::selection{background:rgba(220,38,38,.25);}
+/* Chiffres alignés : XP, compteurs, minuteur, pourcentages ne « sautent » plus quand ils changent */
+.stat b, .xp-label, .compact-streak, .pomo-timer, .zk-gl-p, .zk-gl-j, .zp-day-h em, .rank-badge, .tr, .xp-float{font-variant-numeric:tabular-nums;}
+/* Focus clavier visible (et seulement au clavier) */
+.btn:focus-visible, .tab-btn:focus-visible, .icon-btn:focus-visible, .chk:focus-visible, .fab:focus-visible, .zp-ck:focus-visible, .zk-gl-r:focus-visible, [role="button"]:focus-visible{
+  outline:2px solid color-mix(in srgb, var(--glow) 85%, #fff); outline-offset:2px;}
+body.theme-manhwa .btn:focus-visible, body.theme-manhwa .tab-btn:focus-visible, body.theme-manhwa [role="button"]:focus-visible{outline-color:#111;}
+/* Barres de défilement fines aux couleurs du style (ordinateur) */
+@media (hover:hover){
+  *{scrollbar-width:thin; scrollbar-color:color-mix(in srgb, var(--glow) 35%, transparent) transparent;}
+  ::-webkit-scrollbar{width:8px; height:8px;} ::-webkit-scrollbar-track{background:transparent;}
+  ::-webkit-scrollbar-thumb{background:color-mix(in srgb, var(--glow) 30%, transparent); border-radius:8px;}
+  ::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb, var(--glow) 55%, transparent);}
+}
+
+/* ---- Micro-interactions : chaque bouton répond au doigt ---- */
+.btn, .icon-btn, .fab, .chk, .zp-ck, .zk-gl-r, .tab-btn{
+  transition:transform .2s var(--zk-ease), box-shadow .25s ease, background-color .2s ease, border-color .2s ease, color .2s ease, filter .2s ease, opacity .2s ease;}
+@media (hover:hover){
+  .btn:not(:disabled):not(.ghost):hover{transform:translateY(-1px);}
+  .icon-btn:hover{transform:translateY(-1px);}
+  .zp-ck:hover{border-color:color-mix(in srgb, var(--ok) 60%, transparent); color:var(--ok);}
+  .zk-gl-r:hover .zk-gl-n{color:#fff;}
+  body.theme-manhwa .zk-gl-r:hover .zk-gl-n{color:inherit;}
+}
+.btn:not(:disabled):active, .icon-btn:active, .zp-ck:active, .chk:active{transform:scale(.96); transition-duration:.08s;}
+.tab-btn:active{transform:scale(.95); transition-duration:.08s;}
+.fab:active{transform:scale(.92) rotate(90deg); transition-duration:.15s;}
+.zk-gl-r:active{transform:scale(.985);}
+.btn:disabled{filter:saturate(.6);}
+/* Onglet actif : l'icône fait un petit rebond quand elle devient active */
+@keyframes zkTabPop{0%{transform:scale(.78);} 60%{transform:scale(1.12);} 100%{transform:scale(1);}}
+#app.zk-tabin .tabbar .tab-btn.active .tb-svg, #app.zk-boot .tabbar .tab-btn.active .tb-svg{animation:zkTabPop .38s var(--zk-spring) both;}
+/* Barre d'XP : remplissage plus doux */
+.xp-fill{transition:width .9s var(--zk-ease);}
+
+/* ---- Ouverture de l'app et changement d'onglet : les blocs arrivent l'un après l'autre ---- */
+@keyframes zkRiseIn{from{opacity:0; transform:translate3d(calc(var(--zk-dx, 0px) * .6), 12px, 0) scale(.985);} to{opacity:1; transform:none;}}
+#app.zk-tabin > .tabbar-wrap ~ *:not(.fab), #app.zk-boot > *:not(.fab):not(.tabbar-wrap){animation:zkRiseIn .42s var(--zk-ease) backwards;}
+#app.zk-tabin > .tabbar-wrap ~ :nth-child(n+5):not(.fab), #app.zk-boot > :nth-child(n+2):not(.fab):not(.tabbar-wrap){animation-delay:.05s;}
+#app.zk-tabin > .tabbar-wrap ~ :nth-child(n+6):not(.fab), #app.zk-boot > :nth-child(n+4):not(.fab):not(.tabbar-wrap){animation-delay:.1s;}
+#app.zk-tabin > .tabbar-wrap ~ :nth-child(n+7):not(.fab), #app.zk-boot > :nth-child(n+5):not(.fab):not(.tabbar-wrap){animation-delay:.15s;}
+#app.zk-tabin > .tabbar-wrap ~ :nth-child(n+8):not(.fab), #app.zk-boot > :nth-child(n+6):not(.fab):not(.tabbar-wrap){animation-delay:.2s;}
+#app.zk-boot > .tabbar-wrap .tabbar{animation:zkNavIn .55s var(--zk-ease) .15s backwards;}
+@keyframes zkNavIn{from{opacity:0; transform:translateY(18px);} to{opacity:1; transform:none;}}
+body:not(.nav-bottom) #app.zk-boot > .tabbar-wrap .tabbar{animation-name:zkFadeIn;}
+#app.zk-boot .fab{animation:zkPop .5s var(--zk-spring) .35s backwards;}
+/* Les barres de progression se remplissent à l'arrivée */
+#app.zk-tabin .zk-gl-b i, #app.zk-boot .zk-gl-b i, #app.zk-tabin .skill-fill, #app.zk-boot .skill-fill, #app.zk-boot .xp-fill, #app.zk-tabin .ach-prog > div{
+  transform-origin:left center; animation:zkGrowX .8s var(--zk-ease) .12s backwards;}
+
+/* ---- Sections de la page Jour : titres plus lisibles, un trait d'accent, plus d'air (Monarque, Ombre et or) ---- */
+body.theme-monarch .today-card{padding:16px 0;}
+body.theme-monarch .today-card-title{font-weight:600; color:var(--text-dim);}
+body.theme-monarch .today-card-title::before{content:''; display:inline-block; vertical-align:-1px; width:3px; height:11px; margin-right:8px; border-radius:2px;
+  background:linear-gradient(180deg, var(--glow), color-mix(in srgb, var(--glow) 25%, transparent));}
+body.theme-monarch .today-card-title:has(.tc-go){justify-content:flex-start;}
+body.theme-monarch .today-card-title:has(.tc-go) .tc-go{margin-left:auto;}
+body.theme-monarch .today-card-title:has(.tc-go)::before{align-self:center;}
+
+/* ---- En-tête : un halo qui respire doucement derrière le profil ---- */
+@keyframes zkHalo{0%,100%{opacity:.45; transform:translate3d(0,0,0) scale(1);} 50%{opacity:.85; transform:translate3d(-4%,3%,0) scale(1.08);}}
+.panel.head{isolation:isolate;}
+.panel.head::after{content:''; position:absolute; z-index:-1; top:0; right:0; width:70%; height:100%; pointer-events:none; border-radius:50%;
+  background:radial-gradient(closest-side, color-mix(in srgb, var(--glow) 22%, transparent), transparent);
+  animation:zkHalo 9s ease-in-out var(--zk-hd, 0s) infinite; will-change:opacity, transform;}
+body.theme-manhwa .panel.head::after, body.theme-epure .panel.head::after, body.theme-classic .panel.head::after{display:none;}
+
+/* ---- Un peu de vert : les états « fait » (Monarque, Moderne, Classique) ----
+   Le vert (--ok) marque ce qui est accompli ; le violet / cyan reste la couleur de l'action. */
+body:not(.theme-or):not(.theme-manhwa):not(.theme-donjon):not(.theme-epure):not(.theme-systeme) .chk.done{
+  background:linear-gradient(145deg, color-mix(in srgb, var(--ok) 80%, #fff), color-mix(in srgb, var(--ok) 85%, #000)); border-color:transparent; color:#062b16;
+  box-shadow:0 0 0 1px color-mix(in srgb, var(--ok) 40%, transparent), 0 0 14px color-mix(in srgb, var(--ok) 45%, transparent);}
+body:not(.theme-or):not(.theme-manhwa):not(.theme-donjon):not(.theme-epure):not(.theme-systeme) .zp-ck:active{color:var(--ok);}
+
+@media (prefers-reduced-motion: reduce){
+  #app.zk-tabin > *, #app.zk-boot > *, #app.zk-boot .tabbar, #app.zk-boot .fab, #app.zk-tabin .zk-gl-b i, #app.zk-boot .zk-gl-b i, #app .skill-fill, #app .xp-fill, #app .ach-prog > div,
+  .tabbar .tab-btn.active .tb-svg, .panel.head::after{animation:none !important;}
+  .btn, .icon-btn, .fab, .chk, .zp-ck, .zk-gl-r, .tab-btn{transition:none !important;}
+}
+
+/* ==================== 28/11 : MONARQUE v2 ====================
+   Uniquement le style Monarque (classe body.zm2, posée seulement quand Monarque est choisi ; jamais en Ombre et or).
+   ADN gardé : violet des Ombres, verre dépoli, Cinzel + Sora, barre en bas.
+   Ajouts : bordures en dégradé (violet → vert), fond plus profond avec une trame de points, vert émeraude pour tout
+   ce qui est accompli / validé (journée tenue, valider, XP du jour, fin de barre d'XP), hiérarchie plus nette. */
+
+body.zm2{
+  --em:#34d399; --em-hi:#6ee7b7; --em-lo:#059669;
+  --bg:#06050c;
+  --bg-panel:rgba(21,17,37,.82); --bg-panel-2:rgba(10,8,19,.92);
+  --line:rgba(167,139,250,.11);
+  --ok:#34d399;
+  --text:#f2effc; --text-dim:#a7a1c4; --text-faint:#8f89ae;
+  --zm-border:linear-gradient(155deg, rgba(196,181,253,.34), rgba(167,139,250,.07) 36%, rgba(255,255,255,.025) 62%, rgba(52,211,153,.20));
+  background-color:#06050c;
+  background-image:
+    radial-gradient(ellipse 95% 42% at 50% -8%, rgba(124,58,237,.36), transparent 70%),
+    radial-gradient(ellipse 55% 32% at 108% 24%, rgba(91,33,182,.20), transparent 70%),
+    radial-gradient(ellipse 65% 34% at -12% 96%, rgba(16,185,129,.13), transparent 70%),
+    radial-gradient(rgba(255,255,255,.04) 1px, transparent 1.3px);
+  background-size:auto, auto, auto, 22px 22px;
+}
+html:has(body.zm2){background:#06050c;}
+
+/* ---- Panneaux : verre plus sombre, bordure en dégradé violet → vert ---- */
+body.zm2 .panel{padding:18px 16px; border-color:transparent; background:linear-gradient(165deg, var(--bg-panel), var(--bg-panel-2));
+  box-shadow:0 30px 60px -36px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.045);}
+body.zm2 .panel::before{top:-1px; left:-1px; right:-1px; bottom:-1px; width:auto; height:auto; border-radius:inherit; padding:1px;
+  background:var(--zm-border); opacity:1;
+  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude;}
+body.zm2 .eyebrow{color:#c4b5fd; letter-spacing:2.4px;}
+body.zm2 .eyebrow::before{background:linear-gradient(135deg,#c4b5fd,#34d399); box-shadow:0 0 10px rgba(167,139,250,.8);}
+body.zm2 .panel h2{font-size:18px; letter-spacing:.6px;
+  background:linear-gradient(180deg,#fff 35%,#d9cfff); -webkit-background-clip:text; background-clip:text; color:transparent;}
+body.zm2 .panel h2 .zg-q{-webkit-text-fill-color:initial;}
+body.zm2 .sub{color:var(--text-faint);}
+
+/* ---- En-tête profil ---- */
+body.zm2 .panel.head{
+  background:
+    radial-gradient(ellipse 65% 85% at 100% 0%, rgba(139,92,246,.32), transparent 62%),
+    radial-gradient(ellipse 60% 75% at 0% 105%, rgba(16,185,129,.13), transparent 65%),
+    linear-gradient(160deg, rgba(29,22,52,.92), rgba(10,8,19,.95));
+  --zm-border:linear-gradient(150deg, rgba(214,201,255,.55), rgba(167,139,250,.10) 42%, rgba(52,211,153,.40));
+  box-shadow:0 34px 70px -38px rgba(76,29,149,.9), inset 0 1px 0 rgba(255,255,255,.06);}
+body.zm2 .mo-row{gap:16px;}
+body.zm2 .mo-portrait{border-radius:22px; box-shadow:inset 0 0 0 1px rgba(214,201,255,.16), 0 16px 34px -18px rgba(0,0,0,.95);}
+/* « ÉVEILLÉ · RANG D » sur une seule ligne (avant : « NOVICE / RANG E » coupé en deux) */
+body.zm2 .mo-eyebrow{display:flex; align-items:center; gap:0; white-space:nowrap; overflow:hidden; letter-spacing:2px; color:#c4b5fd;}
+body.zm2 .mo-eyebrow::before{content:''; flex:none; width:6px; height:6px; margin-right:8px; border-radius:50%; background:var(--em); box-shadow:0 0 8px var(--em);}
+body.zm2 .mo-ey-r{color:var(--text-dim); margin-left:10px;}
+/* le rang est déjà écrit en grand dans le portrait : on ne le répète pas à côté du titre */
+body.zm2 .mo-row:has(.mo-portrait .rk) .mo-ey-r{display:none;}
+body.zm2 .mo-name{font-size:27px; letter-spacing:1.2px; line-height:1.15;
+  background:linear-gradient(180deg,#ffffff 30%,#d6c9ff); -webkit-background-clip:text; background-clip:text; color:transparent;
+  filter:drop-shadow(0 2px 14px rgba(139,92,246,.4));}
+body.zm2 .mo-chips{gap:6px;}
+body.zm2 .mo-chip{border-radius:999px; padding:4px 11px; background:rgba(255,255,255,.045); border:1px solid rgba(255,255,255,.08); color:var(--text-dim);}
+body.zm2 .mo-chip.gold{background:rgba(245,196,81,.10); border-color:rgba(245,196,81,.30); color:#f8cf6a;}
+body.zm2 .mo-chip.ok{background:rgba(52,211,153,.10); border-color:rgba(52,211,153,.34); color:var(--em-hi);}
+body.zm2 .mo-chip.ok::before{content:''; display:inline-block; width:6px; height:6px; margin-right:6px; vertical-align:1px; border-radius:50%; background:var(--em); box-shadow:0 0 8px var(--em);}
+body.zm2 .xp-track{height:9px; background:rgba(255,255,255,.06); box-shadow:inset 0 1px 2px rgba(0,0,0,.55);}
+body.zm2 .xp-fill{background:linear-gradient(90deg,#6d28d9,#a78bfa 52%,#34d399); box-shadow:0 0 14px rgba(167,139,250,.5), 0 0 18px -2px rgba(52,211,153,.55);}
+body.zm2 .mo-xp{color:var(--text-dim);}
+body.zm2 .panel.head .icon-btn{border-radius:14px; background:rgba(255,255,255,.05); border-color:rgba(255,255,255,.09);}
+
+/* ---- Barre « Journée tenue » : vert quand la journée est tenue ---- */
+body.zm2 .day-held{border-radius:16px; padding:11px 14px; border:1px solid rgba(167,139,250,.20);
+  background:linear-gradient(180deg, rgba(27,22,47,.80), rgba(12,10,22,.88)); box-shadow:0 16px 30px -22px rgba(0,0,0,.95);}
+body.zm2 .day-held .dh-dots i{height:5px;}
+/* tout tient sur la ligne (avant : les minuteurs Focus débordaient à droite sur téléphone) */
+body.zm2 .day-held.has-fd{gap:7px; padding:10px 12px;}
+body.zm2 .day-held.has-fd .dh-t, body.zm2 .day-held.has-fd .fd-l{letter-spacing:.3px;}
+body.zm2 .day-held .fd-wrap{gap:4px; padding-left:8px;}
+@media (max-width:430px){
+  body.zm2 .day-held.has-fd .dh-t{font-size:11px;}
+  body.zm2 .day-held .fd{width:16px; height:16px; font-size:9px;}
+  body.zm2 .day-held .fd.play{width:20px; height:20px;}
+}
+body.zm2 .day-held em{white-space:nowrap;}
+body.zm2 .day-held .dh-dots i.on{background:linear-gradient(90deg,#7c3aed,#a78bfa);}
+body.zm2 .day-held.ok{border-color:rgba(52,211,153,.42); background:linear-gradient(90deg, rgba(16,185,129,.17), rgba(12,10,22,.88) 72%);
+  box-shadow:0 16px 30px -22px rgba(0,0,0,.95), 0 0 22px -10px rgba(52,211,153,.6);}
+body.zm2 .day-held.ok .dh-t{color:var(--em-hi);}
+body.zm2 .day-held.ok .dh-dots i.on{background:linear-gradient(90deg,#10b981,#6ee7b7); box-shadow:0 0 8px rgba(52,211,153,.55);}
+body.zm2 .day-held.ok em{color:var(--em-hi); font-style:normal;}
+
+/* ---- Carte « Prochaine quête » : bouton valider en vert ---- */
+body.zm2 .zk-next{border-radius:18px; border:1px solid rgba(196,181,253,.24);
+  background:linear-gradient(135deg, rgba(139,92,246,.22), rgba(139,92,246,.05) 60%, rgba(16,185,129,.08));
+  box-shadow:0 18px 34px -24px rgba(124,58,237,.9), inset 0 1px 0 rgba(255,255,255,.05);}
+body.zm2 .zk-next-e{color:#c4b5fd;}
+body.zm2 .zk-next-go{background:linear-gradient(160deg,#6ee7b7,#059669); color:#03261a; font-weight:800;
+  box-shadow:0 10px 24px -8px rgba(16,185,129,.85), inset 0 1px 0 rgba(255,255,255,.4), 0 0 0 4px rgba(52,211,153,.12);}
+
+/* ---- « Tout est fait » : la réussite en vert ---- */
+body.zm2 .zk-allset{border:1px solid rgba(52,211,153,.32);
+  background:radial-gradient(ellipse 80% 60% at 50% 0%, rgba(52,211,153,.16), transparent 70%), linear-gradient(180deg, rgba(20,30,34,.5), rgba(12,10,22,.6));
+  box-shadow:0 0 30px -14px rgba(52,211,153,.55);}
+body.zm2 .zk-allset-t{background:linear-gradient(180deg,#fff 30%,#b7f5dc); -webkit-background-clip:text; background-clip:text; color:transparent;}
+body.zm2 .zk-allset-g div{background:rgba(255,255,255,.035); border:1px solid rgba(255,255,255,.06);}
+body.zm2 .zk-allset-g b{color:var(--em-hi);}
+
+/* ---- Sections de la page Jour ---- */
+body.zm2 .today-card{border-bottom-color:rgba(167,139,250,.09);}
+body.zm2 .today-card-title{color:#cfc8ea; letter-spacing:1px;}
+body.zm2 .today-card-title::before{background:linear-gradient(180deg,#a78bfa,#34d399);}
+body.zm2 .zk-segbar i{height:6px;}
+body.zm2 .zk-segbar i.on{background:linear-gradient(90deg,#8b5cf6,#34d399);}
+body.zm2 .empty{color:var(--em-hi);}
+
+/* ---- Lignes du blocus : coche ronde, plus aérée ---- */
+body.zm2 .zp-bar{width:3px; opacity:.9;}
+body.zm2 .zp-ck{width:38px; height:38px; border-radius:50%; font-size:14px; color:var(--text-faint);
+  background:rgba(255,255,255,.03); border:1.5px solid rgba(196,181,253,.30);}
+body.zm2 .zp-ck:hover{border-color:var(--em); color:var(--em); background:rgba(52,211,153,.08);}
+body.zm2 .zp-row .item-name{font-weight:600;}
+body.zm2 .zp-more{color:var(--text-dim);}
+
+/* ---- Listes, coches, étiquettes ---- */
+body.zm2 .item{border-bottom-color:rgba(167,139,250,.09);}
+body.zm2 .chk{border-radius:9px; border-color:rgba(196,181,253,.40); background:rgba(255,255,255,.03);}
+body.zm2 .chk.done{background:linear-gradient(145deg,#6ee7b7,#059669); color:#03261a; border-color:transparent; box-shadow:0 0 0 3px rgba(52,211,153,.14), 0 0 14px rgba(52,211,153,.45);}
+
+/* Les listes (quêtes, routines, objectifs…) deviennent des cartes : chaque ligne se lit d'un coup d'œil */
+body.zm2 .panel > .item{border:1px solid rgba(255,255,255,.06); border-bottom:1px solid rgba(255,255,255,.06); border-radius:14px; margin:0 0 6px; padding:8px 8px 8px 10px; gap:9px;
+  background:linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.015));}
+/* compactes : titre sur une ligne quand c'est possible, méta et XP sur la même ligne, boutons plus petits */
+body.zm2 .panel > .item .item-name{font-size:14px; line-height:1.3;}
+body.zm2 .panel > .item .item-meta{row-gap:2px; margin-top:2px;}
+body.zm2 .panel > .item .icon-btn{width:34px; height:34px; min-width:34px;}
+body.zm2 .panel > .item .pri-dot{margin-right:-3px;}
+body.zm2 .panel > .item:has(.chk.done){background:linear-gradient(90deg, rgba(52,211,153,.08), rgba(255,255,255,.015) 60%); border-color:rgba(52,211,153,.18);}
+body.zm2 .item .icon-btn{border-radius:12px; background:rgba(255,255,255,.04); border-color:rgba(255,255,255,.07);}
+body.zm2 .xp-tag{color:var(--em-hi);}
+/* Étapes du blocus en cartes, avec la couleur de la matière à gauche */
+body.zm2 .today-card .zp-row{border:1px solid rgba(255,255,255,.06) !important; border-radius:16px; margin:8px 0 0; padding:10px 10px 10px 0 !important; overflow:hidden;
+  background:linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.012));}
+body.zm2 .today-card .zp-row .zp-bar{border-radius:0 4px 4px 0;}
+
+/* ---- Boutons ---- */
+body.zm2 .btn{border-radius:14px; border:1px solid rgba(214,201,255,.28); background:linear-gradient(180deg,#9466ff,#6d28d9);
+  box-shadow:0 12px 26px -14px rgba(124,58,237,.95), inset 0 1px 0 rgba(255,255,255,.24);}
+body.zm2 .btn.ghost{background:rgba(255,255,255,.04); border-color:rgba(255,255,255,.09); color:#d4cdee; box-shadow:none;}
+body.zm2 .tab-btn.small{background:rgba(255,255,255,.035); border-color:rgba(255,255,255,.07);}
+body.zm2 .tab-btn.small.active{background:linear-gradient(180deg, rgba(139,92,246,.42), rgba(109,40,217,.2)); border-color:rgba(214,201,255,.4);
+  box-shadow:0 8px 20px -12px rgba(124,58,237,.9);}
+
+/* ---- Blocus (Agenda) ---- */
+body.zm2 .zp-ex{border:1px solid rgba(255,255,255,.06); border-radius:16px; margin:0 0 8px; padding:12px 12px 10px;
+  background:linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.012));}
+body.zm2 .zp-ex-h b{font-size:15.5px;}
+body.zm2 .zp-ex-h b i{box-shadow:0 0 8px currentColor;}
+body.zm2 .zp-ex-h span{padding:2px 8px; border-radius:999px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.07);}
+body.zm2 .zp-day{padding:10px 4px;}
+body.zm2 .zp-day.now{padding:10px 12px; border-radius:16px;}
+body.zm2 .zp-dr{padding:6px 8px 6px 0; border-radius:12px;}
+body.zm2 .zp-day.now .zp-dr{background:rgba(255,255,255,.03);}
+body.zm2 .zp-bar2{height:7px; background:rgba(255,255,255,.06); box-shadow:inset 0 1px 2px rgba(0,0,0,.5);}
+body.zm2 .zp-day.now{background:linear-gradient(180deg, rgba(139,92,246,.14), rgba(139,92,246,.04)); border:1px solid rgba(196,181,253,.20);}
+body.zm2 .zp-note.ok{color:var(--em-hi);}
+
+/* ---- Navigation du bas : pilule active + trait vert ---- */
+body.zm2 .tabbar{background:rgba(11,9,21,.84); border:1px solid rgba(196,181,253,.15); border-radius:26px;
+  box-shadow:0 22px 46px -14px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.07);}
+body.zm2 .tabbar .tab-btn{position:relative;}
+body.zm2 .tabbar .tab-btn.active{background:linear-gradient(180deg, rgba(139,92,246,.32), rgba(109,40,217,.10)); box-shadow:inset 0 0 0 1px rgba(214,201,255,.20);}
+body.zm2 .tabbar .tab-btn.active::after{content:''; position:absolute; top:4px; left:50%; width:18px; height:3px; margin-left:-9px; border-radius:3px;
+  background:linear-gradient(90deg,#a78bfa,#34d399); box-shadow:0 0 10px rgba(52,211,153,.7);}
+
+/* ---- Bouton + : plus petit, plus net ---- */
+body.zm2 .fab{width:50px; height:50px; border-radius:17px; font-size:24px; background:linear-gradient(145deg,#a78bfa,#6d28d9);
+  box-shadow:0 14px 30px -10px rgba(124,58,237,.95), inset 0 1px 0 rgba(255,255,255,.32), 0 0 0 1px rgba(214,201,255,.22);}
+
+/* ==================== v2 · 2e passe : tous les onglets + « âme » ==================== */
+
+/* ---- Âme : des ombres qui montent dans l'en-tête (remplace le halo) ---- */
+@keyframes zmMotes{0%{transform:translate3d(0,14px,0); opacity:0;} 15%{opacity:.9;} 85%{opacity:.7;} 100%{transform:translate3d(0,-26px,0); opacity:0;}}
+body.zm2 .panel.head::after{animation:none; top:0; right:0; bottom:0; left:auto; width:62%; height:auto; border-radius:0; opacity:1;
+  background:
+    radial-gradient(circle at 18% 78%, rgba(110,231,183,.85) 0 1.4px, transparent 2.4px),
+    radial-gradient(circle at 42% 62%, rgba(196,181,253,.9) 0 1.2px, transparent 2.2px),
+    radial-gradient(circle at 64% 84%, rgba(196,181,253,.7) 0 1.6px, transparent 2.6px),
+    radial-gradient(circle at 80% 54%, rgba(110,231,183,.6) 0 1.1px, transparent 2px),
+    radial-gradient(circle at 92% 74%, rgba(196,181,253,.8) 0 1.3px, transparent 2.3px),
+    radial-gradient(circle at 30% 40%, rgba(196,181,253,.5) 0 1px, transparent 1.8px),
+    radial-gradient(ellipse 80% 70% at 85% 10%, rgba(139,92,246,.22), transparent 70%);
+  -webkit-mask:linear-gradient(90deg, transparent, #000 35%); mask:linear-gradient(90deg, transparent, #000 35%);}
+body.zm2 #app .panel.head::after{animation:zmMotes 7s ease-in-out var(--zk-hd, 0s) infinite;}
+body.zm2 .panel.head.compact::after{display:none;}
+/* Routines (onglet Quêtes) : mêmes cartes compactes que les quêtes */
+body.zm2 .rc-row{border:1px solid rgba(255,255,255,.06) !important; border-radius:14px; margin:0 0 6px; padding:8px 8px 8px 12px;
+  background:linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.015));}
+
+/* ---- Âme : chaque titre de section se prolonge d'un trait (fenêtre du Système) ---- */
+body.zm2 .eyebrow::after{content:''; flex:1; height:1px; margin-left:4px; background:linear-gradient(90deg, rgba(167,139,250,.35), rgba(52,211,153,.12) 60%, transparent);}
+body.zm2 .zk-gl-h .eyebrow::after{display:none;}
+
+/* ---- Sous-onglets (Quêtes · Routines · Objectifs · Sport, Stats · Succès) : un seul contrôle segmenté ---- */
+body.zm2 .zk-qnav, body.zm2 .zk-pnav{gap:3px; padding:4px; border-radius:18px; background:rgba(10,8,19,.72); border:1px solid rgba(196,181,253,.13);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.04), 0 12px 26px -20px rgba(0,0,0,.9); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);}
+body.zm2 .zk-qnav .tab-btn.small, body.zm2 .zk-pnav .tab-btn.small{position:relative; border:none; background:transparent; box-shadow:none; color:var(--text-faint); min-height:38px; border-radius:14px;}
+body.zm2 .zk-qnav .tab-btn.small.active, body.zm2 .zk-pnav .tab-btn.small.active{color:#fff;
+  background:linear-gradient(180deg, rgba(139,92,246,.45), rgba(109,40,217,.22)); box-shadow:inset 0 0 0 1px rgba(214,201,255,.28), 0 8px 18px -10px rgba(124,58,237,.95);}
+body.zm2 .zk-qnav .tab-btn.small.active::after, body.zm2 .zk-pnav .tab-btn.small.active::after{content:''; position:absolute; bottom:4px; left:50%; width:14px; height:2px; margin-left:-7px; border-radius:2px;
+  background:linear-gradient(90deg,#a78bfa,#34d399);}
+
+/* Objectifs : « ✓ Fait » = valider, donc vert comme partout ailleurs */
+body.zm2 .zk-gstep button{background:linear-gradient(160deg,#6ee7b7,#059669) !important; color:#03261a !important; border:none !important;
+  box-shadow:0 8px 18px -8px rgba(16,185,129,.8), inset 0 1px 0 rgba(255,255,255,.35) !important; font-weight:700;}
+body.zm2 .zk-gstep{border-radius:14px;}
+
+/* ---- En-tête compact (autres onglets) ---- */
+body.zm2 .panel.head.compact{padding:14px 16px;}
+body.zm2 .panel.head.compact .rank-badge{box-shadow:0 0 16px color-mix(in srgb, currentColor 30%, transparent), inset 0 0 0 1px color-mix(in srgb, currentColor 30%, transparent);}
+
+/* ---- États vides : un cadre en pointillés au lieu d'une ligne de texte perdue ---- */
+body.zm2 .empty{margin:6px 0; padding:16px 12px; border-radius:14px; border:1px dashed rgba(196,181,253,.22); background:rgba(255,255,255,.015); letter-spacing:1px;}
+
+/* ---- Progrès : carte de rang avec la lumière de son rang ---- */
+body.zm2 .zk-rk{background:
+    radial-gradient(ellipse 55% 75% at 18% 40%, color-mix(in srgb, var(--rc, #34d399) 22%, transparent), transparent 70%),
+    linear-gradient(160deg, var(--bg-panel), var(--bg-panel-2));}
+body.zm2 .zk-rk-t{font-family:'Cinzel', serif; letter-spacing:1px;}
+/* Radar des stats : grille violette, zone remplie violet → points verts, libellés lisibles */
+body.zm2 .panel svg polygon[stroke="#1b2942"], body.zm2 .panel svg line[stroke="#1b2942"]{stroke:rgba(167,139,250,.20);}
+body.zm2 .panel svg polygon[style*="drop-shadow"]{fill:rgba(139,92,246,.28); stroke:#a78bfa; stroke-width:1.5; filter:drop-shadow(0 0 10px rgba(139,92,246,.75)) !important;}
+body.zm2 .panel svg circle[fill="#22e5ff"]{fill:#6ee7b7; filter:drop-shadow(0 0 4px rgba(52,211,153,.9));}
+body.zm2 .panel svg text[fill="#8fa3c4"]{fill:#cfc8ea; font-family:'Sora', sans-serif; font-size:11px; font-weight:600; letter-spacing:.5px;}
+body.zm2 .panel svg text[fill="#22e5ff"]{fill:#6ee7b7; font-family:'Sora', sans-serif; font-size:11px;}
+body.zm2 .rank-seg{height:6px;}
+body.zm2 .rank-seg.filled{background:linear-gradient(90deg,#8b5cf6,#34d399); box-shadow:0 0 10px rgba(52,211,153,.4);}
+body.zm2 .ach-card{border-radius:18px; border-color:rgba(255,255,255,.07); background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.012));}
+body.zm2 .ach-card.on{border-color:rgba(214,201,255,.22); background:radial-gradient(ellipse at 50% 0%, rgba(167,139,250,.14), transparent 70%), rgba(255,255,255,.02);}
+
+/* ---- Agenda : modèles de semaine en vraies cartes ---- */
+body.zm2 .preset-btn{position:relative; border-radius:16px; padding:13px 34px 13px 14px; border:1px solid rgba(255,255,255,.08);
+  background:linear-gradient(135deg, rgba(139,92,246,.10), rgba(255,255,255,.02) 60%);}
+body.zm2 .preset-btn::after{content:'\203A'; position:absolute; right:14px; top:50%; transform:translateY(-50%); font-size:20px; color:#c4b5fd;}
+body.zm2 .preset-btn b{color:#fff;}
+
+/* ---- Fenêtres (modales) : même verre, bordure en dégradé, titre en Cinzel ---- */
+body.zm2 .overlay{background:rgba(4,3,9,.74); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);}
+body.zm2 .modal{position:relative; border:1px solid transparent; border-radius:24px;
+  background:linear-gradient(165deg, rgba(25,20,44,.97), rgba(9,7,17,.98)) padding-box,
+             linear-gradient(155deg, rgba(214,201,255,.45), rgba(167,139,250,.08) 40%, rgba(52,211,153,.28)) border-box;
+  box-shadow:0 40px 90px -30px rgba(0,0,0,.95), 0 0 60px -30px rgba(124,58,237,.7);}
+body.zm2 .modal h3{font-family:'Cinzel', serif; font-size:18px; letter-spacing:1px;
+  background:linear-gradient(180deg,#fff 35%,#d9cfff); -webkit-background-clip:text; background-clip:text; color:transparent;}
+body.zm2 .modal input, body.zm2 .modal select, body.zm2 .modal textarea, body.zm2 .qs-input{border-radius:12px; background:rgba(255,255,255,.04); border-color:rgba(255,255,255,.1);}
+body.zm2 .modal input:focus, body.zm2 .modal select:focus, body.zm2 .modal textarea:focus{border-color:rgba(167,139,250,.6); box-shadow:0 0 0 3px rgba(139,92,246,.18);}
+
+/* ---- Bas de page ---- */
+body.zm2 .foot-row{opacity:.75;}
+
+/* ==================== v2 · 3e passe : une identité par onglet ==================== */
+
+/* ---- FOCUS : la « chambre d'entraînement ». Cadran SVG autour du minuteur (Réglages Pomodoro > « Cadran autour du minuteur »,
+   activé par défaut, Monarque seulement) : lunette fine, 60 graduations nettes (majeures toutes les 5), disque en verre avec reflet,
+   anneau du temps restant à bouts arrondis (violet → vert) et tête lumineuse. Les sessions du jour = 4 orbes. ---- */
+body.zm2 .panel:has(> .zd){
+  background:
+    radial-gradient(circle at 50% 60%, rgba(124,58,237,.26), transparent 40%),
+    radial-gradient(circle at 50% 60%, rgba(16,185,129,.07), transparent 60%),
+    linear-gradient(180deg, rgba(16,12,30,.94), rgba(4,3,9,.97));}
+.zd{position:relative; width:min(292px, 80vw); aspect-ratio:1; margin:10px auto 14px;}
+.zd svg{position:absolute; inset:0; width:100%; height:100%; overflow:visible;}
+.zd-bezel{fill:rgba(255,255,255,.012); stroke:url(#zdRim); stroke-width:1;}
+.zd-ticks line{stroke:rgba(214,201,255,.24); stroke-width:1; stroke-linecap:round;}
+.zd-ticks line.mj{stroke:rgba(240,236,255,.85); stroke-width:2;}
+.zd-face{stroke:url(#zdRim); stroke-width:1;}
+.zd-sheen{opacity:1;}
+.zd-track{fill:none; stroke:rgba(255,255,255,.06); stroke-width:7;}
+.zd-arc{fill:none; stroke:url(#zdArc); stroke-width:7; stroke-linecap:round; transition:stroke-dashoffset .9s linear;}
+.zd-head{fill:#fff; stroke:#6ee7b7; stroke-width:2.5; transition:cx .9s linear, cy .9s linear;}
+@keyframes zdPulse{0%,100%{stroke-opacity:1; stroke-width:2.5;} 50%{stroke-opacity:.55; stroke-width:5;}}
+.zd.run .zd-head{animation:zdPulse 2.2s ease-in-out infinite;}
+.zd.is-break .zd-arc{stroke:#34d399;} .zd.is-break .zd-head{stroke:#a7f3d0;}
+.zd-in{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; pointer-events:none;}
+.zd-in .pomo-mode{margin:0 0 2px; font-size:10px; letter-spacing:4px; color:rgba(214,201,255,.8);}
+.zd-in .pomo-mode.break{color:#6ee7b7;}
+.zd-in .pomo-timer{margin:0; font-size:clamp(44px, 14vw, 56px); font-weight:300; letter-spacing:2px; line-height:1; filter:drop-shadow(0 4px 18px rgba(139,92,246,.55));}
+.zd-sub{font-size:11.5px; color:var(--text-faint); letter-spacing:.5px; font-variant-numeric:tabular-nums;}
+/* intention : une ligne fine sous le cadran */
+body.zm2 .panel:has(> .zd) > .pomo-intent input{background:transparent; border:none; border-bottom:1px solid rgba(196,181,253,.28); border-radius:0; box-shadow:none; font-style:italic;}
+body.zm2 .panel:has(> .zd) > .pomo-intent input:focus{border-bottom-color:#a78bfa;}
+/* gros bouton pilule lumineux */
+body.zm2 .panel:has(> .zd) > .pomo-controls .btn:not(.ghost){min-width:220px; min-height:56px; border-radius:999px; font-size:15px; letter-spacing:3px;
+  background:linear-gradient(180deg,#a37bff,#6d28d9); box-shadow:0 18px 40px -14px rgba(124,58,237,1), 0 0 0 6px rgba(139,92,246,.12), inset 0 1px 0 rgba(255,255,255,.3);}
+/* sessions du jour : 4 orbes */
+body.zm2 .panel:has(> .zd) > .pomo-goal-track{justify-content:center; gap:14px; margin:12px 0 6px;}
+body.zm2 .panel:has(> .zd) > .pomo-goal-track .pomo-goal-seg{flex:0 0 14px; height:14px; border-radius:50%; background:rgba(255,255,255,.05); border:1.5px solid rgba(196,181,253,.35);}
+body.zm2 .panel:has(> .zd) > .pomo-goal-track .pomo-goal-seg.filled{background:radial-gradient(circle at 35% 30%, #d1fae5, #34d399 45%, #059669); border-color:transparent; box-shadow:0 0 12px rgba(52,211,153,.8);}
+
+/* ---- NUTRITION : la « braise ». Une carte chaude (orange / ambre) qui se distingue du violet,
+   jetons de protéines brillants, et dans la fenêtre, les repas en frise verticale. ---- */
+body.zm2 #app .today-card:has(.nu-hero){margin:12px -4px; padding:16px 14px 14px; border-radius:22px; border:1px solid rgba(255,170,120,.24) !important;
+  background:
+    radial-gradient(ellipse 70% 75% at 0% 0%, rgba(255,138,92,.24), transparent 62%),
+    radial-gradient(ellipse 60% 70% at 100% 100%, rgba(245,170,70,.12), transparent 62%),
+    linear-gradient(160deg, rgba(44,22,22,.70), rgba(18,10,16,.75));
+  box-shadow:inset 0 1px 0 rgba(255,220,200,.08), 0 18px 40px -26px rgba(255,110,60,.55);}
+body.zm2 .today-card:has(.nu-hero) .today-card-title{color:#ffd2bd;}
+body.zm2 .today-card:has(.nu-hero) .today-card-title::before, body.zm2 .modal:has(.nu-sum) .nu-sec::before{background:linear-gradient(180deg,#ffb08f,#f59e0b);}
+body.zm2 .nu-ring circle[stroke="#ff8a5c"]{stroke:#ff9d72; filter:drop-shadow(0 0 6px rgba(255,138,92,.9));}
+body.zm2 .nu-ring circle[stroke="rgba(255,255,255,.08)"]{stroke:rgba(255,170,120,.14);}
+body.zm2 .nu-ring b{color:#fff; text-shadow:0 0 14px rgba(255,138,92,.7);}
+body.zm2 .nu-hero-r > span{color:#ffb08f; font-weight:700; letter-spacing:1.5px;}
+body.zm2 .nu-bar-t{height:8px; border-radius:8px; background:rgba(255,255,255,.06) !important; border:none !important;}
+/* jetons de protéines */
+body.zm2 .nu-favs button{border-radius:18px; border:1px solid rgba(255,200,170,.28);
+  background:linear-gradient(160deg, rgba(255,138,92,.34), rgba(190,64,34,.16) 70%);
+  box-shadow:inset 0 1px 0 rgba(255,235,220,.22), 0 12px 24px -16px rgba(255,110,60,.9);}
+body.zm2 .nu-favs button b{font-size:18px; color:#fff; text-shadow:0 0 12px rgba(255,138,92,.9);}
+body.zm2 .nu-favs button span, body.zm2 .nu-favs button em{color:#ffd9c7;}
+body.zm2 .nu-favs .nu-fav-add{background:transparent; border:1.5px dashed rgba(255,200,170,.35); box-shadow:none; color:#ffb08f;}
+/* « J'ai mangé » : l'action de la nutrition, en braise */
+body.zm2 .today-card:has(.nu-hero) .btn:not(.ghost), body.zm2 .modal:has(.nu-sum) .nu-acts .btn:first-child{
+  background:linear-gradient(180deg,#ff9f70,#e0552c); border:1px solid rgba(255,215,195,.35); color:#fff;
+  box-shadow:0 12px 26px -12px rgba(255,100,50,.95), inset 0 1px 0 rgba(255,255,255,.3);}
+/* fenêtre Nutrition */
+body.zm2 .modal:has(.nu-sum){background:linear-gradient(170deg, rgba(40,22,24,.97), rgba(12,8,14,.98) 45%) padding-box,
+  linear-gradient(155deg, rgba(255,190,150,.55), rgba(255,138,92,.08) 40%, rgba(245,158,11,.30)) border-box;
+  box-shadow:0 40px 90px -30px rgba(0,0,0,.95), 0 0 70px -30px rgba(255,110,60,.6);}
+body.zm2 .modal:has(.nu-sum) h3{background:linear-gradient(180deg,#fff 35%,#ffd2bd); -webkit-background-clip:text; background-clip:text; color:transparent;}
+body.zm2 .modal:has(.nu-sum) .nu-sum{border-radius:20px; border:1px solid rgba(255,190,150,.22);
+  background:radial-gradient(ellipse 60% 100% at 22% 50%, rgba(255,138,92,.22), transparent 70%), rgba(20,10,14,.6);}
+body.zm2 .modal:has(.nu-sum) .nu-sec{color:#ffd2bd; font-weight:700;}
+body.zm2 .modal:has(.nu-sum) .nu-sec::before{content:''; display:inline-block; width:3px; height:11px; margin-right:8px; vertical-align:-1px; border-radius:2px;}
+/* repas en frise : un point par repas relié par un trait ; vert quand c'est noté, orange quand c'est ouvert */
+body.zm2 .nu-meal{position:relative; margin-left:24px; border-radius:16px; border-color:rgba(255,200,170,.10);
+  background:linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.012));}
+body.zm2 .nu-meal::before{content:''; position:absolute; left:-21px; top:15px; width:10px; height:10px; border-radius:50%; background:#120b12; border:2px solid rgba(255,170,120,.55);}
+body.zm2 .nu-meal::after{content:''; position:absolute; left:-16px; top:31px; bottom:-14px; width:2px; border-radius:2px; background:linear-gradient(rgba(255,170,120,.35), rgba(255,170,120,.06));}
+body.zm2 .nu-meal:not(:has(~ .nu-meal))::after{display:none;}
+body.zm2 .nu-meal.open{border-color:rgba(255,160,110,.45); box-shadow:0 10px 26px -14px rgba(255,110,60,.7);}
+body.zm2 .nu-meal.open::before{background:#ff8a5c; border-color:#ffd2bd; box-shadow:0 0 12px #ff8a5c;}
+body.zm2 .nu-meal.done{border-color:rgba(52,211,153,.30); background:linear-gradient(90deg, rgba(52,211,153,.08), rgba(255,255,255,.012) 60%);}
+body.zm2 .nu-meal.done::before{background:#34d399; border-color:#a7f3d0; box-shadow:0 0 12px #34d399;}
+body.zm2 .nu-meal.done .nu-chk{background:linear-gradient(145deg,#6ee7b7,#059669); border-color:transparent; color:#03261a;}
+body.zm2 .modal:has(.nu-sum) .nu-chips button.on, body.zm2 .modal:has(.nu-sum) .nu-seg button.on{border-color:#ff9d72; background:rgba(255,138,92,.16); box-shadow:0 0 14px rgba(255,138,92,.35);}
+
+/* ---- NUTRITION (tous les styles) : à quel repas va le jeton + annuler juste après ---- */
+.nu-to{font-size:11.5px; color:var(--text-faint); margin:6px 2px 0; text-align:center;}
+.nu-to b{color:var(--text-dim); font-weight:600;}
+.nu-undo{display:flex; align-items:center; gap:12px; padding:10px 10px 10px 16px; border-radius:14px; pointer-events:auto;
+  background:rgba(18,14,28,.96); border:1px solid rgba(255,255,255,.12); box-shadow:0 18px 40px -16px rgba(0,0,0,.9); animation:toastIn .25s ease backwards;
+  font-size:13px; color:var(--text); max-width:360px; width:100%;}
+.nu-undo span{flex:1; min-width:0;} .nu-undo span em{display:block; font-style:normal; font-size:11.5px; color:var(--text-dim);}
+.nu-undo button{flex:none; border:none; border-radius:10px; padding:8px 12px; font:inherit; font-weight:700; cursor:pointer; background:rgba(255,255,255,.08); color:#fff;}
+body.zm2 .nu-undo{border-color:rgba(255,190,150,.30);} body.zm2 .nu-undo button{background:rgba(255,138,92,.18); color:#ffd2bd;}
+body.zm2 .today-card:has(.nu-hero) .nu-to{color:rgba(255,210,190,.7);} body.zm2 .today-card:has(.nu-hero) .nu-to b{color:#ffd2bd;}
+body.zm2 .today-card:has(.nu-hero) .btn.ghost.nu-again{border-color:rgba(255,200,170,.3); color:#ffd2bd; background:rgba(255,138,92,.08);}
+
+/* ---- HYDRATATION (Monarque) : la carte « aqua », bouteille plus grande ---- */
+body.zm2 #app .today-card:has(.water-panel){border:1px solid rgba(120,220,255,.30) !important;
+  background:
+    radial-gradient(ellipse 70% 90% at 0% 30%, rgba(34,200,255,.30), transparent 64%),
+    radial-gradient(ellipse 60% 70% at 100% 100%, rgba(52,211,153,.08), transparent 62%),
+    linear-gradient(160deg, rgba(10,30,44,.66), rgba(8,12,22,.72));
+  box-shadow:inset 0 1px 0 rgba(200,240,255,.07), 0 18px 40px -26px rgba(34,180,255,.5);}
+body.zm2 .today-card:has(.water-panel) .today-card-title{color:#bfefff;}
+body.zm2 .today-card:has(.water-panel) .today-card-title::before{background:linear-gradient(180deg,#7fe3ff,#34d399);}
+body.zm2 .w-cmp{gap:16px;}
+body.zm2 .w-cmp .bottle-box{width:92px;} body.zm2 .w-cmp .bottle-box svg{width:92px; max-width:92px !important; filter:drop-shadow(0 10px 22px rgba(34,200,255,.35));}
+body.zm2 .today-card:has(.water-panel) .water-amount{font-size:30px; font-weight:700; letter-spacing:-.5px;}
+body.zm2 .today-card:has(.water-panel) .w-cmp-b .btn:not(.ghost){background:linear-gradient(180deg,#38c9f0,#0e7fae); border-color:rgba(190,240,255,.35);
+  box-shadow:0 12px 24px -12px rgba(20,160,230,.95), inset 0 1px 0 rgba(255,255,255,.3);}
+body.zm2 .today-card:has(.water-panel) .w-cmp-b .btn.ghost{border-color:rgba(160,230,255,.22); color:#bfefff;}
+
+/* ---- JOUR (Monarque) : chaque module a sa carte et sa couleur ---- */
+body.zm2 #app > .panel > .today-card{margin:12px 0 0; padding:14px; border-radius:20px; border:1px solid rgba(255,255,255,.07); border-bottom:1px solid rgba(255,255,255,.07);
+  background:linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.01));}
+body.zm2 #app > .panel > .today-card.zp-card{border-color:rgba(196,181,253,.20);
+  background:radial-gradient(ellipse 70% 60% at 0% 0%, rgba(139,92,246,.18), transparent 65%), linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));}
+body.zm2 #app > .panel > .today-card:has(.zk-segbar){border-color:rgba(52,211,153,.16);
+  background:radial-gradient(ellipse 70% 60% at 100% 0%, rgba(52,211,153,.10), transparent 65%), linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));}
+body.zm2 #app > .panel > .today-card:has(.pomo-goal-track){border-color:rgba(127,212,255,.16);
+  background:radial-gradient(ellipse 70% 70% at 100% 50%, rgba(99,102,241,.16), transparent 65%), linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));}
+body.zm2 #app > .panel > .today-card:has(.pomo-goal-track) .pomo-goal-seg.filled{background:linear-gradient(90deg,#8b5cf6,#34d399);}
+body.zm2 #app > .panel > .today-card:has(.nu-hero){margin:12px 0 0;}
+body.zm2 .today-card .zp-row{background:rgba(0,0,0,.18) !important;}
+
+@media (prefers-reduced-motion: reduce){ body.zm2 #app .panel.head::after, .zd.run .zd-head{animation:none !important;} }
+
+/* ==================== 28/11 : ERGONOMIE MONARQUE ==================== */
+/* Score de productivité (carte de Jour + 7 jours dans Stats) */
+body.zm2 .zk-allset.zm-score{text-align:left; padding:16px;}
+.zs-top{display:flex; align-items:center; gap:16px;}
+.zs-ring{position:relative; width:84px; height:84px; flex:none;} .zs-ring svg{position:absolute; inset:0; width:100%; height:100%;}
+.zs-bg{fill:none; stroke:rgba(255,255,255,.07); stroke-width:7;} .zs-fg{fill:none; stroke:url(#zsGrad); stroke-width:7; stroke-linecap:round; filter:drop-shadow(0 0 6px rgba(139,92,246,.6)); transition:stroke-dashoffset .9s ease;}
+.zs-ring > div{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1;}
+.zs-ring b{font-size:26px; font-weight:700; color:#fff; font-variant-numeric:tabular-nums;} .zs-ring span{font-size:10.5px; color:var(--text-faint); margin-top:2px;}
+.zs-txt{min-width:0;} body.zm2 .zm-score .zk-allset-t{font-size:20px;} body.zm2 .zm-score .zs-txt .zk-allset-s{margin-top:4px;}
+.zs-rows{display:flex; flex-direction:column; gap:8px; margin:14px 0 12px;}
+.zs-r{display:grid; grid-template-columns:104px 1fr auto; align-items:center; gap:10px; font-size:12.5px;}
+.zs-r span{color:var(--text-dim);} .zs-r b{font-weight:600; color:var(--text); font-variant-numeric:tabular-nums; white-space:nowrap;}
+.zs-r i{height:6px; border-radius:6px; background:rgba(255,255,255,.07); overflow:hidden;} .zs-r i em{display:block; height:100%; border-radius:6px; background:linear-gradient(90deg,#8b5cf6,#34d399);}
+body.zm2 .zm-score .btn{width:100%;}
+.zs-week{display:grid; grid-template-columns:repeat(7, 1fr); gap:8px; height:130px; margin-top:14px; align-items:end;}
+.zs-week > div{height:100%; display:flex; flex-direction:column; align-items:center; gap:4px;}
+.zs-week em{font-style:normal; font-size:11.5px; color:var(--text-dim); min-height:14px; font-variant-numeric:tabular-nums;}
+.zs-week i{flex:1; width:100%; max-width:30px; border-radius:8px; background:rgba(255,255,255,.04); display:flex; align-items:flex-end; overflow:hidden;}
+.zs-week u{display:block; width:100%; border-radius:8px; background:linear-gradient(180deg,#a78bfa,#6d28d9);}
+.zs-week .now u{background:linear-gradient(180deg,#6ee7b7,#8b5cf6);} .zs-week .now em, .zs-week .now span{color:#fff; font-weight:700;}
+.zs-week span{font-size:11.5px; color:var(--text-faint);}
+/* Agenda : le blocus dans la plage « Étude » */
+.sb-zp{margin-top:6px; padding:6px 10px; border-radius:10px; font-size:12.5px; line-height:1.35; background:rgba(139,92,246,.12); border:1px solid rgba(196,181,253,.22); color:var(--text); cursor:pointer;}
+.sb-zp span{font-weight:600;} .sb-zp.done{background:rgba(52,211,153,.10); border-color:rgba(52,211,153,.3); color:#a7f3d0; cursor:default;}
+/* « Annuler » après une quête validée : vert (réussite) */
+body.zm2 .nu-undo.q{border-color:rgba(52,211,153,.35);} body.zm2 .nu-undo.q button{background:rgba(52,211,153,.16); color:#a7f3d0;}
+/* Le + recouvre un bouton : il se range à moitié contre le bord, toujours touchable */
+body.zm2 .fab.fab-cover:not(.fab-away){transform:translateX(30px) scale(.86); opacity:.92;}
+/* Jour : repli des modules. Le bouton chevron est en haut à droite de chaque carte ; replié, seul le titre (qui résume) reste. */
+.zm-fold{display:none;}
+body.zm2 .today-card{position:relative;}
+body.zm2 .zm-fold{display:grid; place-items:center; position:absolute; top:6px; right:6px; z-index:2; width:40px; height:40px; border:none; border-radius:12px; background:transparent; cursor:pointer; color:rgba(214,201,255,.7);}
+body.zm2 .zm-fold::before{content:''; width:9px; height:9px; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:translateY(-2px) rotate(45deg); transition:transform .25s var(--zk-ease, ease);}
+body.zm2 .zm-folded > .zm-fold::before{transform:translateY(1px) rotate(-135deg);}
+body.zm2 .zm-fold:hover, body.zm2 .zm-fold:focus-visible{background:rgba(255,255,255,.06); color:#fff;}
+body.zm2 .today-card:has(> .zm-fold) > .today-card-title{margin-right:36px;}
+body.zm2 .today-card:has(> .zm-fold) > .today-card-title .tc-go{margin-right:2px;}
+body.zm2 #app > .panel > .today-card.zm-folded{padding-top:12px; padding-bottom:12px;}
+body.zm2 .today-card.zm-folded > :not(.today-card-title):not(.zm-fold){display:none !important;}
+body.zm2 .today-card.zm-folded > .today-card-title{margin-bottom:0;}
+/* Agenda : les jours suivants du plan sont repliés, avec un résumé par matière ; un toucher les déplie */
+.zp-dsum{display:none;}
+body.zm2 .zp-day.zpd-fold > .zp-day-h{cursor:pointer; min-height:36px; align-items:center;}
+body.zm2 .zp-day.zpd-fold > .zp-day-h::after{content:''; width:8px; height:8px; margin:0 4px 0 10px; border-right:2px solid #c4b5fd; border-bottom:2px solid #c4b5fd; transform:rotate(-45deg); transition:transform .2s; flex:none;}
+body.zm2 .zp-day.zpd-fold.open > .zp-day-h::after{transform:rotate(45deg);}
+body.zm2 .zp-day.zpd-fold:not(.open) > .zp-dr:not(.ex){display:none;}
+body.zm2 .zp-day.zpd-fold:not(.open) > .zp-dsum{display:flex; flex-wrap:wrap; gap:4px 14px; margin:2px 0 2px; font-size:12.5px; color:var(--text-dim);}
+.zp-dsum i{display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:6px; vertical-align:0;}
+/* Zones tactiles : au moins ~40 px même quand l'élément est petit */
+body.zm2 .panel.head .icon-btn{width:40px; height:40px;}
+body.zm2 .fd-wrap{position:relative;} body.zm2 .fd-wrap::after{content:''; position:absolute; inset:-10px -4px -10px 0;}
+body.zm2 .nu-goal-link{position:relative;} body.zm2 .nu-goal-link::after{content:''; position:absolute; inset:-12px -6px;}
+body.zm2 .zk-gl-h .eyebrow + *{min-height:40px;}
 </style>
 </head>
 <body>
@@ -2912,7 +3527,7 @@ body.zkb .mini-switch::before{content:''; position:absolute; inset:-13px -6px;}
 <script>
 /* ========================= STORAGE (Claude artifact OR standalone phone) ========================= */
 const STORAGE_KEY = 'sl-tracker-state-v1';
-const APP_VERSION = '131';
+const APP_VERSION = '2026-11-22';
 // 19/11 (7) : ton contact (Instagram « @pseudo » ou e-mail). Vide = le bouton « Ton avis » reste caché.
 const ZK_CONTACT = '';
 function zkContactUrl(subject, body){ const c = (ZK_CONTACT || '').trim(); if(!c) return null;
@@ -5276,7 +5891,11 @@ function qsAfterGoal(g){ if(!window.__qsHold) return; if(!g || g.progressType !=
     <div class="qs-lead">${n} chapitre${n > 1 ? 's' : ''}${dt ? ` · examen le ${dt}` : ' · sans date pour l\'instant'}</div>
     <p style="margin:10px 0 4px; font-size:14px;">Tu as d'autres examens ? Ajoute chaque matière à part, avec sa date : le plan de révision s'occupe d'abord de l'examen le plus proche.</p>
     <div class="modal-actions"><button class="btn ghost" onclick="closeModal(); setTimeout(qsChainNext, 150)">C'est tout</button><button class="btn" onclick="closeModal(); setTimeout(()=>qsGoalForm({gtype:'exam'}, true), 150)">+ Une autre matière</button></div>`); }
-function qsChainEnd(){ if(!window.__qsHold) return; window.__qsHold = false; clearInterval(window.__qsW); window.__qsForms = []; try{ render(); }catch(e){} qsHoldQ.splice(0).forEach(a=>showToast(...a)); }
+function qsChainEnd(){ if(!window.__qsHold) return; window.__qsHold = false; clearInterval(window.__qsW); window.__qsForms = []; try{ render(); }catch(e){} const q = qsHoldQ.splice(0);
+  if(!zkBeta() || q.length <= 1){ q.forEach(a=>showToast(...a)); return; }
+  const xp = q.reduce((t, a)=>t + ((String(a[2] || '').match(/\+(\d+)\s*XP/) || [0, 0])[1] | 0), 0);
+  const sc = q.filter(a=>/SUCCÈS/.test(a[0] || '')).map(a=>a[1]);
+  showToast('BIEN JOUÉ', `${q.length} récompenses`, [xp ? `+${xp} XP` : '', sc.length ? `écusson ${sc.join(', ')}` : ''].filter(Boolean).join(' · '), 'reward'); }
 function qsTogglePath(k, el){ const a = qsDraft.paths = qsDraft.paths || []; const i = a.indexOf(k); if(i >= 0) a.splice(i, 1); else a.push(k);
   qsDraft.path = a[0] || null; if(el) el.classList.toggle('on', a.includes(k)); const b = document.getElementById('qsNext1'); if(b) b.disabled = !a.length; }
 function qsMods(){ const out = []; (qsDraft.paths && qsDraft.paths.length ? qsDraft.paths : [qsDraft.path]).forEach(k=>{ const p = QS_PATHS[k]; if(p) p.mods.forEach(m=>{ if(!out.includes(m)) out.push(m); }); }); return out; }
@@ -5578,7 +6197,7 @@ function hunterCardNameInput(v){
   clearTimeout(hunterCardTimer); hunterCardTimer = setTimeout(renderHunterCardPreview, 350);
 }
 async function openHunterCard(){
-  if(STATE.init && !STATE.init.card){ STATE.init.card = true; queueSave(); setTimeout(initCheck, 300); }
+  if(STATE.init && !STATE.init.card){ STATE.init.card = true; queueSave(); setTimeout(()=>{ initCheck(); try{ zkBonusCheck(); }catch(e){} }, 300); }
   const name = STATE.hunterName || '';
   openModal(`<h3>CARTE DE CHASSEUR</h3>
     <div class="field"><label for="hcName">Ton prénom sur la carte</label>
@@ -6136,7 +6755,7 @@ function themeHeaderHtml(ctx){
       <div class="mo-row">
         <div class="mo-portrait" style="--rc:${rank.color};">${heroRank(rank.label, lvl, 70)}${STATE.settings.personalAvatar ? `<span class="mo-tab">${rank.label}</span>` : ''}</div>
         <div class="mo-info">
-          <div class="mo-eyebrow">${escapeHtml(title.toUpperCase())} · RANG ${rank.label}</div>
+          <div class="mo-eyebrow">${zkBeta() ? `<span class="mo-ey">${escapeHtml(title.toUpperCase())}</span> <span class="mo-ey mo-ey-r">RANG&nbsp;${rank.label}</span>` : `${escapeHtml(title.toUpperCase())} · RANG ${rank.label}`}</div>
           <div class="mo-name">${escapeHtml(cardName())}</div>
           <div class="mo-chips"><span class="mo-chip">Niv. <b>${lvl}</b></span><span class="mo-chip gold">${streak} j de série</span>${todayXp > 0 ? `<span class="mo-chip ok">+${todayXp} XP auj.</span>` : ''}</div>
           ${bar}
@@ -6165,7 +6784,7 @@ function themeHeaderHtml(ctx){
     <div class="panel head hero hero-mh">
       <div class="mh-portrait">${STATE.settings.personalAvatar ? `<span class="mh-burst">${rank.label}</span>` : ''}${heroRank(rank.label, lvl, 88)}</div>
       <div class="mh-info">
-        <div class="mh-name">${escapeHtml(cardName().toUpperCase())}</div>
+        <div class="mh-name" ${zkBeta() && cardName().length > 6 ? `style="font-size:${Math.max(17, Math.round(30 * 6 / cardName().length))}px"` : ''}>${escapeHtml(cardName().toUpperCase())}</div>
         <div class="mh-tag">RANG ${rank.label} · ${escapeHtml(title.toUpperCase())}</div>
         <div class="mh-line">Niveau ${lvl} · <span>${streak} jour${streak>1?'s':''} de série</span></div>
         ${bar}
@@ -6196,7 +6815,7 @@ function themeHeaderHtml(ctx){
       <div class="ep-top">
         <div class="ep-hello-wrap">
           <div class="ep-date">${escapeHtml(d.charAt(0).toUpperCase()+d.slice(1))}</div>
-          <div class="ep-hello">Bonjour, Chasseur</div>
+          <div class="ep-hello">Bonjour, ${zkBeta() ? escapeHtml(cardName()) : 'Chasseur'}</div>
           ${heroTools()}
         </div>
         <div class="ep-rank">${heroRank(rank.label, lvl, 66)}</div>
@@ -6698,13 +7317,43 @@ function focusMinutesThisMonth(){
   STATE.history.forEach(h=>{ if(h.date && h.date.startsWith(monthPrefix)) total += (h.focusMinutes||0); });
   return total;
 }
+// 28/11 : CADRAN autour du minuteur (Monarque, Réglages Pomodoro > « Cadran autour du minuteur », activé par défaut).
+// SVG net : lunette, 60 graduations (majeures toutes les 5), disque en verre, anneau du temps restant (#pomoRing, mis à jour
+// par renderPomo comme celui du plein écran) et tête lumineuse au bout (#zdHead).
+const ZD_R = 112;
+function zkDialOn(){ return currentThemeId() === 'monarch' && STATE.settings.pomoDial !== false && !pomoFocusMode; }
+function zkDialHtml(){
+  const C = 2 * Math.PI * ZD_R, full = (pomoMode === 'work' ? STATE.pomo.workMin : pomoBreakNow()) * 60, frac = Math.max(0, Math.min(1, pomoRemaining / full)), a = frac * 2 * Math.PI;
+  const ticks = Array.from({length:60}, (_, i)=>{ const mj = i % 5 === 0, t = i * Math.PI / 30, r1 = mj ? 120 : 125, r2 = 131;
+    return `<line${mj ? ' class="mj"' : ''} x1="${(140 + r1 * Math.sin(t)).toFixed(2)}" y1="${(140 - r1 * Math.cos(t)).toFixed(2)}" x2="${(140 + r2 * Math.sin(t)).toFixed(2)}" y2="${(140 - r2 * Math.cos(t)).toFixed(2)}"/>`; }).join('');
+  return `<div class="zd${pomoRunning ? ' run' : ''}${pomoMode === 'break' ? ' is-break' : ''}">
+    <svg viewBox="0 0 280 280" aria-hidden="true"><defs>
+      <linearGradient id="zdArc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ddd6fe"/><stop offset=".45" stop-color="#8b5cf6"/><stop offset="1" stop-color="#34d399"/></linearGradient>
+      <radialGradient id="zdFace" cx="50%" cy="36%" r="64%"><stop offset="0" stop-color="#2d2154"/><stop offset=".62" stop-color="#150f28"/><stop offset="1" stop-color="#0a0714"/></radialGradient>
+      <linearGradient id="zdRim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8e2ff" stop-opacity=".5"/><stop offset=".5" stop-color="#a78bfa" stop-opacity=".08"/><stop offset="1" stop-color="#34d399" stop-opacity=".3"/></linearGradient>
+      <radialGradient id="zdSheen" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".09"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+      <filter id="zdGlow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+      <circle class="zd-bezel" cx="140" cy="140" r="137"/>
+      <g class="zd-ticks">${ticks}</g>
+      <circle class="zd-face" cx="140" cy="140" r="100" fill="url(#zdFace)"/>
+      <ellipse class="zd-sheen" cx="140" cy="88" rx="74" ry="34" fill="url(#zdSheen)"/>
+      <circle class="zd-track" cx="140" cy="140" r="${ZD_R}"/>
+      <circle class="zd-arc" id="pomoRing" data-c="${C.toFixed(1)}" cx="140" cy="140" r="${ZD_R}" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - frac)).toFixed(1)}" transform="rotate(-90 140 140)" filter="url(#zdGlow)"/>
+      <circle class="zd-head" id="zdHead" r="5.5" cx="${(140 + ZD_R * Math.sin(a)).toFixed(1)}" cy="${(140 - ZD_R * Math.cos(a)).toFixed(1)}" filter="url(#zdGlow)"/>
+    </svg>
+    <div class="zd-in"><div class="pomo-mode${pomoMode === 'break' ? ' break' : ''}" id="pomoMode">${pomoMode === 'work' ? 'SESSION DE FOCUS' : 'PAUSE'}</div><div class="pomo-timer" id="pomoTimer">${fmtTime(pomoRemaining)}</div><div class="zd-sub">sur ${fmtTime(full)}</div></div>
+  </div>`;
+}
 function renderPomo(){
   const t = document.getElementById('pomoTimer');
   if(!t) return;
   t.textContent = fmtTime(pomoRemaining);
   const ring = document.getElementById('pomoRing');
   if(ring){ const full = (pomoMode==='work' ? STATE.pomo.workMin : pomoBreakNow()) * 60, frac = Math.max(0, Math.min(1, pomoRemaining / full)), C = +ring.dataset.c;
-    ring.style.strokeDashoffset = (C * (1 - frac)).toFixed(1); const cur = document.getElementById('pfCur'); if(cur) cur.style.width = ((1 - frac) * 100).toFixed(1) + '%'; }
+    ring.style.strokeDashoffset = (C * (1 - frac)).toFixed(1); const cur = document.getElementById('pfCur'); if(cur) cur.style.width = ((1 - frac) * 100).toFixed(1) + '%';
+    const hd = document.getElementById('zdHead'); if(hd){ const a = frac * 2 * Math.PI; hd.setAttribute('cx', (140 + ZD_R * Math.sin(a)).toFixed(1)); hd.setAttribute('cy', (140 - ZD_R * Math.cos(a)).toFixed(1)); }
+    const zd = document.querySelector('.zd'); if(zd){ zd.classList.toggle('run', !!pomoRunning); zd.classList.toggle('is-break', pomoMode === 'break'); } }
   const mode = document.getElementById('pomoMode');
   mode.textContent = pomoMode==='work' ? 'SESSION DE FOCUS' : 'PAUSE';
   mode.className = 'pomo-mode' + (pomoMode==='break' ? ' break' : '');
@@ -6811,6 +7460,7 @@ function buildBottle(currentMl, goalMl){
       ${drops}
     </g>
     <path d="M40,32 L80,32 L80,50 Q100,60 100,90 L100,190 Q100,206 84,206 L36,206 Q20,206 20,190 L20,90 Q20,60 40,50 Z" fill="none" stroke="#2fb8ff" stroke-width="2"/>
+    <path d="M31,96 Q31,70 45,60" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="3.5" stroke-linecap="round"/><rect x="28" y="104" width="5" height="78" rx="2.5" fill="#fff" fill-opacity=".16"/>
     ${[0.25,0.5,0.75].map(t=>`<line x1="92" x2="100" y1="${(bodyBot-bodyH*t).toFixed(1)}" y2="${(bodyBot-bodyH*t).toFixed(1)}" stroke="${pct>=t?c1:'#2fb8ff'}" stroke-width="1.5" opacity="${pct>=t?1:0.45}"/>`).join('')}
     <text x="60" y="118" text-anchor="middle" fill="#ffffff" font-family="Rajdhani, sans-serif" font-weight="700" font-size="16" style="text-shadow:0 0 6px rgba(0,0,0,0.6)">${Math.round(pct*100)}%</text>
   </svg>`;
@@ -7039,10 +7689,10 @@ function zjLevel(){ const j = zjS(); if(!j) return 7; const n = ZJ_STEPS.filter(
 function zjStepN(){ return ZJ_STEPS.filter(zjStepOpen).length; }
 function zjApp(){ return ZJ_STEPS.filter(x=>x.q.length && zjApplies(x)); }   // les étapes qui concernent ce compte (modules choisis)
 function zjAppN(){ return zjApp().filter(zjStepOpen).length; }
-function zjTabLocked(id){ if(!zjOn()) return false; const key = (id === 'achievements' || id === 'history') ? 'stats' : id, st = ZJ_STEPS.find(x=>x.tab === key); return !!st && !zjStepOpen(st); }
+function zjTabLocked(id){ if(!zjOn()) return false; const key = (id === 'achievements' || id === 'history' || id === 'prog') ? 'stats' : id, st = ZJ_STEPS.find(x=>x.tab === key); return !!st && !zjStepOpen(st); }
 function zjModLocked(k){ if(!zjOn()) return false; return (k === 'focus' && zjTabLocked('pomodoro')) || (k === 'agenda' && zjTabLocked('planning')); }
 function zjUnlockNow(tab){ const j = zjS(); if(!j) return; (j.open = j.open || {})[tab] = true; queueSave(); closeModal(); render(); }
-function zjLockModal(tab){ const key = (tab === 'achievements' || tab === 'history') ? 'stats' : tab, st = ZJ_STEPS.find(x=>x.tab === key); if(!st) return zjRoadmap(); const d = initDefs();
+function zjLockModal(tab){ const key = (tab === 'achievements' || tab === 'history' || tab === 'prog') ? 'stats' : tab, st = ZJ_STEPS.find(x=>x.tab === key); if(!st) return zjRoadmap(); const d = initDefs();
   openModal(`<div class="eyebrow">🔒 À DÉBLOQUER</div><h3>${st.t.toUpperCase()}</h3><p style="color:var(--text-dim); margin:6px 0 12px;">${st.d}</p>
     <div class="today-card-title">POUR L'OUVRIR</div>
     <div class="zj-qs">${zjNeed(st).map(id=>{ const ok = zjDone(id), q = zjQName(id, d);
@@ -7225,7 +7875,7 @@ function initDefs(){
   if(modOn('focus')) d.focus = {name:'Termine un pomodoro', why:'25 minutes sans distraction. Enchaîne-les pour un combo.', done:s=>(s.stats.totalPomoSessions||0) > 0, show:()=>{ closeModal(); switchTab('pomodoro'); }};
   if(modOn('water')) d.water = {name:"Atteins ton objectif d'eau", why:'Ajoute chaque verre bu dans la gourde.', done:s=>!!(s.water.goalRewarded || s.history.some(h=>h.waterGoalHit)), show:()=>{ closeModal(); switchTab('quests'); }};
   if(modOn('agenda')) d.agenda = {name:'Prépare ta semaine type', why:'Tes plages horaires se répètent chaque semaine, rappel 30 min avant.', done:()=>schedBlocks().length > 0, show:()=>{ closeModal(); switchTab('planning'); }};
-  if(modOn('goals')) d.goalmove = {name:'Fais avancer un objectif', why:'Une séance, un palier, un chapitre : ton objectif bouge.', done:s=>s.goals.some(g=>g.done || goalProgressPct(g) > 0), show:()=>{ closeModal(); switchTab('quests'); }};
+  if(modOn('goals')) d.goalmove = {name:'Fais avancer un objectif', why:'Une séance, un palier, un chapitre : ton objectif bouge.', done:s=>s.goals.some(g=>g.done || goalProgressPct(g) > 0), show:()=>{ closeModal(); if(zkBeta()) return zkGoQuestsSub('goals'); switchTab('quests'); }};
   // 11/10 : refuser les notifications, ou un appareil qui ne les permet pas (iPhone sans l'app installée), ne bloque plus l'initiation
   d.notif = {name:'Active les rappels', why:"Sans notification, l'app ne peut pas te rappeler tes non-négociables. Tu peux aussi refuser : la quête compte quand tu as choisi.", done:s=>!!((s.settings.notificationsOn && typeof Notification !== 'undefined' && Notification.permission === 'granted') || typeof Notification === 'undefined' || (typeof Notification !== 'undefined' && Notification.permission === 'denied')), show:()=>requestNotifications()};
   d.streak3 = {name:"Tiens 3 journées d'affilée", why:'La régularité compte plus que le volume.', done:()=>dayHeldStreak() >= 3, show:()=>modalDayHeld()};
@@ -7249,12 +7899,75 @@ function zkBonusLeft(){ const i = STATE.init, j = STATE.settings.zj; if(!zkBeta(
   const d = initDefs(); return ZK_BONUS.filter(id=>d[id] && !i.done[id]); }
 function zkBonusCheck(){ const left = zkBonusLeft(); if(!left.length) return; const i = STATE.init, d = initDefs(), today = todayStr(); let n = 0;
   left.forEach(id=>{ try{ if(d[id].done(STATE)){ i.done[id] = today; n++; showToast('QUÊTE BONUS', d[id].name, `+${INIT_XP} XP`, 'reward'); } }catch(e){} });
-  if(n){ addSkillXP(dayHeldSkill(), n * INIT_XP); queueSave(); } }
+  if(n){ addSkillXP(dayHeldSkill(), n * INIT_XP); queueSave(); setTimeout(render, 0); } }
 function zkBonusHtml(){ if(currentTab !== 'today') return ''; const left = zkBonusLeft(); if(!left.length) return ''; const d = initDefs();
-  return `<div class="panel full panel-compact zj-card zk-bonus"><div class="c-tl"></div><div class="c-br"></div><div class="zj-h"><span>[ SYSTÈME ] · QUÊTES BONUS</span><b>FACULTATIF</b></div>
-    <div class="zj-msg">Initiation terminée. Si tu veux aller plus loin : +${INIT_XP} XP chacune.</div>
-    <div class="zj-qs">${left.slice(0, 3).map(id=>`<div class="zj-q" onclick="initShow('${id}')"><i></i><div><b>${d[id].name}</b><span>${d[id].why}</span></div></div>`).join('')}</div>
-    <div class="zj-more"><span onclick="zkBonusOff()">Masquer ces quêtes</span></div></div>`; }
+  if(!window.__zkBonusCk){ window.__zkBonusCk = true; setTimeout(()=>{ window.__zkBonusCk = false; zkBonusCheck(); }, 0); }
+  const tot = ZK_BONUS.filter(id=>d[id]).length, open = !!window.__zkBonusOpen;
+  // 22/11 : une ligne repliée ; la liste s'ouvre d'un toucher
+  return `<div class="panel full panel-compact zk-bonus ${open ? 'open' : ''}"><div class="c-tl"></div><div class="c-br"></div>
+    <button type="button" class="zk-bonus-h" onclick="window.__zkBonusOpen = ${!open}; render();" aria-expanded="${open}"><span>⭐ Quêtes bonus <b>${tot - left.length}/${tot}</b></span><em>+${INIT_XP} XP chacune ${open ? '▲' : '▼'}</em></button>
+    ${open ? `<div class="zj-qs">${left.map(id=>`<div class="zj-q" onclick="initShow('${id}')"><i></i><div><b>${d[id].name}</b><span>${d[id].why}</span></div></div>`).join('')}</div>
+    <div class="zj-more"><span onclick="zkBonusOff()">Masquer ces quêtes</span></div>` : ''}</div>`; }
+function zkQuestsBeta(){
+  const subs = [['quests', 'Quêtes'], modOn('routines') ? ['routines', 'Routines'] : null, modOn('goals') ? ['goals', 'Objectifs'] : null, modOn('sport') ? ['sport', 'Sport'] : null].filter(Boolean);
+  let cur = STATE.settings.qSub; if(!subs.some(x=>x[0] === cur)) cur = 'quests';
+  const nav = subs.length > 1 ? `<div class="zk-pnav zk-qnav" role="tablist">${subs.map(([id, l])=>`<button type="button" role="tab" aria-selected="${cur === id}" class="tab-btn small ${cur === id ? 'active' : ''}" onclick="STATE.settings.qSub = '${id}'; queueSave(); render(); window.scrollTo(0, 0);">${l}</button>`).join('')}</div>` : '';
+  let body = '';
+  if(cur === 'quests') body = `<div class="panel full">
+        <div class="c-tl"></div><div class="c-br"></div>
+        <div class="eyebrow">QUÊTES</div>
+        <h2>Quêtes ${zkHelp(2)}</h2>
+        <div class="sub">UNE CHOSE À FAIRE, UNE FOIS OU À RÉPÉTER</div>
+        ${renderTasksList()}
+        <div style="display:flex; gap:8px;">
+          <button class="btn wide" onclick="zkCreate('quest')">+ NOUVELLE QUÊTE</button>
+          <button class="btn ghost small" title="Choisir tes quêtes non-négociables pour demain" onclick="modalCommitTomorrow()">🌙</button>
+        </div>
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-top:14px; padding-top:14px; border-top:1px solid rgba(47,184,255,0.15);">
+          <span class="sub" style="margin:0;">${STATE.tasks.filter(t=>t.type!=='repetable' && t.completedDate===todayStr()).length} QUÊTE(S) ACCOMPLIE(S) AUJOURD'HUI</span>
+          <button class="btn ghost small" onclick="modalTaskHistory('${todayStr()}')">Voir l'historique</button>
+        </div>
+      </div>`;
+  else if(cur === 'routines') body = `<div class="panel full">
+        <div class="c-tl"></div><div class="c-br"></div>
+        <div class="eyebrow">ROUTINES</div>
+        <h2>Routines ${zkHelp(1)}</h2>
+        <div class="sub">ON LES COCHE DANS JOUR · ICI : TOUCHE = FICHE, ✎ = MODIFIER</div>
+        ${renderRoutinesCompact()}
+        <button class="btn wide" onclick="zkCreate('routine')">+ AJOUTER UNE ROUTINE</button>
+      </div>`;
+  else if(cur === 'goals') body = `<div class="panel full">
+        <div class="c-tl"></div><div class="c-br"></div>
+        <div class="eyebrow">OBJECTIFS</div>
+        <h2>Objectifs ${zkHelp(3)}</h2>
+        <div class="sub">UN BUT AVEC UNE ÉCHÉANCE, QUI AVANCE PETIT À PETIT</div>
+        ${renderGoalsList()}
+        <button class="btn wide" onclick="modalAddGoal()">+ AJOUTER UN OBJECTIF</button>
+      </div>`;
+  else if(cur === 'sport') body = `<div class="panel full">
+        <div class="c-tl"></div><div class="c-br"></div>
+        <div class="eyebrow">SPORT</div>
+        <h2>Séances de sport ${zkHelp(4)}</h2>
+        ${renderWorkoutLog()}
+      </div>`;
+  return nav + `<div class="grid">${body}</div>`;
+}
+function zkGoQuestsSub(sub){ STATE.settings.qSub = sub; closeModal(); switchTab('quests'); render(); window.scrollTo(0, 0); }
+function zkGoalsLineHtml(){ if(!zkBeta() || !modOn('goals') || (zjOn() && zjLevel() < 2)) return '';
+  const L = STATE.goals.filter(g=>!g.done).sort((a, b)=>goalUrgency(a) - goalUrgency(b)); if(!L.length) return '';
+  const t = todayStr(), left = g=>g.targetDate ? Math.round((new Date(g.targetDate + 'T00:00:00') - new Date(t + 'T00:00:00')) / 86400000) : null;
+  const row = g=>{ const p = Math.max(0, Math.min(100, Math.round(goalProgressPct(g) || 0))), l = left(g), ex = g.progressType === 'exam' && g.exam;
+    return `<button type="button" class="zk-gl-r" onclick="${ex ? `modalExam('${g.id}')` : `modalGoalDetail('${g.id}')`}">
+      <span class="zk-gl-n">${ex ? '📚 ' : ''}${escapeHtml(g.name)}</span>
+      <span class="zk-gl-b"><i style="width:${p}%"></i></span><span class="zk-gl-p">${p} %</span>
+      <span class="zk-gl-j" style="color:${l !== null && l <= 3 ? 'var(--gold)' : 'var(--text-dim)'}">${l === null ? '' : l > 0 ? 'J-' + l : l === 0 ? 'auj.' : 'passé'}</span></button>`; };
+  return `<div class="panel full panel-compact zk-gl"><div class="c-tl"></div><div class="c-br"></div>
+    <div class="zk-gl-h"><div class="eyebrow">OBJECTIFS</div><button type="button" class="zk-gl-all" onclick="zkGoQuestsSub('goals')">Tout voir ›</button></div>
+    ${L.slice(0, 4).map(row).join('')}
+    ${L.length > 4 ? `<button type="button" class="q-more" onclick="zkGoQuestsSub('goals')">Voir ${L.length - 4} autre${L.length - 4 > 1 ? 's' : ''} objectif${L.length - 4 > 1 ? 's' : ''} ›</button>` : ''}</div>`; }
+function zkProgNavHtml(){ if(!zkBeta() || !ZK_PROG.includes(currentTab)) return '';
+  const L = [['stats', 'Stats'], ['achievements', 'Succès'], ['history', 'Journal']].filter(([id])=> id !== 'history' || (STATE.history || []).length);
+  return `<div class="zk-pnav" role="tablist">${L.map(([id, l])=>`<button type="button" role="tab" aria-selected="${currentTab === id}" class="tab-btn small ${currentTab === id ? 'active' : ''}" onclick="switchTab('${id}')">${l}</button>`).join('')}</div>`; }
 function zkNotifAskOn(){ try{ if(!zkBeta() || currentTab !== 'today' || window.__qsHold || !('Notification' in window) || Notification.permission !== 'default') return false; }catch(e){ return false; }
   if((STATE.stats.lifetimeXP || 0) <= 0 || zkBonusLeft().includes('notif')) return false;
   const a = STATE.settings.notifAsk || {}; if(a.never) return false; if(a.off && Math.round((new Date(todayStr() + 'T00:00:00') - new Date(a.off + 'T00:00:00')) / 86400000) < 3) return false; return true; }
@@ -7329,9 +8042,17 @@ const TAB_TIPS = {
   achievements: "Les écussons se débloquent tout seuls. Touche-en un pour savoir comment l'obtenir.",
   history: "Ton journal : ce que tu as fait, jour par jour, et ton bilan de la semaine.",
 };
+const ZK_TIPS_S = {
+  quests: "Routines, quêtes, objectifs : le + en bas ajoute n'importe lequel.",
+  stats: "Tes compétences montent avec l'XP de ce que tu fais.",
+  planning: "Ta semaine type : des plages qui reviennent, rappel 30 min avant.",
+  pomodoro: "25 min de concentration = de l'XP.",
+  achievements: "Touche un écusson pour savoir comment l'obtenir.",
+  history: "Ce que tu as fait, jour par jour.",
+};
 function tabTipHtml(tab){
   if(!STATE.init || !TAB_TIPS[tab] || (STATE.settings.tipsSeen||{})[tab]) return '';
-  return `<div class="tip-banner" style="display:flex; gap:10px; align-items:flex-start; margin:0 0 12px;"><span style="flex:1;">💡 ${TAB_TIPS[tab]}</span><button class="icon-btn" aria-label="Compris" onclick="STATE.settings.tipsSeen = Object.assign(STATE.settings.tipsSeen||{}, {'${tab}':true}); queueSave(); render();">✕</button></div>`;
+  return `<div class="tip-banner" style="display:flex; gap:10px; align-items:center; margin:0 0 12px;"><span style="flex:1;">💡 ${(zkBeta() && ZK_TIPS_S[tab]) || TAB_TIPS[tab]}</span><button class="icon-btn" aria-label="Compris" onclick="STATE.settings.tipsSeen = Object.assign(STATE.settings.tipsSeen||{}, {'${tab}':true}); queueSave(); render();">✕</button></div>`;
 }
 
 /* build 78 : pénalités coupées la première semaine des nouveaux joueurs, puis proposées */
@@ -7573,7 +8294,154 @@ function prThMark(key, v){
 }
 function prInLbl(m){ return m < 60 ? `dans ${m} min` : `dans ${Math.floor(m/60)} h${m%60 ? ' ' + String(m%60).padStart(2,'0') : ''}`; }
 let fabLastY = 0;   // 07/11 : le + s'efface quand on fait défiler vers le bas (il cachait ✓, ✎ et ✕), revient dès qu'on remonte
-window.addEventListener('scroll', ()=>{ const y = window.scrollY, f = document.querySelector('.fab'); if(f){ if(y > fabLastY + 6 && y > 60) f.classList.add('fab-away'); else if(y < fabLastY - 6 || y <= 60) f.classList.remove('fab-away'); } fabLastY = y; }, {passive:true});
+window.addEventListener('scroll', ()=>{ const y = window.scrollY, f = document.querySelector('.fab'); if(f){ if(y > fabLastY + 6 && y > 60) f.classList.add('fab-away'); else if(y < fabLastY - 6 || y <= 60) f.classList.remove('fab-away'); } fabLastY = y; zmFabSoon(); }, {passive:true});
+
+/* ========================= 28/11 : ERGONOMIE MONARQUE (classe body.zm2) =========================
+   1. Le + ne cache plus rien : s'il recouvre un bouton, il se range à moitié contre le bord (toujours touchable).
+   2. Jour : chaque module (blocus, routines, eau, nutrition) se replie sur son titre, qui garde le résumé. Mémorisé.
+   3. Quêtes / Progrès : on change de sous-onglet en glissant le doigt vers la gauche ou la droite.
+   Appelé à la fin de render(). Rien ne change dans les autres styles. */
+let zmFabRaf = 0;
+function zmFabSoon(){ if(zmFabRaf) return; zmFabRaf = requestAnimationFrame(()=>{ zmFabRaf = 0; zmFabCheck(); }); }
+function zmFabCheck(){
+  const f = document.querySelector('#app .fab'); if(!f) return;
+  if(!document.body.classList.contains('zm2')){ f.classList.remove('fab-cover'); return; }
+  const r = f.getBoundingClientRect(); if(!r.width) return;
+  const pts = [[r.left + r.width/2, r.top + r.height/2], [r.left + 8, r.top + 8], [r.right - 8, r.top + 8], [r.left + 8, r.bottom - 8], [r.right - 8, r.bottom - 8]];
+  const hit = pts.some(([x, y])=>document.elementsFromPoint(x, y).some(el=>el !== f && !f.contains(el) && !el.closest('.tabbar-wrap') && el.closest('#app')
+    && el.matches('button, a, input, select, textarea, [onclick], [role="button"], .chk, .zp-ck')));
+  f.classList.toggle('fab-cover', hit);
+}
+const ZM_FOLD = [['zp', c=>c.classList.contains('zp-card')], ['rt', c=>!!c.querySelector('.zk-segbar')], ['wa', c=>!!c.querySelector('.water-panel')], ['nu', c=>!!c.querySelector('.nu-hero')]];   // pomodoro : déjà petit, et son titre porte déjà « Lancer »
+function zmFoldToggle(btn){ const card = btn.closest('.today-card'), k = card && card.dataset.zmk; if(!k) return; const f = STATE.settings.zmFold || (STATE.settings.zmFold = {});
+  f[k] = !f[k]; if(!f[k]) delete f[k]; card.classList.toggle('zm-folded', !!f[k]); btn.setAttribute('aria-expanded', String(!f[k])); btn.setAttribute('aria-label', f[k] ? 'Déplier' : 'Replier'); queueSave(); zmFabSoon(); }
+function zmPost(){
+  if(!document.body.classList.contains('zm2')) return;
+  if(currentTab === 'today'){ const f = STATE.settings.zmFold || {};
+    document.querySelectorAll('#app > .panel > .today-card').forEach(c=>{ const m = ZM_FOLD.find(([, t])=>t(c)); if(!m || c.querySelector(':scope > .zm-fold')) return;
+      c.dataset.zmk = m[0]; c.classList.toggle('zm-folded', !!f[m[0]]);
+      c.insertAdjacentHTML('afterbegin', `<button type="button" class="zm-fold" aria-expanded="${!f[m[0]]}" aria-label="${f[m[0]] ? 'Déplier' : 'Replier'}" onclick="event.stopPropagation(); zmFoldToggle(this)"></button>`); }); }
+  // Quêtes : toucher le nom d'une quête l'ouvre (avant : seule la petite case et ✎ réagissaient)
+  if(currentTab === 'quests') document.querySelectorAll('#app .panel > .item').forEach(it=>{
+    const ed = [...it.querySelectorAll('button')].find(b=>/modifier/i.test(b.getAttribute('aria-label') || b.title || '')), body = it.querySelector('.item-body');
+    if(!ed || !body || body.dataset.zmTap) return; body.dataset.zmTap = '1'; body.style.cursor = 'pointer';
+    body.addEventListener('click', e=>{ if(e.target.closest('button, a, input, select, .chk')) return; ed.click(); }); });
+  zmFabSoon();
+}
+// 4. Après avoir validé une quête : « Annuler » 5 s (la quête disparaissait de la liste sans retour possible)
+function zmUndoToast(main, sub, onUndo, cls){
+  const zone = document.getElementById('toastZone'); if(!zone) return;
+  zone.querySelectorAll('.nu-undo').forEach(x=>x.remove());
+  const el = document.createElement('div'); el.className = 'nu-undo' + (cls ? ' ' + cls : ''); el.setAttribute('role', 'status');
+  el.innerHTML = `<span>${escapeHtml(main)}<em>${escapeHtml(sub)}</em></span><button type="button">Annuler</button>`;
+  el.querySelector('button').onclick = ()=>{ el.remove(); onUndo(); };
+  zone.appendChild(el); setTimeout(()=>el.remove(), 5000);
+}
+{ const zmTT = toggleTask;
+  toggleTask = function(id){
+    const t = STATE.tasks.find(x=>x.id === id), state = ()=>t ? (t.type === 'repetable' ? !!questPeriodDone(t) : !!t.done) : false, was = state();
+    zmTT(id);
+    if(zmMode() && t && !t.zp && !was && state() && !(t.type === 'repetable' && (!t.every || t.every === 'libre')))
+      zmUndoToast(`✓ ${t.name}`, `Quête validée · +${t.xp} XP`, ()=>{ toggleTask(id); render(); }, 'q');
+  }; }
+// 5. Nutrition : « J'ai mangé (dîner) » depuis Jour ouvrait la fenêtre en haut, le dîner hors de l'écran → on défile jusqu'au repas demandé
+{ const zmMN = modalNutrition;
+  modalNutrition = function(openMeal){
+    const wasOpen = !!document.getElementById('nuModal') && document.getElementById('overlay')?.classList.contains('open');
+    zmMN(openMeal);
+    if(!zmMode() || !openMeal || wasOpen) return;
+    const i = NU_MEALS.findIndex(x=>x[0] === openMeal), el = document.querySelectorAll('#nuModal .nu-meal')[i], m = document.getElementById('modalBody');
+    if(el && m) requestAnimationFrame(()=>{ m.scrollTop = Math.max(0, el.getBoundingClientRect().top - m.getBoundingClientRect().top + m.scrollTop - 70); });
+  }; }
+// 6. Nutrition : les aliments notés ces 14 derniers jours passent en tête de « Aliment précis » (avant : toujours poulet, dinde, steak…)
+function nuRecentNames(){ const n = nuS(), out = []; Object.keys(n.days || {}).sort().reverse().slice(0, 14).forEach(d=>(n.days[d] || []).slice().reverse().forEach(e=>{ if(!e.est && e.n && !out.includes(e.n)) out.push(e.n); })); return out; }
+// 7. Pomodoro : passer la pause pour enchaîner (pendant la pause, « Arrêter » ne coûte rien et garde le combo)
+function zmSkipBreak(){ if(pomoMode !== 'break') return; pomoReset(); pomoToggle(); }
+
+/* ========================= 28/11 : SCORE DE PRODUCTIVITÉ (Monarque) =========================
+   0 à 100 par jour, calculé seulement avec tes données : routines du jour faites (30), minutes de focus / ton objectif (25),
+   quêtes du jour faites (20), étapes du blocus du jour (15), journée tenue (10). Une part sans rien de prévu (pas d'examen,
+   pas de quête datée, module coupé) ne pénalise pas : son poids est retiré et le reste est ramené sur 100.
+   Il remplace la carte « Tout est fait » sur Jour ; Progrès > Stats montre les 7 derniers jours (STATE.stats.zmScores). */
+function zmScoreParts(){
+  const t = todayStr(), ts = STATE.todayStats || {}, parts = [], pl = (n, w)=>n + ' ' + w + (n > 1 ? 's' : '');
+  if(modOn('routines')){ const rs = STATE.routines.filter(r=>(r.freqTag || 'quotidienne') === 'quotidienne' && routineDueToday(r));
+    if(rs.length){ const d = rs.filter(r=>routineDone(r)).length; parts.push({k:'Routines', w:30, f:d / rs.length, v:`${d}/${rs.length}`}); } }
+  if(modOn('focus')){ const goal = (STATE.pomo.dailyGoal || 4) * (STATE.pomo.workMin || 25), m = ts.focusMinutes || 0;
+    if(goal > 0) parts.push({k:'Focus', w:25, f:Math.min(1, m / goal), v:`${m}/${goal} min`}); }
+  { const qs = STATE.tasks.filter(q=>q.type !== 'repetable' && !q.zp && (q.dueDate === t || q.completedDate === t));
+    if(qs.length){ const d = qs.filter(q=>q.done).length; parts.push({k:'Quêtes', w:20, f:d / qs.length, v:`${d}/${qs.length}`}); } }
+  try{ if(zpOn() && !zjTabLocked('planning')){ const P = zpPlan();
+    if(P.E.length && !P.rest && P.totalToday > 0){ const du = P.E.reduce((a, e)=>a + e.doneU, 0), tot = P.doneToday + (P.left > 0 ? zpRows(P).length : 0);
+      parts.push({k:'Blocus', w:15, f:Math.min(1, du / P.totalToday), v:`${P.doneToday}/${Math.max(tot, P.doneToday)} ${tot > 1 ? 'étapes' : 'étape'}`}); } } }catch(e){}
+  parts.push({k:'Journée tenue', w:10, f:ts.dayHeld ? 1 : 0, v:ts.dayHeld ? '✓' : `${dayActions()}/${dayHeldMin()}`});
+  return parts;
+}
+function zmScore(){
+  const p = zmScoreParts(), W = p.reduce((a, x)=>a + x.w, 0), s = W ? Math.round(100 * p.reduce((a, x)=>a + x.w * x.f, 0) / W) : 0;
+  const h = STATE.stats.zmScores || (STATE.stats.zmScores = {}), d = todayStr();
+  if(h[d] !== s){ h[d] = s; Object.keys(h).sort().slice(0, -60).forEach(k=>delete h[k]); queueSave(); }   // 60 jours gardés
+  return {s, p};
+}
+function zmScoreCardHtml(sub, plan, tail){
+  const {s, p} = zmScore(), C = 2 * Math.PI * 34;
+  return `<div class="zk-allset zm-score">
+    <div class="zs-top"><div class="zs-ring"><svg viewBox="0 0 80 80" aria-hidden="true"><defs><linearGradient id="zsGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4b5fd"/><stop offset=".5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#34d399"/></linearGradient></defs>
+      <circle class="zs-bg" cx="40" cy="40" r="34"/><circle class="zs-fg" cx="40" cy="40" r="34" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - s / 100)).toFixed(1)}" transform="rotate(-90 40 40)"/></svg>
+      <div><b>${s}</b><span>/ 100</span></div></div>
+      <div class="zs-txt"><div class="zk-allset-t">${p.every(x=>x.f >= 1) ? 'Tout est fait.' : 'Score du jour'}</div><div class="zk-allset-s">${sub}${p.some(x=>x.f < 1) ? ` · reste : ${p.filter(x=>x.f < 1).map(x=>x.k.toLowerCase()).join(', ')}` : ''}</div></div></div>
+    <div class="zs-rows">${p.map(x=>`<div class="zs-r"><span>${x.k}</span><i><em style="width:${Math.round(x.f * 100)}%"></em></i><b>${x.v}</b></div>`).join('')}</div>
+    ${plan}${tail}</div>`;
+}
+function zmScoreWeekHtml(){
+  const h = (zmScore(), STATE.stats.zmScores || {}), days = [];
+  for(let i = 6; i >= 0; i--){ const d = new Date(); d.setDate(d.getDate() - i); const ds = rDateStr(d); days.push({ds, v:h[ds], l:['D','L','M','M','J','V','S'][d.getDay()], now:i === 0}); }
+  const known = days.filter(x=>x.v !== undefined), avg = known.length ? Math.round(known.reduce((a, x)=>a + x.v, 0) / known.length) : null;
+  return `<div class="panel full zm-week" style="margin-top:16px;"><div class="c-tl"></div><div class="c-br"></div>
+    <div class="eyebrow">PRODUCTIVITÉ</div><h2>Score des 7 derniers jours</h2>
+    <div class="sub">${avg === null ? 'Ton score se calcule chaque jour, à partir de ce que tu coches' : `Moyenne ${avg} / 100 · ${known.length} jour${known.length > 1 ? 's' : ''} mesuré${known.length > 1 ? 's' : ''}`}</div>
+    <div class="zs-week">${days.map(x=>`<div class="${x.now ? 'now' : ''}"><em>${x.v === undefined ? '' : x.v}</em><i><u style="height:${x.v === undefined ? 0 : Math.max(4, x.v)}%"></u></i><span>${x.l}</span></div>`).join('')}</div>
+    <div class="q-hint" style="margin-top:8px;">Routines 30 · Focus 25 · Quêtes du jour 20 · Blocus 15 · Journée tenue 10. Ce qui n'est pas prévu ce jour-là ne compte pas.</div></div>`;
+}
+
+/* ========================= 28/11 : AGENDA — le blocus dans la plage « Étude » (Monarque) =========================
+   La 1re plage « Étude » d'un jour affiche les étapes de révision prévues ce jour-là (« 📚 6 étapes du blocus · Analyse ×4 · Algèbre ×2 »).
+   Un toucher descend jusqu'au plan. Calculé une fois par jour affiché (pas une fois par plage). */
+let zmSbCache = {k:'', v:null};
+function zmBlocusFor(ds){
+  if(!zmMode() || !zpOn() || ds < todayStr()) return null;
+  const key = ds + '|' + (STATE.goals.length) + '|' + Date.now().toString().slice(0, -3); if(zmSbCache.k === key) return zmSbCache.v;
+  let v = null;
+  try{ const P = zpPlan(); if(P.E.length){ const i = zpDays(todayStr(), ds);
+    if(i === 0){ const rows = P.rest || P.left === 0 ? [] : zpRows(P); v = {n:rows.length, done:P.doneToday, rows:rows.map(r=>r.e)}; }
+    else if(i < 45){ const d = zpSchedule(P, i + 1)[i]; v = {n:d.rows.length, done:0, rows:d.rows.map(r=>r.e)}; } } }catch(e){ v = null; }
+  zmSbCache = {k:key, v}; return v;
+}
+function zmBlocusInPlage(b, ds){
+  if(b.kind !== 'etude') return ''; const first = schedBlocksOn(ds).filter(x=>x.kind === 'etude').sort((x, y)=>x.start.localeCompare(y.start))[0];
+  if(!first || first.id !== b.id) return ''; const v = zmBlocusFor(ds); if(!v) return '';
+  if(!v.n) return v.done ? `<div class="sb-zp done">📚 Blocus du jour fait ✓</div>` : '';
+  const m = new Map(); v.rows.forEach(e=>m.set(e, (m.get(e) || 0) + 1));
+  return `<div class="sb-zp" role="button" onclick="event.stopPropagation(); document.querySelector('.zp-panel')?.scrollIntoView({behavior:'smooth', block:'start'})">📚 ${zpN(v.n, 'étape')} du blocus · ${[...m].map(([e, k])=>`<span style="color:${e.col}">${escapeHtml(e.g.name)} ×${k}</span>`).join(' · ')} ›</div>`;
+}
+let zmSw = null;
+document.addEventListener('touchstart', e=>{ zmSw = null;
+  if(!document.body.classList.contains('zm2') || e.touches.length !== 1) return;
+  if(!document.querySelector('#app .zk-qnav, #app .zk-pnav') || document.getElementById('overlay')?.classList.contains('open')) return;
+  for(let n = e.target; n && n !== document.body; n = n.parentElement){
+    if(n.matches && n.matches('input, textarea, select, .tabbar-wrap, .zk-qnav, .zk-pnav, .za-pick')) return;
+    if(n.scrollWidth > n.clientWidth + 4 && /auto|scroll/.test(getComputedStyle(n).overflowX)) return; }
+  const t = e.touches[0]; zmSw = {x:t.clientX, y:t.clientY, t:Date.now()}; }, {passive:true});
+document.addEventListener('touchend', e=>{ if(!zmSw) return; const t = e.changedTouches[0], dx = t.clientX - zmSw.x, dy = t.clientY - zmSw.y, dt = Date.now() - zmSw.t; zmSw = null;
+  if(Math.abs(dx) < 70 || Math.abs(dy) > Math.abs(dx) * 0.5 || dt > 700) return; zmSwipe(dx < 0 ? 1 : -1); }, {passive:true});
+function zmSwipe(dir){
+  const nav = document.querySelector('#app .zk-qnav, #app .zk-pnav'); if(!nav) return;
+  const bs = [...nav.querySelectorAll('.tab-btn')], nb = bs[bs.findIndex(b=>b.classList.contains('active')) + dir]; if(!nb) return;
+  nb.click();
+  const app = document.getElementById('app'); if(!app || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  app.style.setProperty('--zk-dx', (dir > 0 ? 14 : -14) + 'px'); app.classList.remove('zk-tabin'); void app.offsetWidth; app.classList.add('zk-tabin');
+  clearTimeout(zkTabT); zkTabT = setTimeout(()=>app.classList.remove('zk-tabin'), 700);
+}
 function prInShort(m){ return m < 60 ? `${m} min` : `${Math.floor(m/60)} h${m%60 ? ' ' + String(m%60).padStart(2,'0') : ''}`; }   // 07/11 : la ligne repliée coupait « dans … »
 function prLeadSel(){ const L = prCfg().lead || 0; return `<select onchange="prCfg().lead = +this.value; queueSave(); goalPushSoon();" aria-label="Quand prévenir">${[[0,"à l'heure"],[5,'5 min avant'],[10,'10 min avant']].map(([v,l])=>`<option value="${v}" ${v===L?'selected':''}>${l}</option>`).join('')}</select>`; }
 function prCardHtml(){
@@ -8806,11 +9674,25 @@ function nuAdd(meal, item, qty){
   e.id = 'n' + Date.now() + Math.floor(Math.random()*100000);
   nuDay().push(e); try{ sfxCheck(); }catch(x){}
   nuSync(); queueSave();
+  return e;
 }
+// 28/11 : nutrition plus fluide — le jeton dit à quel repas il va, et « Annuler » reste 5 s après chaque ajout rapide
+function nuMealLbl(id){ const m = NU_MEALS.find(x=>x[0] === id); return m ? m[1].toLowerCase() : ''; }
+function nuUndoToast(ids, main, sub){
+  const zone = document.getElementById('toastZone'); if(!zone || !ids.length) return;
+  zone.querySelectorAll('.nu-undo').forEach(x=>x.remove());
+  const el = document.createElement('div'); el.className = 'nu-undo'; el.setAttribute('role', 'status');
+  el.innerHTML = `<span>${escapeHtml(main)}<em>${escapeHtml(sub)}</em></span><button type="button">Annuler</button>`;
+  el.querySelector('button').onclick = ()=>{ el.remove(); nuUndo(ids); };
+  zone.appendChild(el); setTimeout(()=>el.remove(), 5000);
+}
+function nuUndo(ids){ const n = nuS(), d = todayStr(); n.days[d] = nuDay().filter(e=>!ids.includes(e.id)); nuSync(); queueSave(); render(); if(nuModalOpen()) modalNutrition(); }
+function nuYesterdayFor(meal){ const d = new Date(); d.setDate(d.getDate()-1); return (nuS().days[wkDateStr(d)] || []).filter(e=>e.m === meal); }
 let nuModalDay = null;
 function nuDayChanged(){ if(nuModalDay && nuModalDay !== todayStr()){ nuModalDay = null; showToast('NOUVEAU JOUR', 'La journée a changé', 'rien n\'a été modifié', ''); modalNutrition(); return true; } return false; }
 function nuDel(id){ if(nuDayChanged()) return; const n = nuS(), d = todayStr(); n.days[d] = nuDay().filter(e=>e.id!==id); nuSync(); queueSave(); modalNutrition(); render(); }
-function nuFav(i){ const f = nuS().favs[i]; if(!f) return; nuAdd(nuMealNow(), f); showToast('AJOUTÉ', f.n, `${nuR(f.k)} kcal · ${nuR(f.p)} g de protéines`, ''); render(); if(nuModalOpen()) modalNutrition(); }
+function nuFav(i){ const f = nuS().favs[i]; if(!f) return; const meal = nuMealNow(), e = nuAdd(meal, f); f.u = (f.u || 0) + 1; queueSave();   // 28/11 : f.u = nombre d'utilisations (les plus utilisés passent en premier sur Jour)
+  nuUndoToast([e.id], `${f.n} → ${nuMealLbl(meal)}`, `${nuR(f.k)} kcal · ${nuR(f.p)} g de protéines`); render(); if(nuModalOpen()) modalNutrition(); }
 let nuEst = {};
 function nuEstSet(meal, k, v){ nuEst[meal] = Object.assign({s:'n', p:'b'}, nuEst[meal]||{}, {[k]:v}); modalNutrition(meal); }
 function nuEstDone(meal){
@@ -8820,9 +9702,9 @@ function nuEstDone(meal){
   nuAdd(meal, {n: zkBeta() ? `Mangé · repas ${sz[0].toLowerCase()} · ~${pr[1]} g de protéines` : `Repas estimé · ${sz[0].toLowerCase()} · ~${pr[1]} g de protéines`, k:kcal, p:pr[1], c:null, f:null, est:true});
   modalNutrition(); render();
 }
-function nuLikeYesterday(meal){
-  const d = new Date(); d.setDate(d.getDate()-1); const y = wkDateStr(d);
-  (nuS().days[y]||[]).filter(e=>e.m===meal).forEach(e=>nuAdd(meal, {n:e.n, q:e.q, k:e.k, p:e.p, c:e.c, f:e.f, est:e.est}));
+function nuLikeYesterday(meal, quick){
+  const ids = nuYesterdayFor(meal).map(e=>nuAdd(meal, {n:e.n, q:e.q, k:e.k, p:e.p, c:e.c, f:e.f, est:e.est}).id);
+  if(quick){ render(); nuUndoToast(ids, `${NU_MEALS.find(x=>x[0] === meal)?.[1] || 'Repas'} comme hier`, `${ids.length} aliment${ids.length > 1 ? 's' : ''} ajouté${ids.length > 1 ? 's' : ''}`); return; }   // 28/11 : en un toucher depuis Jour
   modalNutrition(); render();
 }
 function nuRing(key, size, goals){
@@ -8899,8 +9781,11 @@ function modalNutriAdd(meal, q, forPlan){
 }
 function nuList(meal){
   const q = nuKey((document.getElementById('nuQ')||{}).value||''), el = document.getElementById('nuList'); if(!el) return;
-  const all = nuAllFoods().map((x,i)=>({x,i})).filter(o=>!q || nuKey(o.x.n).includes(q)).slice(0, 12);
-  el.innerHTML = all.map(({x,i})=>`<button type="button" onclick="nuSelect('${meal}', ${i})"><span>${x.mine ? '★ ' : ''}${escapeHtml(x.n)}</span><em>${x.k} kcal · ${x.p} g prot. / 100 g</em></button>`).join('') || '<div class="empty">AUCUN ALIMENT — CRÉE-LE CI-DESSOUS</div>';
+  let all = nuAllFoods().map((x,i)=>({x,i})).filter(o=>!q || nuKey(o.x.n).includes(q));
+  const rec = !q && zmMode() ? nuRecentNames() : [], rk = (o)=>{ const r = rec.indexOf(o.x.n); return r < 0 ? 999 : r; };   // 28/11 : récents d'abord (Monarque)
+  if(rec.length) all.sort((a, b)=>rk(a) - rk(b));
+  all = all.slice(0, 12);
+  el.innerHTML = all.map(({x,i})=>`<button type="button" onclick="nuSelect('${meal}', ${i})"><span>${rec.includes(x.n) ? '↺ ' : ''}${x.mine ? '★ ' : ''}${escapeHtml(x.n)}</span><em>${x.k} kcal · ${x.p} g prot. / 100 g</em></button>`).join('') || '<div class="empty">AUCUN ALIMENT — CRÉE-LE CI-DESSOUS</div>';
 }
 function nuSelect(meal, i){
   const x = nuAllFoods()[i]; if(!x) return; nuPick = {meal, x, g: x.por ? x.por.g : 100};
@@ -9112,8 +9997,9 @@ function nuTodayCard(ov){
   const dis = ov && ov.preview ? ' tabindex="-1" disabled' : '';
   return `<div class="today-card nu-card"><div class="today-card-title">NUTRITION — ${head}</div>
     <div class="nu-hero"><div class="nu-hero-r">${nuRing(main, 86, goals)}<span>${m.l}</span></div>${side}</div>
-    <div class="nu-favs nu-favs-mini">${n.favs.slice(0,3).map((f,i)=>`<button type="button"${dis} onclick="nuFav(${i})"><b>${nuFavLbl(f, main)}</b><span>${escapeHtml(f.n)}</span></button>`).join('')}</div>
-    ${ov && ov.preview ? '' : `<div style="display:flex; gap:8px; margin-top:8px;">${mode==='quetes' && next ? (nuPlanFor(next[0]) ? `<button class="btn small" style="flex:1;" onclick="nuPlanEat('${nuPlanFor(next[0]).id}')">✓ ${escapeHtml(next[1])} prévu</button>` : `<button class="btn small" style="flex:1;" onclick="modalNutrition('${next[0]}')">✓ ${zkBeta() ? `J'ai mangé (${escapeHtml(next[1].toLowerCase())})` : `${escapeHtml(next[1])} · estimer`}</button>`) : ''}<button class="btn ghost small" style="flex:1;" onclick="modalNutrition()">Ouvrir</button></div>`}</div>`;
+    <div class="nu-favs nu-favs-mini">${n.favs.map((f,i)=>[f,i]).sort((a,b)=>(b[0].u||0)-(a[0].u||0)).slice(0,3).map(([f,i])=>`<button type="button"${dis} onclick="nuFav(${i})"><b>${nuFavLbl(f, main)}</b><span>${escapeHtml(f.n)}</span></button>`).join('')}</div>
+    ${ov && ov.preview ? '' : `<div class="nu-to">Un toucher = ajouté au <b>${escapeHtml(nuMealLbl(nuMealNow()))}</b> · tu peux annuler</div>`}
+    ${ov && ov.preview ? '' : `<div style="display:flex; gap:8px; margin-top:8px;">${!nuDay().some(e=>e.m === nuMealNow()) && nuYesterdayFor(nuMealNow()).length ? `<button class="btn ghost small nu-again" style="flex:1;" onclick="nuLikeYesterday('${nuMealNow()}', true)">↺ Comme hier</button>` : ''}${mode==='quetes' && next ? (nuPlanFor(next[0]) ? `<button class="btn small" style="flex:1;" onclick="nuPlanEat('${nuPlanFor(next[0]).id}')">✓ ${escapeHtml(next[1])} prévu</button>` : `<button class="btn small" style="flex:1;" onclick="modalNutrition('${next[0]}')">✓ ${zkBeta() ? `J'ai mangé (${escapeHtml(next[1].toLowerCase())})` : `${escapeHtml(next[1])} · estimer`}</button>`) : ''}<button class="btn ghost small" style="flex:1;" onclick="modalNutrition()">Ouvrir</button></div>`}</div>`;
 }
 
 
@@ -9198,12 +10084,12 @@ function zkCreateDraw(){
   }
   if(st === 'skill'){
     body = `${ey}<div class="zc-q">${R ? 'Elle' : 'Elle'} fait monter quelle compétence\u00a0?</div>
-      <div class="zc-grid">${Object.entries(STATE.skills).map(([k,sk])=>`<button type="button" class="zc-opt ${ZC.skill === k ? 'on' : ''}" aria-pressed="${ZC.skill === k}" onclick="ZC.skill='${k}'; zkCreateDraw()"><b>${escapeHtml(sk.name)}</b><span>Niv. ${sk.level}</span></button>`).join('')}</div>`;
+      <div class="zc-grid">${Object.entries(STATE.skills).map(([k,sk])=>`<button type="button" class="zc-opt ${ZC.skill === k ? 'on' : ''}" aria-pressed="${ZC.skill === k}" onclick="zkCreatePick('skill','${k}')"><b>${escapeHtml(sk.name)}</b><span>Niv. ${sk.level}</span></button>`).join('')}</div>`;
   }
   if(st === 'rank'){
     const XP = R ? ROUTINE_XP : RANK_XP, H = R ? ZC_HINT_R : ZC_HINT_Q;
     body = `${ey}<div class="zc-q">${R ? 'Elle te demande combien d’effort\u00a0?' : 'Ça représente combien de travail\u00a0?'}</div>
-      <div class="zc-grid zc-ranks">${['E','D','C','B','A','S'].map(k=>`<button type="button" class="zc-opt ${ZC.rank === k ? 'on' : ''}" aria-pressed="${ZC.rank === k}" style="--qc:${RANK_BADGE_GLOW[k]}" onclick="ZC.rank='${k}'; zkCreateDraw()"><b>${k}</b><span>${H[k]}</span><span>+${XP[k]} XP</span></button>`).join('')}</div>`;
+      <div class="zc-grid zc-ranks">${['E','D','C','B','A','S'].map(k=>`<button type="button" class="zc-opt ${ZC.rank === k ? 'on' : ''}" aria-pressed="${ZC.rank === k}" style="--qc:${RANK_BADGE_GLOW[k]}" onclick="zkCreatePick('rank','${k}')"><b>${k}</b><span>${H[k]}</span><span>+${XP[k]} XP</span></button>`).join('')}</div>`;
   }
   if(st === 'when' && R){
     const d = ZC.days, wk = d.length === 5 && [0,1,2,3,4].every(i=>d.includes(i)), we = d.length === 2 && d.includes(5) && d.includes(6);
@@ -9235,6 +10121,16 @@ function zkCreateDraw(){
     <button type="button" class="zc-form" onclick="zkCreateToForm()">Tout sur un écran (formulaire complet)</button>`;
   zkCreateCan();
 }
+// 28/11 : création plus rapide (Monarque) — compétence devinée d'après le nom (présélectionnée),
+// et un toucher sur une difficulté ou une compétence passe à l'écran suivant.
+function zmMode(){ return document.body.classList.contains('zm2'); }
+const ZM_SKILL_KW = [['force', /muscu|sport|séance|seance|courir|course|run|pompe|traction|salle|squat|vélo|velo|natation|nager|foot|basket|gym|étire|etire|abdos|cardio|marche/i],
+  ['apprentissage', /lire|lecture|livre|cours|révis|revis|\btp\b|\btd\b|exo|exercice|devoir|apprendre|étudi|etudi|rapport|mémoire|memoire|exam|partiel|chapitre|anglais|langue|maths|physique|chimie|fiche/i],
+  ['nutrition', /manger|repas|cuisin|courses|protéine|proteine|boire|légume|legume|fruit|petit[- ]déj/i],
+  ['focus', /projet|coder|\bcode\b|écrire|ecrire|bosser|focus|concentr|pomodoro|deep work/i],
+  ['discipline', /ranger|ménage|menage|lever|coucher|appeler|mail|admin|banque|rendez|papier|dossier|laver|lessive/i]];
+function zkSkillGuess(name){ const m = ZM_SKILL_KW.find(([k, re])=>STATE.skills[k] && re.test(name || '')); return m ? m[0] : null; }
+function zkCreatePick(k, v){ if(!ZC) return; ZC[k] = v; if(zmMode() && ['skill', 'rank'].includes(zkCreateSteps()[ZC.step])){ zkCreateDraw(); setTimeout(()=>{ if(ZC && ZC[k] === v) zkCreateNext(); }, 170); } else zkCreateDraw(); }
 function zkCreateOk(){
   if(!ZC) return false; const st = zkCreateSteps()[ZC.step];
   if(st === 'name') return !!ZC.name.trim();
@@ -9250,7 +10146,7 @@ function zkCreateNext(){
   if(!zkCreateOk()) return;
   if(ZC.step === zkCreateSteps().length - 1) return zkCreateFinish();
   ZC.step++;
-  if(zkCreateSteps()[ZC.step] === 'skill' && !ZC.skill) ZC.skill = Object.keys(STATE.skills)[0];
+  if(zkCreateSteps()[ZC.step] === 'skill' && !ZC.skill) ZC.skill = (zmMode() && zkSkillGuess(ZC.name)) || Object.keys(STATE.skills)[0];
   zkCreateDraw();
 }
 function zkCreateBack(){ if(!ZC || !ZC.step) return; zkCreateGrab(); ZC.step--; zkCreateDraw(); }
@@ -9930,6 +10826,20 @@ function zaRevealHtml(){
       <div class="za-rev-btns"><button type="button" class="btn ghost small" onclick="zaArmyModal()">⚔ Mon armée</button><button type="button" class="btn small" onclick="zaDismiss()">OK</button></div>
       ${v.q < 3 ? `<div class="za-rev-nx">Prochaine session : <b style="color:${ZA_RAR[v.next][1]}">${ZA_RAR[v.next][0]}</b></div>` : ''}</div></div>`;
 }
+function zaCompHtml(a){   // 23/11 : ce que contient vraiment l'armée
+  const comp = Object.keys(ZA_CL).map(k=>[k, zaClassCount(k)]).filter(x=>x[1] > 0).sort((x, y)=>y[1] - x[1]);
+  const parts = comp.slice(0, 3).map(([k, n])=>`<b style="color:${ZA_CL[k][1]}">${n}</b> ${ZA_CL[k][0].toLowerCase()}${n > 1 ? 's' : ''}`);
+  if(comp.length > 3){ const r = comp.slice(3).reduce((t, x)=>t + x[1], 0); parts.push(`${r} autre${r > 1 ? 's' : ''}`); }
+  if(a.gen.length) parts.push(`<b style="color:#ffcf5c">${a.gen.length}</b> ${a.gen.length > 1 ? 'généraux' : 'général'}`);
+  const C = ZA_CL[a.cls];
+  return `<span class="za-comp">${parts.join(' · ') || 'Aucune ombre pour l’instant'}</span><span class="za-next">Prochaine ombre : <b style="color:${C[1]}">${C[0]}</b></span>`; }
+function zaSceneHtml(a){
+  const g = a.gen.length ? a.gen[a.gen.length - 1] : null;
+  const top = a.recent.slice(g ? -4 : -5);
+  const sh = top.map((x, i)=>`<span style="height:${56 + (x.r || 0) * 10}px; opacity:${.6 + .4 * (i + 1) / top.length}" title="${ZA_CL[x.c] ? ZA_CL[x.c][0] : ''}">${zaShadowSvg(x.c, {stage:4, lite:true, crown: x.q === 3})}</span>`).join('');
+  const gen = g ? `<span class="za-gen-f" title="Général : ${escapeHtml(ZA_BOSSES[g.b][0])}">${zaBossSvg(g.b, g.r, '#a184ff')}<i>Général</i></span>` : '';
+  if(!top.length && !gen) return `<span style="height:72px; opacity:.3">${zaShadowSvg(a.cls, {stage:4, lite:true})}</span>`;
+  return sh + gen; }
 function zaArmyCardHtml(){
   if(!zaShow()) return '';
   zaDefs();
@@ -9939,8 +10849,8 @@ function zaArmyCardHtml(){
   const top = a.recent.slice(-5);
   return `<div class="panel full za-card" style="max-width:420px; margin:12px auto 0;"><div class="c-tl"></div><div class="c-br"></div>
     <div class="za-scene"><div class="za-grid"></div>
-      <div class="za-sc-t"><div class="eyebrow" style="margin:0;">ARMÉE DES OMBRES</div><div class="za-big">${a.total} <small>ombre${a.total > 1 ? 's' : ''}</small></div><div class="za-sub">${escapeHtml(ZA_CL[a.cls][0])}s ${ZA_LVN[zaLvl(a.cls)]}${a.gen.length ? ` · ${a.gen.length} ${a.gen.length > 1 ? 'généraux' : 'général'}` : ''}</div></div>
-      <div class="za-sc-row">${top.length ? top.map((x, i)=>`<span style="height:${56 + x.r * 10 + (i === top.length - 1 ? 18 : 0)}px; opacity:${.55 + .45 * (i + 1) / top.length}">${zaShadowSvg(x.c, {stage:4, lite:true, crown: x.q === 3})}</span>`).join('') : `<span style="height:72px; opacity:.3">${zaShadowSvg(a.cls, {stage:4, lite:true})}</span>`}</div>
+      <div class="za-sc-t"><div class="eyebrow" style="margin:0;">ARMÉE DES OMBRES</div><div class="za-big">${a.total} <small>ombre${a.total > 1 ? 's' : ''}</small></div><div class="za-sub">${zkBeta() ? zaCompHtml(a) : `${escapeHtml(ZA_CL[a.cls][0])}s ${ZA_LVN[zaLvl(a.cls)]}${a.gen.length ? ` · ${a.gen.length} ${a.gen.length > 1 ? 'généraux' : 'général'}` : ''}`}</div></div>
+      <div class="za-sc-row">${zkBeta() ? zaSceneHtml(a) : top.length ? top.map((x, i)=>`<span style="height:${56 + x.r * 10 + (i === top.length - 1 ? 18 : 0)}px; opacity:${.55 + .45 * (i + 1) / top.length}">${zaShadowSvg(x.c, {stage:4, lite:true, crown: x.q === 3})}</span>`).join('') : `<span style="height:72px; opacity:.3">${zaShadowSvg(a.cls, {stage:4, lite:true})}</span>`}</div>
       ${top.length ? '' : `<div class="za-sc-e">Termine une session de focus : ta première ombre apparaît ici.</div>`}</div>
     <div class="za-day"><div class="za-day-p">${zaMinionSvg()}</div><div style="flex:1;"><div class="za-bb-t"><b>Sbire du jour</b><span class="za-bb-s">${db.done ? '☠ vaincu' : `${fmtHoursMin(Math.max(0, db.hp - db.dmg))} restantes`}</span></div>
       <div class="za-hp small"><i style="width:${(db.done ? 0 : (1 - db.dmg / db.hp) * 100).toFixed(1)}%; background:linear-gradient(90deg,#8b93a4,#c9cfdb)"></i></div></div></div>
@@ -10212,6 +11122,9 @@ function zkNextHtml(){
     const blocksLeft = (modOn('agenda') && typeof schedBlocksOn === 'function') ? schedBlocksOn(todayStr()).filter(b=>b.end > hm) : [];
     const plan = blocksLeft.length ? `Encore au planning : ${escapeHtml(blocksLeft[0].start)} ${escapeHtml(blocksLeft[0].name||'')}${blocksLeft.length>1 ? ` (+${blocksLeft.length-1})` : ''}` : '';
     const tomorrowSet = STATE.commitment && STATE.commitment.forDate === tomorrowStr();
+    if(zmMode()) return zmScoreCardHtml(held ? `Journée tenue · ${st} j d'affilée` : 'Routines du jour faites',   // 28/11 : Monarque — le score du jour remplace « Tout est fait »
+      plan ? `<div class="zk-allset-s" style="color:var(--text);">${plan}</div>` : '',
+      tomorrowSet ? `<div class="zk-allset-s">Demain est prêt : ta quête non-négociable est choisie.</div>` : (STATE.tasks.some(t=>!t.done) ? `<button class="btn small" onclick="modalCommitTomorrow()">Choisir la quête non-négociable de demain</button>` : ''));
     return `<div class="zk-allset"><div class="zk-allset-t">Tout est fait.</div>
       <div class="zk-allset-s">${held ? `Journée tenue · ${st} jour${st>1?'s':''} d'affilée.${plan ? '' : ' Repos mérité.'}` : 'Toutes tes quêtes du jour sont faites.'}</div>
       ${plan ? `<div class="zk-allset-s" style="color:var(--text);">${plan}</div>` : ''}
@@ -10222,15 +11135,15 @@ function zkNextHtml(){
   if(n.kind === 'meal'){
     const sk = STATE.skills[nuS().skill];
     if(n.pl){ const t = nuTot(n.pl.items||[]);
-      return `<div class="zk-next"><div class="zk-next-b"><span class="zk-next-e">PROCHAINE QUÊTE · REPAS PRÉVU${n.pl.time ? ' · ' + escapeHtml(n.pl.time) : ''}</span><span class="zk-next-n">${escapeHtml(n.name)} · ${escapeHtml(n.pl.name)}</span><span class="zk-next-m">${nuR(t.k)} kcal · ${nuR(t.p)} g prot. · +${NU_MEAL_XP} XP</span></div><button type="button" class="zk-next-go" aria-label="Valider ${escapeHtml(n.pl.name)}" onclick="nuPlanEat('${n.pl.id}')">✓</button></div>`; }
-    return `<div class="zk-next"><div class="zk-next-b"><span class="zk-next-e">PROCHAINE QUÊTE · REPAS</span><span class="zk-next-n">${escapeHtml(n.name)}</span><span class="zk-next-m">${escapeHtml(sk ? sk.name : 'Nutrition')} · +${NU_MEAL_XP} XP · ${zkBeta() ? 'coche quand tu as mangé' : 'estimer en un geste'}</span></div><button type="button" class="zk-next-go" aria-label="Noter le ${escapeHtml(n.name.toLowerCase())}" onclick="modalNutrition('${n.id}')">✓</button></div>`;
+      return `<div class="zk-next"><div class="zk-next-b"><span class="zk-next-e">${zmMode() ? 'PROCHAIN REPAS · PRÉVU' : 'PROCHAINE QUÊTE · REPAS PRÉVU'}${n.pl.time ? ' · ' + escapeHtml(n.pl.time) : ''}</span><span class="zk-next-n">${escapeHtml(n.name)} · ${escapeHtml(n.pl.name)}</span><span class="zk-next-m">${nuR(t.k)} kcal · ${nuR(t.p)} g prot. · +${NU_MEAL_XP} XP</span></div><button type="button" class="zk-next-go" aria-label="Valider ${escapeHtml(n.pl.name)}" onclick="nuPlanEat('${n.pl.id}')">✓</button></div>`; }
+    return `<div class="zk-next"><div class="zk-next-b"><span class="zk-next-e">${zmMode() ? 'PROCHAIN REPAS' : 'PROCHAINE QUÊTE · REPAS'}</span><span class="zk-next-n">${escapeHtml(n.name)}</span><span class="zk-next-m">${escapeHtml(sk ? sk.name : 'Nutrition')} · +${NU_MEAL_XP} XP · ${zkBeta() ? 'coche quand tu as mangé' : 'estimer en un geste'}</span></div><button type="button" class="zk-next-go" aria-label="Noter le ${escapeHtml(n.name.toLowerCase())}" onclick="modalNutrition('${n.id}')">✓</button></div>`;
   }
   if(n.kind === 'task'){
     const t = n.t, sk = STATE.skills[t.skill];
     return `<div class="zk-next"><div class="zk-next-b"><span class="zk-next-e">PROCHAINE QUÊTE · ${n.time ? escapeHtml(n.time) : n.first ? 'TA PREMIÈRE ACTION' : 'NON-NÉGOCIABLE'}</span><span class="zk-next-n">${escapeHtml(taskName(t))}</span><span class="zk-next-m">${escapeHtml(sk ? sk.name : '—')} · +${t.xp} XP</span></div><button type="button" class="zk-next-go" aria-label="Valider ${escapeHtml(taskName(t))}" onclick="toggleTask('${t.id}')">✓</button></div>`;
   }
   const r = n.r, sk = STATE.skills[r.skill], st = (r.steps||[]).length, streak = routineStreakAlive(r) ? r.streak : 0;
-  return `<div class="zk-next"><div class="zk-next-b"><span class="zk-next-e">PROCHAINE QUÊTE${r.time ? ' · ' + escapeHtml(r.time) : ''}</span><span class="zk-next-n">${escapeHtml(r.name)}</span><span class="zk-next-m">${escapeHtml(sk ? sk.name : '—')}${st ? ` · ${st} étapes` : ''} · +${r.xp} XP${streak ? ` · 🔥 ${streak} j` : ''}</span></div><button type="button" class="zk-next-go" aria-label="${st ? 'Lancer' : 'Valider'} ${escapeHtml(r.name)}" onclick="zkNextGo('${r.id}')">${st ? play : '✓'}</button></div>`;
+  return `<div class="zk-next"><div class="zk-next-b"><span class="zk-next-e">${zmMode() ? 'PROCHAINE ROUTINE' : 'PROCHAINE QUÊTE'}${r.time ? ' · ' + escapeHtml(r.time) : ''}</span><span class="zk-next-n">${escapeHtml(r.name)}</span><span class="zk-next-m">${escapeHtml(sk ? sk.name : '—')}${st ? ` · ${st} étapes` : ''} · +${r.xp} XP${streak ? ` · 🔥 ${streak} j` : ''}</span></div><button type="button" class="zk-next-go" aria-label="${st ? 'Lancer' : 'Valider'} ${escapeHtml(r.name)}" onclick="zkNextGo('${r.id}')">${st ? play : '✓'}</button></div>`;
 }
 function zkNextGo(id){
   const r = STATE.routines.find(x=>x.id===id); if(!r) return;
@@ -10550,6 +11463,7 @@ function taskModalHtml(t){
     <div class="field-row" id="mSubRow" style="align-items:flex-start; display:${subsOpen?'flex':'none'};"><label>Sous-tâches</label><div id="subtaskEditorWrap" style="flex:1;">${subtasksEditorHtml()}</div></div>
     </div>
     ${t ? `<input type="hidden" id="mEditId" value="${t.id}">` : ''}
+    ${t && zkBeta() ? `<div class="zk-tmore">${(!t.done && t.type==='limitee') ? `<button type="button" class="btn ghost small" onclick="closeModal(); reporterTask('${t.id}')">⏭ Reporter à demain</button>` : ''}<button type="button" class="btn ghost small zk-del" onclick="closeModal(); deleteTask('${t.id}')">✕ Supprimer</button></div>` : ''}
     <div class="modal-actions"><button class="btn ghost" onclick="closeModal()">Annuler</button><button class="btn" onclick="submitAddTask()">${t ? 'Enregistrer' : 'Ajouter'}</button></div>`;
 }
 function taskExamPick(sel){
@@ -11132,6 +12046,7 @@ function goalModalHtml(g){
       </div></div>
     </div>
     ${g ? `<input type="hidden" id="mEditId" value="${g.id}">` : ''}
+    ${g && zkBeta() ? `<div class="zk-tmore"><button type="button" class="btn ghost small zk-del" onclick="closeModal(); deleteGoal('${g.id}')">✕ Supprimer l'objectif</button></div>` : ''}
     <div class="modal-actions"><button class="btn ghost" onclick="closeModal()">Annuler</button><button class="btn" onclick="submitAddGoal()">${g ? 'Enregistrer' : 'Ajouter'}</button></div>
     </div>
     <div class="modal-actions" id="gPickActions" style="display:${g ? 'none' : 'flex'};"><button class="btn ghost" onclick="closeModal()">Annuler</button></div>`;
@@ -12804,6 +13719,10 @@ function modalPomoSettings(){
       <label style="font-family:var(--font-mono); font-size:11px; color:var(--text-dim); cursor:pointer;">Notification à la fin des sessions</label>
       <div class="mini-switch ${STATE.settings.pomoNotify?'on':''}" id="pomoNotifySwitch"></div>
     </div>
+    ${currentThemeId() === 'monarch' ? `<div class="field-row" style="justify-content:space-between; cursor:pointer; padding:6px 0;" onclick="STATE.settings.pomoDial = STATE.settings.pomoDial === false; queueSave(); document.getElementById('pomoDialSwitch').classList.toggle('on', STATE.settings.pomoDial !== false); render();" role="button" aria-label="Activer ou désactiver le cadran autour du minuteur">
+      <label style="font-family:var(--font-mono); font-size:11px; color:var(--text-dim); cursor:pointer;">Cadran autour du minuteur</label>
+      <div class="mini-switch ${STATE.settings.pomoDial !== false ? 'on' : ''}" id="pomoDialSwitch"></div>
+    </div>` : ''}
       <div class="field-row" style="justify-content:space-between; cursor:pointer; padding:6px 0;" onclick="toggleFocusDotsPref()" role="button" aria-label="Pastilles Focus à côté de la journée tenue">
         <label style="width:auto; cursor:pointer;">Pastilles Focus à côté de la journée tenue</label>
         <div class="mini-switch ${STATE.settings.focusDots !== false ? 'on' : ''}" id="focusDotsSwitch"></div>
@@ -13010,7 +13929,7 @@ function modalGeneralSettings(){
         <label style="font-family:var(--font-mono); font-size:10px; color:var(--text-faint); width:auto;">En-tête complet sur tous les écrans</label>
         <div class="mini-switch ${STATE.settings.fullHeaderEverywhere?'on':''}" id="fullHeaderSwitch" onclick="toggleFullHeaderPref()" role="button" aria-label="Afficher l'en-tête complet sur tous les écrans"></div>
       </div>
-      <p ${p}>Par défaut, seul l'onglet Aujourd'hui garde l'en-tête complet — les 6 autres utilisent une version compacte (rang, streak, XP). Active ce réglage pour retrouver l'en-tête complet partout.</p>
+      <p ${p}>Par défaut, seul l'onglet Jour garde l'en-tête complet — les autres utilisent une version compacte (rang, streak, XP). Active ce réglage pour retrouver l'en-tête complet partout.</p>
       <div class="field-row" style="justify-content:space-between;">
         <label style="font-family:var(--font-mono); font-size:10px; color:var(--text-faint); width:auto;">Titres d'identité par compétence</label>
         <div class="mini-switch ${STATE.settings.identityTitlesEnabled?'on':''}" id="identityTitlesSwitch" onclick="toggleIdentityTitlesPref()" role="button" aria-label="Afficher ou masquer les titres d'identité par compétence"></div>
@@ -13152,7 +14071,11 @@ async function doResetAll(everywhere){
 /* ========================= TABS ========================= */
 const ZK_TAB_ORDER = ['today','quests','stats','planning','pomodoro','achievements','history'];
 let zkTabT = 0;
+const ZK_PROG = ['stats', 'achievements', 'history'];
+function zkProgLast(){ const t = window.__zkProg; return (t && ZK_PROG.includes(t) && (t !== 'history' || (STATE.history || []).length)) ? t : 'stats'; }
 function switchTab(tab){
+  if(tab === 'prog') tab = zkProgLast();
+  if(ZK_PROG.includes(tab)) window.__zkProg = tab;
   if(zjTabLocked(tab)){ zjLockModal(tab); return; }
   const from = ZK_TAB_ORDER.indexOf(currentTab), to = ZK_TAB_ORDER.indexOf(tab), same = currentTab === tab;
   currentTab = tab;
@@ -13163,7 +14086,7 @@ function switchTab(tab){
   const app = document.getElementById('app'); if(!app) return;
   app.style.setProperty('--zk-dx', (to >= from ? 14 : -14) + 'px');
   app.classList.remove('zk-tabin'); void app.offsetWidth; app.classList.add('zk-tabin');
-  clearTimeout(zkTabT); zkTabT = setTimeout(()=>app.classList.remove('zk-tabin'), 260);
+  clearTimeout(zkTabT); zkTabT = setTimeout(()=>app.classList.remove('zk-tabin'), 700);   // 28/11 : 700 ms (les blocs arrivent l'un après l'autre)
 }
 // Chaque onglet porte deux habillages : emoji + libellé long (styles Moderne/Classique,
 // inchangés) et pictogramme SVG + libellé court (barre de navigation du style Monarque).
@@ -13177,8 +14100,9 @@ const TAB_ICONS = {
   achievements:'<path d="M12 3l7.5 2.8v6c0 4.7-3.2 7.9-7.5 9.7-4.3-1.8-7.5-5-7.5-9.7v-6z"/><path d="M12 8.3l1.3 2.6 2.9.4-2.1 2 .5 2.9L12 14.9l-2.6 1.3.5-2.9-2.1-2 2.9-.4z"/>',
   history:'<path d="M3.5 17l5-5.5 4 3.5 7.5-8.5"/><path d="M15.5 6.5H20V11"/>',
 };
+TAB_ICONS.prog = TAB_ICONS.history;
 function tabBar(){
-  const tabs = [
+  let tabs = [
     ['today','🏠',"Aujourd'hui",'Jour'],
     ['quests','⚔','Quêtes','Quêtes'],
     ['stats','📊','Stats','Stats'],
@@ -13187,9 +14111,10 @@ function tabBar(){
     ['achievements','🏆','Succès','Succès'],
     ['history','📈','Historique','Journal'],
   ].filter(([id])=> !(id==='planning' && !modRaw('agenda')) && !(id==='pomodoro' && !modRaw('focus')) && !(id==='history' && !(STATE.history||[]).length && currentTab!=='history'));
-  return `<div class="tabbar-wrap" id="tabbarWrap"><nav class="tabbar" id="tabbarScroll">${tabs.map(([id,emoji,label,short])=>
+  if(zkBeta()){ const other = tabs.filter(([id])=>!ZK_PROG.includes(id)); if(other.length < tabs.length) tabs = other.concat([['prog','📈','Progrès','Progrès']]); }
+  return `<div class="tabbar-wrap" id="tabbarWrap"><nav class="tabbar" id="tabbarScroll" style="--zk-ntab:${tabs.length}">${tabs.map(([id,emoji,label,short])=>
     zjTabLocked(id) ? `<button class="tab-btn zj-lock" onclick="zjLockModal('${id}')" aria-label="${label} (verrouillé)"><span class="tb-emoji">${emoji}</span><svg class="tb-svg" viewBox="0 0 24 24" aria-hidden="true">${TAB_ICONS[id]}</svg><span class="tb-lbl">${label}</span><span class="tb-short">${short}</span><span class="zj-lk">🔒</span></button>` :
-    `<button class="tab-btn ${currentTab===id?'active':''}" onclick="switchTab('${id}')" aria-label="${label}"><span class="tb-emoji">${emoji}</span><svg class="tb-svg" viewBox="0 0 24 24" aria-hidden="true">${TAB_ICONS[id]}</svg><span class="tb-lbl">${label}</span><span class="tb-short">${short}</span></button>`
+    `<button class="tab-btn ${(currentTab===id || (id==='prog' && ZK_PROG.includes(currentTab)))?'active':''}" onclick="switchTab('${id}')" aria-label="${label}"><span class="tb-emoji">${emoji}</span><svg class="tb-svg" viewBox="0 0 24 24" aria-hidden="true">${TAB_ICONS[id]}</svg><span class="tb-lbl">${label}</span><span class="tb-short">${short}</span></button>`
   ).join('')}</nav></div>`;
 }
 // La barre d'onglets déborde horizontalement (7 onglets) sans aucun indice visuel qu'il y a
@@ -13297,9 +14222,9 @@ function renderTasksList(){
         ${subList}
       </div>
       ${(!t.done && !pDone) ? `<button class="icon-btn" title="Faire un pomodoro sur cette quête" aria-label="Faire un pomodoro sur cette quête" onclick="startPomoForTask('${t.id}')"><svg class="pq-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.2" r="7.3"/><path d="M12 13.2V9.2M10 3h4M12 3v2.9"/></svg></button>` : ''}
-      ${(!t.done && t.type==='limitee') ? `<button class="icon-btn" title="Reporter" aria-label="Reporter" onclick="reporterTask('${t.id}')">⏭</button>` : ''}
+      ${(!zkBeta() && !t.done && t.type==='limitee') ? `<button class="icon-btn" title="Reporter" aria-label="Reporter" onclick="reporterTask('${t.id}')">⏭</button>` : ''}
       <button class="icon-btn" title="Modifier" aria-label="Modifier" onclick="modalEditTask('${t.id}')">✎</button>
-      <button class="icon-btn danger" title="Supprimer" aria-label="Supprimer" onclick="deleteTask('${t.id}')">✕</button>
+      ${zkBeta() ? '' : `<button class="icon-btn danger" title="Supprimer" aria-label="Supprimer" onclick="deleteTask('${t.id}')">✕</button>`}
     </div>`;
   }).join('');
 }
@@ -13325,7 +14250,7 @@ function examGroupHtml(exams){
     ${open ? sorted.map(g=>{ const p = examPct(g), l = left(g), ch = g.exam.chapters, can = l === null || l <= 0; return `<div class="ex-row2" onclick="modalExam('${g.id}')">
       <div class="ex-row2-h"><span class="nm">${escapeHtml(g.name)}</span><em>${p} %</em>
         <span class="j" style="color:${l !== null && l <= 3 ? 'var(--gold)' : 'var(--text-dim)'}">${jtxt(g)}</span>
-        <button class="icon-btn danger" style="width:24px; height:24px;" aria-label="Supprimer l'examen" onclick="event.stopPropagation(); deleteGoal('${g.id}')">✕</button></div>
+        ${zkBeta() ? '' : `<button class="icon-btn danger" style="width:24px; height:24px;" aria-label="Supprimer l'examen" onclick="event.stopPropagation(); deleteGoal('${g.id}')">✕</button>`}</div>
       <div class="ex-row2-rev"><span>📅 ${Math.min(examRevCount(g), examRevNeed(g))}/${examRevNeed(g)} jours révisés pour l'XP complète</span>${can ? `<button class="btn small ex-res-btn" onclick="event.stopPropagation(); examResultAsk('${g.id}')">✓ Déclarer le résultat</button>` : ''}</div>
       <div class="gb-seg" style="margin:4px 0 0;">${(ch.length && ch.length <= 14 ? ch.map(examChapterPct) : Array.from({length:10}, (_,i)=>(p - i*10)*10)).map(f=>`<i><b style="width:${Math.max(0,Math.min(100,f))}%"></b></i>`).join('')}</div>${goalNextHtml(g)}</div>`; }).join('') : ''}
   </div>`;
@@ -13419,7 +14344,7 @@ function goalRowHtml(g){
       <div class="pri-dot" style="background:${PRIORITY_COLOR[g.priority]}" title="Priorité ${PRIORITY_LABEL[g.priority]}"></div>
       ${checkboxCell}
       <div class="item-body">
-        <div class="g-head"><div class="item-name ${g.done?'done':''}" style="cursor:pointer;" onclick="modalGoalDetail('${g.id}')">${escapeHtml(g.name)}</div>${deadlineBadge}<button class="icon-btn g-mini" title="Modifier" aria-label="Modifier" onclick="modalEditGoal('${g.id}')">✎</button><button class="icon-btn danger g-mini" title="Supprimer" aria-label="Supprimer" onclick="deleteGoal('${g.id}')">✕</button></div>
+        <div class="g-head"><div class="item-name ${g.done?'done':''}" style="cursor:pointer;" onclick="modalGoalDetail('${g.id}')">${escapeHtml(g.name)}</div>${deadlineBadge}<button class="icon-btn g-mini" title="Modifier" aria-label="Modifier" onclick="modalEditGoal('${g.id}')">✎</button>${zkBeta() ? '' : `<button class="icon-btn danger g-mini" title="Supprimer" aria-label="Supprimer" onclick="deleteGoal('${g.id}')">✕</button>`}</div>
         ${!g.done && (hasSubtasks || (isQ && g.targetValue) || !isQ) ? `
         <div style="cursor:pointer;" onclick="modalGoalDetail('${g.id}')">${goalBarHtml(g, pct)}</div>
         ${(hasSubtasks || isExam) ? '' : goalNextPalierHtml(g)}
@@ -13645,7 +14570,7 @@ function tabToday(){
       return '';
     })()}
 
-    ${!modOn('goals') || !STATE.goals.some(g=>!g.done) || (zjOn() && zjLevel() < 2) ? '' : `<div class="panel full panel-compact">
+    ${zkBeta() || !modOn('goals') || !STATE.goals.some(g=>!g.done) || (zjOn() && zjLevel() < 2) ? '' : `<div class="panel full panel-compact">
       <div class="c-tl"></div><div class="c-br"></div>
       <div class="eyebrow">OBJECTIFS</div>
       <h2>🎯 Objectifs en cours ${zkHelp(3)}</h2>
@@ -13702,6 +14627,7 @@ function tabToday(){
         </div>
       </div>` : ''}
     </div>`}
+    ${zkGoalsLineHtml()}
 `;
 }
 
@@ -13719,9 +14645,10 @@ function renderRoutinesCompact(){   // 07/11 : dans Quêtes, les routines serven
   }).join('')}</div>`;
 }
 function tabQuests(){
+  if(zkBeta()) return zkQuestsBeta();
   return `
     <div class="grid">
-      ${modOn('sport') ? `<div class="panel full">
+      ${modOn('sport') && !zkBeta() ? `<div class="panel full">
         <div class="c-tl"></div><div class="c-br"></div>
         <div class="eyebrow">SPORT</div>
         <h2>Séances de sport ${zkHelp(4)}</h2>
@@ -13762,6 +14689,13 @@ function tabQuests(){
         <button class="btn wide" onclick="zkCreate('routine')">+ AJOUTER UNE ROUTINE</button>
       </div>` : ''}
 
+      ${modOn('sport') && zkBeta() ? `<div class="panel full">
+        <div class="c-tl"></div><div class="c-br"></div>
+        <div class="eyebrow">SPORT</div>
+        <h2>Séances de sport ${zkHelp(4)}</h2>
+        ${renderWorkoutLog()}
+      </div>` : ''}
+
       ${modOn('water') && !zkBeta() ? `<div class="panel full">
         <div class="c-tl"></div><div class="c-br"></div>
         <div class="eyebrow">HYDRATATION</div>
@@ -13800,6 +14734,7 @@ function tabStats(hRank, cfg, nextRankLabel, nextRankLevel){
     </div>`;
   }).join('');
 
+  if(zkBeta()) return zkStatsBeta(hRank, cfg, nextRankLabel, nextRankLevel, skillsListHtml);
   return `
     <div class="panel">
       <div class="c-tl"></div><div class="c-br"></div>
@@ -13853,6 +14788,46 @@ function zkSkillFeeds(k){   // ce qui donne de l'XP à cette compétence, d'apr�
   const r = STATE.routines.filter(x=>x.skill === k).length, q = STATE.tasks.filter(x=>x.skill === k && !x.done).length, g = STATE.goals.filter(x=>x.skill === k && !x.done).length;
   if(r) out.push(`${r} routine${r > 1 ? 's' : ''}`); if(q) out.push(`${q} quête${q > 1 ? 's' : ''}`); if(g) out.push(`${g} objectif${g > 1 ? 's' : ''}`);
   return out; }
+function zkStatsBeta(hRank, cfg, nextRankLabel, nextRankLevel, skillsListHtml){
+  return `
+    <div class="panel zk-rk">
+      <div class="c-tl"></div><div class="c-br"></div>
+      <div class="zk-rk-row">
+        <div class="zk-rk-b">${buildRankBadge(hRank.label, 112)}</div>
+        <div class="zk-rk-i">
+          <div class="zk-rk-t" style="color:${hRank.color}">${cfg.title} <span>RANG&nbsp;${hRank.label}</span></div>
+          <div class="zk-rk-n">${hRank.label !== 'S' ? `Rang ${nextRankLabel} au niveau ${nextRankLevel}` : 'Forme maximale atteinte'}</div>
+          <div class="rank-track">${RANK_ORDER.map(r=>`<div class="rank-seg ${RANK_ORDER.indexOf(r) <= hRank.idx ? 'filled' : ''}"></div>`).join('')}</div>
+        </div>
+      </div>
+      <div class="zk-rk-a">
+        <button class="btn small" onclick="showProgressReplay()">▶ Ma progression</button>
+        <button class="btn small ghost" onclick="openHunterCard()">Ma carte de chasseur</button>
+      </div>
+    </div>
+    ${zmMode() ? zmScoreWeekHtml() : ''}
+
+    <div class="panel full" style="margin-top:16px;">
+      <div class="c-tl"></div><div class="c-br"></div>
+      <div class="eyebrow">STATUT</div>
+      <h2>Répartition des stats ${zkHelp(7)}</h2>
+      <div class="sub">TES COMPÉTENCES, D'UN COUP D'ŒIL</div>
+      <div id="radarWrap">${buildRadar(STATE.skills)}</div>
+    </div>
+
+    ${zkSkillsHtml()}
+
+    <div class="panel full" style="margin-top:16px;">
+      <div class="c-tl"></div><div class="c-br"></div>
+      <div class="eyebrow">GESTION</div>
+      <h2>Compétences — gestion</h2>
+      <div class="sub">RENOMME, SUPPRIME OU AJOUTE UNE COMPÉTENCE</div>
+      ${skillsMgmtOpen ? `${skillsListHtml}
+      <button class="btn wide" onclick="modalAddSkill()">+ NOUVELLE COMPÉTENCE</button>
+      <button class="btn ghost wide" onclick="loadDomainPresets()">Charger les domaines suggérés (Études, Sport, Travail…)</button>`
+      : `<button class="btn-sec" onclick="skillsMgmtOpen = true; render();">⚙ Gérer mes compétences</button>`}
+    </div>`;
+}
 function zkSkillsHtml(){
   const ks = Object.keys(STATE.skills).sort((a, b)=>(STATE.skills[b].level - STATE.skills[a].level) || (STATE.skills[b].xp - STATE.skills[a].xp)), td = (STATE.todayStats && STATE.todayStats.xpBySkill) || {};
   return `<div class="panel full" style="margin-top:16px;"><div class="c-tl"></div><div class="c-br"></div>
@@ -13981,6 +14956,7 @@ function schedBlockHtml(b){
         if(!rs.length) return '';
         if(!isT) return `<div class="sb-routine" style="opacity:.6;">🔁 ${rs.length} routine${rs.length>1?'s':''}</div>`;
         return rs.map(r=>{ const dn = routineDone(r); return `<div class="sb-routine ${dn?'done':''}">🔁 ${escapeHtml(r.name)}</div>`; }).join(''); })()}
+      ${zmBlocusInPlage(b, schedDateFor(schedDay))}
       ${(schedAssigned(b, schedDateFor(schedDay)).length || schedRoutinesOf(b).length) ? '' : '<div class="sb-link"><span class="dim">+ attacher une quête</span></div>'}
       ${link && link.kind==='goal' ? `<div class="sb-goal">🎯 ${escapeHtml(link.name)}</div>` : ''}
       ${schedAssigned(b, schedDateFor(schedDay)).map(t=>`<div class="sb-commit ${t.nn?'':'q'} ${(t.done||questPeriodDone(t))?'done':''}">${(!(t.done||questPeriodDone(t)) && schedDateFor(schedDay) === todayStr() && modOn('focus') && zkBeta()) ? `<button type="button" class="sb-pomo" title="Pomodoro" aria-label="Lancer un pomodoro sur cette quête" onclick="event.stopPropagation(); startPomoForTask('${t.id}')"><svg class="pq-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.2" r="7.3"/><path d="M12 13.2V9.2M10 3h4M12 3v2.9"/></svg></button>` : ''}${t.nn?'🌟':'⚔'} ${escapeHtml(taskName(t))}</div>`).join('')}
@@ -14094,7 +15070,7 @@ function schedEdit(id, dateStr){
   const isExtra = !!(base && base.date);
   const b = id ? (schedFind(id, dateStr) || base) : null;
   const scope = !base ? 'week' : (isExtra ? 'extra' : 'day');   // modifier une plage existante = ce jour par défaut
-  const days = base && base.days ? base.days : [schedWeekdayOf(dateStr)];
+  const days = base && base.days ? base.days : (zmMode() && !schedBlocks().length ? [0,1,2,3,4] : [schedWeekdayOf(dateStr)]);   // 28/11 : 1re plage = lundi → vendredi (avant : seulement le jour de la création)
   const kind = b ? b.kind : 'travail';
   const dLabel = new Date(dateStr+'T00:00:00').toLocaleDateString('fr-FR',{weekday:'long', day:'numeric', month:'long'});
   openModal(`<h3>${b ? 'MODIFIER LA PLAGE' : 'NOUVELLE PLAGE'}</h3>
@@ -14405,6 +15381,30 @@ function zpDoneUnits(ds){ return examGoals().reduce((a, g)=>a + zpUnitsOf(g, ds)
 function zpPace(){ const t = todayStr(), since = STATE.pomo.blocSince, n = since ? Math.max(0, Math.min(14, zpDays(since, t))) : 0; let u = 0, cap = 0;
   for(let i = 1; i <= n; i++){ const d = zaAddDays(t, -i); u += zpDoneUnits(d); cap += zpCap(d); }
   return {n, known: n >= 3, steps: n >= 3 && cap > 0 ? u / cap : 0}; }
+// 28/11 : MATIÈRES PAR JOUR. Avant, un jour à 5 étapes donnait souvent 1 étape de 5 examens différents.
+// Maintenant la journée se concentre sur 2 matières (réglable : 1, 2, 3 ou toutes) avec le même nombre d'étapes,
+// ex. 3 étapes d'Analyse + 2 d'Algèbre. Les matières tournent d'un jour à l'autre d'elles-mêmes : celle qui a avancé
+// aujourd'hui a moins de besoin demain. Un examen dans sa marge (reprises finales) est toujours servi.
+function zpSubj(){ const v = zpR().s; return v === 0 || (v >= 1 && v <= 3) ? v : 2; }   // 0 = toutes
+function zpAvgW(g){ const its = zpItems(g); return its.length ? its.reduce((a, {c})=>a + zpW(c), 0) / its.length : 1; }
+// o : charge du jour par examen (sortie de fill) ; need : besoin du jour (ordre de priorité) ; room : charge que l'examen
+// peut absorber ce jour-là ; flo : déjà fait aujourd'hui (reste compté) ; late : examen dans sa marge.
+function zpFocus(o, need, room, flo, late){
+  const K = zpSubj(), on = [...o.keys()].filter(e=>o.get(e) > 1e-9);
+  if(!K || on.length <= K) return o;
+  const w = (e)=>zpAvgW(e.g) || 1, st = (e, u)=>Math.ceil(u / w(e) - 1e-9);
+  const rk = on.slice().sort((a, b)=>(late(b) - late(a)) || (need(b) - need(a)) || (a.i - b.i));
+  const pick = rk.slice(0, Math.max(K, rk.filter(late).length));
+  const out = new Map(); o.forEach((v, e)=>out.set(e, pick.includes(e) ? 0 : Math.min(v, flo(e))));
+  // même nombre d'étapes qu'avant, moins ce qui a déjà été fait aujourd'hui dans les autres matières
+  const S = on.reduce((a, e)=>a + st(e, o.get(e)) - (pick.includes(e) ? 0 : st(e, out.get(e))), 0);
+  const cap = (e)=>Math.max(st(e, flo(e)), st(e, room(e))), cnt = new Map(), sn = pick.reduce((a, e)=>a + need(e), 0) || 1;
+  pick.forEach(e=>cnt.set(e, Math.min(cap(e), Math.max(1, st(e, flo(e)), Math.floor(S * need(e) / sn)))));
+  let r = S - pick.reduce((a, e)=>a + cnt.get(e), 0);
+  for(const e of rk){ if(r <= 0) break; const c = cnt.get(e) || 0, add = Math.min(r, cap(e) - c); if(add > 0){ cnt.set(e, c + add); r -= add; } }   // reste : la matière la plus en besoin d'abord ; une 3e seulement si les autres sont pleines
+  cnt.forEach((n, e)=>out.set(e, Math.max(out.get(e) || 0, Math.min(room(e), Math.max(0.5, Math.round(n * w(e) * 2) / 2)))));   // au demi près, comme le reste du plan
+  return out;
+}
 function zpMarge(left0){ const m = zpR().m, [p, lo, hi] = m === 'c' ? [0.08, 2, 4] : m === 'l' ? [0.25, 4, 10] : [0.15, 3, 7]; return Math.max(lo, Math.min(hi, Math.round(left0 * p))); }
 function zpPlan(){
   try{ zpClean(); }catch(e){}
@@ -14425,6 +15425,9 @@ function zpPlan(){
     if(sum > T + 1e-9){ const o = new Map(); let r = T; act.forEach(e=>{ const n = Math.min(r, half(need(e))); o.set(e, n); r -= n; }); return o; }
     const o = new Map(); act.forEach(e=>o.set(e, half(need(e)))); return o; };
   const capOf = (e, ds)=>ds > e.end ? zpCapLate(ds) : zpCap(ds);
+  // ce qu'un examen peut vraiment prendre aujourd'hui : le nouveau + les reprises dues (mêmes règles que zpPick) + le déjà fait
+  const absorb = (e)=>{ const gap = Math.max(1, Math.min(3, Math.round(e.left * 0.2)));
+    return e.doneU + zpItems(e.g).reduce((a, {c, it})=>{ const l = it.lvl || 0; return a + (l === 0 || (l === 1 && (t > e.end || !it.t || zpDays(it.t, t) >= gap)) ? zpW(c) : 0); }, 0); };
   const catchNow = zpIsCatch(t);
   // Jours ratés depuis le dernier jour de rattrapage : leur part va au prochain jour de rattrapage, au lieu de charger les autres jours
   let missed = 0, missCap = 0; if(E.length){ for(let i = 1; i <= 7; i++){ const d = zaAddDays(t, -i); if(d <= since || zpIsCatch(d)) break; const c = zpCap(d); if(c > 0 && zpDoneUnits(d) === 0){ missed++; missCap += c; } } }
@@ -14432,7 +15435,8 @@ function zpPlan(){
   E.forEach(e=>{ e.def = 0; if(missCap > 0 && nextCatch && nextCatch <= e.end){ const tot = e.units + e.doneU; e.def = Math.min(max, half(tot / (e.wd + missCap) * missCap)); e.need = Math.max(0, tot - e.def) / e.wd; } });
   const capToday = (e)=>{ const c = capOf(e, t); return c > 0 ? c : (catchNow && e.def > 0 ? 1 : 0); };
   const today = new Map(); { const act = E.filter(e=>capToday(e) > 0), cp = act.length ? Math.max(...act.map(capToday)) : 0;
-    if(act.length) fill(act, e=>(catchNow && e.def > 0 && t <= e.end) ? e.def : e.need * capToday(e), cp).forEach((v, k)=>today.set(k, v)); }
+    const nf = e=>(catchNow && e.def > 0 && t <= e.end) ? e.def : e.need * capToday(e);
+    if(act.length) zpFocus(fill(act, nf, cp), nf, absorb, e=>e.doneU, e=>t > e.end).forEach((v, k)=>today.set(k, v)); }
   E.forEach(e=>{ e.today = today.get(e) || 0; e.todo = Math.max(0, e.today - e.doneU); });
   const week = (n)=>{ const rem = new Map(E.map(e=>[e, e.units + e.doneU])), o = [];
     for(let i = 0; i < n; i++){ const ds = zaAddDays(t, i), nd = new Map(); let cp = 0;
@@ -14441,7 +15445,7 @@ function zpPlan(){
         const c = capOf(e, ds); if(c <= 0) return;
         const days = ds > e.end ? zpLatedays(ds, zaAddDays(e.g.targetDate, -1)) : zpWorkdays(ds, e.end);
         nd.set(e, Math.max(0, r - (pend ? e.def : 0)) / Math.max(0.5, days) * c); cp = Math.max(cp, c); });
-      const a = nd.size ? fill(E.filter(e=>nd.has(e)), e=>nd.get(e), cp) : new Map(); E.forEach(e=>rem.set(e, rem.get(e) - Math.max(a.get(e) || 0, i === 0 ? e.doneU : 0))); o.push(a); }
+      const nf = e=>nd.get(e), a = nd.size ? zpFocus(fill(E.filter(e=>nd.has(e)), nf, cp), nf, e=>i === 0 ? absorb(e) : rem.get(e), e=>i === 0 ? e.doneU : 0, e=>ds > e.end) : new Map(); E.forEach(e=>rem.set(e, rem.get(e) - Math.max(a.get(e) || 0, i === 0 ? e.doneU : 0))); o.push(a); }
     return o; };
   // Est-ce que tout rentre ? (examens dans l'ordre des dates)
   const capE = (e, m)=>(e.revOnly ? e.wd : zpWorkdays(t, e.end) + zpLatedays(zaAddDays(e.end, 1), zaAddDays(e.g.targetDate, -1))) * m;
@@ -14515,7 +15519,9 @@ function zpSchedule(P, n){
 function zpDaysHtml(P, n){
   return `<div class="zp-days">${zpSchedule(P, n).map(d=>{ const dt = new Date(d.ds + 'T12:00:00'), lab = d.i === 0 ? "Aujourd'hui" : d.i === 1 ? 'Demain' : dt.toLocaleDateString('fr-FR', {weekday:'long'});
     const none = d.exam.length ? '' : d.i === 0 && P.doneToday && !P.left ? 'Plan du jour fait ✓' : d.sun && !d.rev ? (d.why === 'catch' ? 'Rattrapage : seulement si tu as pris du retard' : d.why === 'date' ? 'Date off : rien de prévu' : 'Jour off : rien de prévu') : d.rev ? "Reprises libres avant l'examen" : 'Rien de prévu';
-    return `<div class="zp-day ${d.i === 0 ? 'now' : ''}"><div class="zp-day-h"><b>${lab.charAt(0).toUpperCase() + lab.slice(1)}</b><span>${zpFmt(d.ds)}</span><em>${d.rows.length ? zpN(d.rows.length, 'étape') : ''}</em></div>
+    const fold = d.i > 0 && d.rows.length > 0, sum = new Map(); d.rows.forEach(r=>sum.set(r.e, (sum.get(r.e) || 0) + 1));   // 28/11 : jours suivants repliables (Monarque), résumé par matière
+    return `<div class="zp-day ${d.i === 0 ? 'now' : ''}${fold ? ' zpd-fold' : ''}"><div class="zp-day-h"${fold ? ` role="button" aria-label="Afficher ou masquer le détail" onclick="this.parentElement.classList.toggle('open')"` : ''}><b>${lab.charAt(0).toUpperCase() + lab.slice(1)}</b><span>${zpFmt(d.ds)}</span><em>${d.rows.length ? zpN(d.rows.length, 'étape') : ''}</em></div>
+      ${fold ? `<div class="zp-dsum">${[...sum].map(([e, k])=>`<span><i style="background:${e.col}"></i>${escapeHtml(e.g.name)} ×${k}</span>`).join('')}</div>` : ''}
       ${d.exam.map(g=>`<div class="zp-dr ex">🎓 Examen : ${escapeHtml(g.name)}</div>`).join('')}
       ${d.rows.map(r=>`<div class="zp-dr" ${d.i === 0 ? `role="button" onclick="zpGo('${r.e.g.id}','${r.c.id}','${r.id}')"` : ''}><i style="background:${r.e.col}"></i><div><b>${escapeHtml(r.name)}</b><span><u style="color:${r.e.col}">${escapeHtml(r.e.g.name)}</u> · ${escapeHtml(r.c.name)} · ${r.how}</span></div>${d.i === 0 ? '<em>›</em>' : ''}</div>`).join('')}
       ${!d.rows.length && none ? `<div class="zp-dr none">${none}</div>` : ''}</div>`; }).join('')}</div>`;
@@ -14563,7 +15569,7 @@ function zpTodayCard(){
 }
 function zpMaxModal(){ zpRhythm(); }
 const ZP_DAYS = [[1,'Lundi'],[2,'Mardi'],[3,'Mercredi'],[4,'Jeudi'],[5,'Vendredi'],[6,'Samedi'],[0,'Dimanche']];
-function zpRSet(k, v, i){ const r = zpR(); if(k === 'w'){ r.w[i] = v; if(v === 'o' && r.c === i) r.c = -1; } else if(k === 'c') r.c = v; else if(k === 'm') r.m = v; else if(k === 'max') STATE.pomo.blocMax = Math.max(1, Math.min(10, v));
+function zpRSet(k, v, i){ const r = zpR(); if(k === 'w'){ r.w[i] = v; if(v === 'o' && r.c === i) r.c = -1; } else if(k === 'c') r.c = v; else if(k === 'm') r.m = v; else if(k === 's') r.s = v; else if(k === 'max') STATE.pomo.blocMax = Math.max(1, Math.min(10, v));
   if(r.w.every((x, j)=>x === 'o' || j === r.c)){ r.w[i === undefined ? 1 : (i + 1) % 7] = 'n'; showToast('MON RYTHME', 'Il faut au moins un jour de travail', 'un jour a été remis en normal'); }
   queueSave(); render(); zpRhythm(); }
 function zpOffAdd(){ const v = (document.getElementById('zpOffD') || {}).value; if(!v || v < todayStr()) return; const r = zpR(); if(!r.off.includes(v)){ r.off.push(v); r.off.sort(); } queueSave(); render(); zpRhythm(); }
@@ -14579,6 +15585,9 @@ function zpRhythm(){ const r = zpR(), m = zpMax(), t = todayStr(); r.off = r.off
     <div class="zp-note calm">Rien n'y est prévu d'avance. Si tu as raté des jours dans la semaine, c'est là que le plan les met, au lieu de charger tes autres jours.</div>
     <div class="today-card-title" style="margin-top:14px;">ÉTAPES PAR JOUR (MAXIMUM)</div>
     <div class="zr-chips">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button type="button" class="${n === m ? 'on' : ''}" onclick="zpRSet('max',${n})">${n}</button>`).join('')}</div>
+    <div class="today-card-title" style="margin-top:14px;">MATIÈRES PAR JOUR</div>
+    <div class="zr-chips">${[[1,'1'],[2,'2'],[3,'3'],[0,'Toutes']].map(([k, n])=>`<button type="button" class="${zpSubj() === k ? 'on' : ''}" onclick="zpRSet('s',${k})">${n}</button>`).join('')}</div>
+    <div class="zp-note calm">Tes étapes du jour sont regroupées sur ${zpSubj() ? zpSubj() + ' matière' + (zpSubj() > 1 ? 's' : '') : 'toutes tes matières'}${zpSubj() ? ', par ex. 3 étapes de l\'une et 2 de l\'autre. Les matières tournent d\'un jour à l\'autre' : ''}. Un examen dans sa marge passe toujours en premier.</div>
     <div class="today-card-title" style="margin-top:14px;">MARGE AVANT L'EXAMEN</div>
     <div class="zr-chips">${[['c','Courte'],['n','Normale'],['l','Longue']].map(([k, n])=>`<button type="button" class="${r.m === k ? 'on' : ''}" onclick="zpRSet('m','${k}')">${n}</button>`).join('')}</div>
     <div class="zp-note calm">Le programme finit avant l'examen pour garder des jours de reprises et de rattrapage.${e0 ? ` Pour ${escapeHtml(e0.g.name)} : ${e0.marge} jours de marge.` : ''}</div>
@@ -14782,14 +15791,15 @@ function tabPomodoro(){
           <div class="pq-meta"><span class="pq-chip">${escapeHtml(STATE.skills[linked.skill]?.name || '')}</span>${linked.focusMinutes ? `<span>⏱ ${fmtHoursMin(linked.focusMinutes)} déjà faites</span>` : '<span>1re session sur cette quête</span>'}</div>
         </div>` : ''}
       ${zaRevealHtml()}${zaFocusHtml(false)}${currentTab === 'pomodoro' ? zlAskHtml() : ''}
-      <div class="pomo-mode" id="pomoMode">SESSION DE FOCUS</div>
-      <div class="pomo-timer" id="pomoTimer">00:00</div>
+      ${zkDialOn() ? zkDialHtml() : `<div class="pomo-mode" id="pomoMode">SESSION DE FOCUS</div>
+      <div class="pomo-timer" id="pomoTimer">00:00</div>`}
       ${intentBlock}
       <div class="pomo-combo ${comboOn ? 'on' : ''}" id="pomoCombo">${comboOn
         ? `COMBO ×${combo} · prochaine session XP ×${nextMult.toFixed(1).replace('.', ',')}`
         : ((STATE.stats.totalPomoSessions||0) < 3 ? 'COMBO : enchaîne les sessions pour multiplier l\'XP' : '')}</div>
       <div class="pomo-controls">
         <button class="btn" id="pomoToggleBtn" onclick="pomoToggle()">DÉMARRER</button>
+        ${zmMode() && pomoMode === 'break' ? `<button class="btn ghost" onclick="zmSkipBreak()">⏭ Passer la pause</button>` : ''}
         <button class="btn ghost" onclick="pomoReset()">ARRÊTER</button>
         <button class="btn ghost" onclick="togglePomoFocusMode()" title="${pomoFocusMode ? 'Quitter le plein écran' : 'Plein écran'}" aria-label="${pomoFocusMode ? 'Quitter le plein écran' : 'Plein écran'}">${pomoFocusMode ? '✕' : '⛶'}</button>
         <button class="btn ghost pomo-hide-fs" onclick="modalPomoSettings()" aria-label="Réglages du pomodoro">⚙</button>
@@ -15022,6 +16032,7 @@ function applyVisualTheme(){
   const theme = VISUAL_THEMES.find(x=>x.id===id);
   VISUAL_THEMES.forEach(x=>{ if(x.cls) document.body.classList.toggle(x.cls, x.id===id); });
   if(id === 'or') document.body.classList.add('theme-monarch');   // 21/10 : Ombre et or = la mise en page Monarque, recolorée
+  document.body.classList.toggle('zm2', id === 'monarch');   // 28/11 : Monarque v2 (finitions, vert des réussites, cartes par module) — pas en Ombre et or
   document.body.classList.toggle('nav-bottom', !!theme.navBottom);
   if(theme.fonts && !loadedThemeFonts.has(id)){
     loadedThemeFonts.add(id);
@@ -15065,6 +16076,8 @@ function zkModAns(k, a){ const o = STATE.settings.modOffer; if(a === 'no' && !o.
   if(a === 'yes'){ STATE.settings.modules[k] = true; } queueSave(); closeModal(); render(); if(a === 'yes') showToast('MODULE ACTIVÉ', ZK_MOFF[k][0], 'Réglages ⚙ → Gameplay pour le changer', 'reward'); }
 function render(){
   try{ document.body.classList.toggle('zkb', zkBeta()); }catch(e){}   // 19/11 (8) : lisibilité bêta
+  try{ document.getElementById('app').classList.remove('zk-tabin', 'zk-boot'); }catch(e){}   // 28/11 : un nouveau rendu ne rejoue pas l'entrée en cascade (switchTab et le démarrage la remettent après)
+  try{ document.body.style.setProperty('--zk-hd', -(Date.now() % 9000) + 'ms'); }catch(e){}   // 28/11 : le halo de l'en-tête reprend où il en était (pas de saut à chaque rendu)
   zjTick();
   if(zkBeta() && !window.__moT){ window.__moT = setTimeout(()=>{ window.__moT = null; try{ zkModOffer(); }catch(e){} }, 3000); }
   applyVisualTheme();
@@ -15092,7 +16105,7 @@ function render(){
   else if(currentTab==='achievements') tabContent = tabAchievements();
   else if(currentTab==='history') tabContent = tabHistory();
   const zkPomoBusy = zkBeta() && currentTab === 'pomodoro' && (pomoRunning || (typeof pomoState !== 'undefined' && pomoState && pomoState.running));
-  tabContent = zkNotifAskHtml() + zjCardHtml() + zkBonusHtml() + zkLaterHtml() + ((zjOn() || zkPomoBusy) ? '' : tabTipHtml(currentTab)) + tabContent;
+  tabContent = zkProgNavHtml() + zkNotifAskHtml() + zjCardHtml() + zkBonusHtml() + zkLaterHtml() + ((zjOn() || zkPomoBusy) ? '' : tabTipHtml(currentTab)) + tabContent;
   try{ const B = document.body.classList; B.toggle('zk-pomo-on', !!zkPomoBusy); B.toggle('zk-not-today', zkBeta() && currentTab !== 'today'); B.toggle('zk-nask-on', zkNotifAskOn()); }catch(e){}
 
   // En-tête complet par défaut uniquement sur "Aujourd'hui" : ailleurs il reprenait à
@@ -15112,7 +16125,7 @@ function render(){
       <div class="c-tl"></div><div class="c-br"></div>
       <div class="eyebrow">SYSTÈME // FENÊTRE DE STATUT</div>
       <div class="head-top">
-        <div class="title">CHASSEUR <small>ZENKAI</small></div>
+        <div class="title">${zkBeta() ? escapeHtml(cardName().toUpperCase()) : 'CHASSEUR'} <small>ZENKAI</small></div>
         <div style="display:flex; align-items:center; gap:10px;">
           <button class="icon-btn" style="width:30px; height:30px; font-size:14px;" onclick="toggleSound()" title="Son" aria-label="Activer ou désactiver le son">${STATE.settings.soundOn?'🔊':'🔇'}</button>
           <button class="icon-btn" style="width:30px; height:30px; font-size:13px;" onclick="modalGeneralSettings()" title="Réglages" aria-label="Réglages">⚙</button>
@@ -15138,7 +16151,7 @@ function render(){
         <div style="display:flex; align-items:center; gap:8px; min-width:0;">
           ${zkInitHead ? `<div class="zk-hname" onclick="openHunterCard()">${escapeHtml(cardName())}</div>` : ''}
           <div class="rank-badge" style="color:${hRank.color}">RANG ${hRank.label}</div>
-          <div class="streak-stat compact-streak">${headerStreak>0?'🔥 ':''}${headerStreak}j</div>
+          ${zkInitHead && !headerStreak ? '' : `<div class="streak-stat compact-streak">${headerStreak>0?'🔥 ':''}${headerStreak}j</div>`}
         </div>
         <div style="display:flex; align-items:center; gap:10px;">
           <button class="icon-btn" style="width:30px; height:30px; font-size:14px;" onclick="toggleSound()" title="Son" aria-label="Activer ou désactiver le son">${STATE.settings.soundOn?'🔊':'🔇'}</button>
@@ -15168,6 +16181,7 @@ function render(){
   `;
   if(currentTab==='pomodoro') renderPomo();
   setupTabbarScrollFade();
+  try{ zmPost(); }catch(e){}   // 28/11 : ergonomie Monarque (repli des modules de Jour, bouton + qui ne cache rien)
   if(dayHeldNeedsUpdate()) setTimeout(checkDayHeld, 0);
   { const a = dayActions(); if(window.__zwActs !== undefined && window.__zwActs !== a){ try{ goalPushSoon(); }catch(e){} } window.__zwActs = a; }   // 14/11 : relances (démarrage, dernier appel) à jour dès la 1re action
   if(wkWeekNeedsUpdate()) setTimeout(wkCheckWeekTarget, 0);
@@ -15308,6 +16322,7 @@ async function bootRest(){
   if(pomoRunning && pomoEndAt && pomoEndAt <= Date.now()) pomoTick();
   checkDayRollover();
   render();
+  try{ const a = document.getElementById('app'); a.classList.add('zk-boot'); setTimeout(()=>a.classList.remove('zk-boot'), 1100); }catch(e){}   // 28/11 : entrée de l'app en cascade
   if(pomoRunning){ pomoTick(); pomoRequestWakeLock(); }
   if(!STATE.settings.awakeningDone && !window.__skipAwaken) setTimeout(showAwakening, 350);   // __skipAwaken : tests automatiques
   else if(!STATE.settings.nameAsked && !STATE.pendingWeeklyRecap && !window.__skipAwaken) setTimeout(askHunterName, 700);

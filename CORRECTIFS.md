@@ -1,5 +1,116 @@
 # ZENKAI — build 78 (mise en ligne du 14/10/2026)
 
+## 28/11 (5) — Score de productivité et blocus dans l'Agenda (Monarque) — index.html
+- Score du jour (0 à 100) : routines du jour 30 · minutes de focus / objectif 25 · quêtes du jour 20 · étapes du blocus 15 · journée tenue 10. Ce qui n'est pas prévu ce jour-là ne compte pas (poids retiré, le reste ramené sur 100). Il remplace la carte « Tout est fait » sur Jour, avec le détail par ligne et « reste : … ». « Tout est fait. » seulement si tout est à 100 %.
+- Progrès > Stats : « Score des 7 derniers jours » (barres + moyenne). Historique dans `stats.zmScores` (60 jours).
+- Agenda : la 1re plage « Étude » d'un jour affiche « 📚 6 étapes du blocus · Analyse ×4 · Algèbre ×2 › » ; un toucher descend au plan.
+- Vérification « rien ne se marche dessus » : aucune fonction, variable globale, id SVG ou animation en double ; classe `zp-fold` en conflit avec le bouton « Réduire » de la Prière → renommée `zpd-fold` ; zone du titre du Blocus qui passait sous le chevron « Replier » → corrigée. 0 chevauchement de boutons sur les 9 écrans à 390 px, 0 erreur JS.
+- À vérifier : Jour une fois les routines faites (carte score) ; Stats ; Agenda avec une plage de type Étude.
+
+## 28/11 (4) — Ergonomie, style Monarque seulement — index.html
+Audit à 390 px : Agenda = 5,3 écrans (plan des 7 jours tout déplié), Jour = 2,9 écrans, « ? » de 20 px, « objectif ? » de 15 px de haut, ligne Focus de 20 px, + qui recouvre des boutons, créer une quête = 4 écrans avec « Suivant » à chaque fois.
+- Créer une quête ou une routine : toucher une difficulté ou une compétence passe tout seul à l'écran suivant (plus besoin de « Suivant »). La compétence est présélectionnée d'après le nom (ex. « TP de mécanique » → Apprentissage, « séance de pompes » → Force).
+- Jour : les modules Blocus, Routines, Hydratation et Nutrition se replient (chevron en haut à droite). Replié, il reste le titre, qui résume déjà (« HYDRATATION — OBJECTIF ATTEINT », « NUTRITION — ENCORE 78 G »). Mémorisé (`settings.zmFold`). Tout replié : 2,9 → 1,6 écran.
+- Agenda : dans « Ce que tu fais, jour par jour », seuls Aujourd'hui (et les jours sans étape) sont dépliés ; les autres montrent « Analyse ×4 · Algèbre ×2 » et se déplient d'un toucher. Agenda : 5,3 → 3,6 écrans. Même chose dans « Tout mon plan ».
+- Bouton + : s'il recouvre un bouton, il se range à moitié contre le bord droit (toujours touchable) au lieu de le cacher.
+- Quêtes (Quêtes · Routines · Objectifs · Sport) et Progrès (Stats · Succès) : glisser le doigt à gauche / à droite change de sous-onglet.
+- Zones tactiles : boutons de l'en-tête 40 px, ligne Focus, « objectif ? » agrandis.
+- Valider une quête : « ✓ Nom · Quête validée · +35 XP · Annuler » pendant 5 s (avant : la quête disparaissait de la liste sans retour possible ; un toucher raté sur la case de 24 px suffisait). Pas pour les quêtes « à volonté » ni celles du plan de blocus.
+- Quêtes : toucher le nom d'une quête ouvre sa fiche (avant : seules la case et ✎ réagissaient).
+- Jour : la carte du haut dit « PROCHAINE ROUTINE » quand c'est une routine, « PROCHAIN REPAS » pour un repas (avant : « PROCHAINE QUÊTE » pour tout, alors que routines et quêtes sont deux notions distinctes).
+- Réglages > Affichage (tous les styles) : « les 6 autres onglets » → « les autres » (il n'y en a plus que 5).
+- Nutrition : « J'ai mangé (dîner) » depuis Jour ouvre la fenêtre directement sur le dîner (avant : fenêtre en haut, le dîner à 1 041 px, hors de l'écran).
+- Nutrition : « + Aliment précis » montre d'abord les aliments notés ces 14 derniers jours (marqués ↺), au lieu de toujours poulet, dinde, steak…
+- Agenda : la toute première plage est proposée du lundi au vendredi (avant : seulement le jour de création, ex. « Étude 9 h–11 h » le samedi uniquement).
+- Pomodoro : « ⏭ Passer la pause » pendant la pause → la session suivante démarre tout de suite, le combo est gardé (avant : seulement Pause et Arrêter).
+- À vérifier sur téléphone : Jour > « J'ai mangé » ; ajouter un aliment précis puis rouvrir la liste ; finir une session puis « Passer la pause » ; valider une quête puis Annuler ; toucher le nom d'une quête ; créer une quête (toucher = étape suivante) ; replier / déplier un module de Jour puis relancer l'app ; Agenda : toucher « Lundi » ; glisser sur Quêtes ; faire défiler Jour jusqu'à ce que le + passe sur « Lancer ».
+
+## 28/11 (2) — Monarque v2 : refonte visuelle du style Monarque — index.html
+Uniquement le style Monarque (classe `zm2` posée par applyVisualTheme ; pas en Ombre et or ni dans les autres styles).
+- Fond plus profond (lueur violette en haut, verte en bas, trame de points), panneaux à bordure en dégradé violet → vert.
+- Vert = accompli : journée tenue, « Tout est fait », cases cochées, « ✓ Fait » des objectifs, +XP, fin de barre d'XP. Violet = action.
+- En-tête Jour : petites ombres qui montent ; « RANG D » n'est plus répété à côté du titre (déjà dans le portrait), plus de titre coupé sur 2 lignes.
+- Barre « Journée tenue · Focus » : tient sur une ligne à 390 px (avant elle débordait de 36 px, la page se dézoomait et la barre du bas était coupée).
+- Jour : chaque module a sa carte (Blocus violet, Routines vert, Hydratation aqua, Nutrition braise, Pomodoro indigo) au lieu d'un seul bloc.
+- Quêtes / Routines : cartes compactes. Sous-onglets (Quêtes·Routines·Objectifs·Sport, Stats·Succès) : un seul contrôle segmenté.
+- Agenda : modèles de semaine et examens du blocus en cartes. Stats : radar violet / vert, libellés lisibles. Fenêtres : bordure en dégradé, titre en Cinzel.
+- Focus : CADRAN autour du minuteur (SVG : lunette, 60 graduations, disque en verre, anneau du temps restant à bouts arrondis, tête lumineuse). Désactivable : Réglages Pomodoro (⚙) > « Cadran autour du minuteur » (activé par défaut, réglage `settings.pomoDial`). Pas dans le plein écran. Sessions du jour = 4 orbes.
+- Hydratation : bouteille plus grande (92 px au lieu de 58) avec reflet de verre (le reflet vaut pour tous les styles), boutons aqua.
+- Nutrition : carte « braise », jetons de protéines brillants, repas en frise dans la fenêtre.
+- À vérifier : Monarque, page Jour à 390 px ; Focus, lancer une session : l'anneau se vide, la tête suit ; ⚙ > couper le cadran → minuteur classique.
+
+## 28/11 (3) — Nutrition plus fluide (tous les styles) — index.html
+- Sous les jetons de Jour : « Un toucher = ajouté au déjeuner · tu peux annuler ».
+- Après un jeton : bandeau « Shaker → déjeuner · Annuler » pendant 5 s (au lieu d'un simple toast).
+- « ↺ Comme hier » sur la carte Jour quand le repas en cours n'est pas noté et qu'il l'était hier : un toucher, avec Annuler.
+- Les 3 jetons affichés sur Jour sont les plus utilisés (compteur `u` sur chaque favori).
+- À vérifier : toucher un jeton → Annuler le retire ; avec un repas noté hier et pas aujourd'hui → « Comme hier ».
+
+## 28/11 — Plan de blocus : moins de matières par jour (bêta) — index.html
+- Un jour du plan se concentre sur 2 matières au lieu d'une étape de chaque examen. Avant (5 examens, 5 étapes/jour) : « Analyse, Algèbre, Physique, Chimie, Anglais ». Maintenant : « 3 Analyse + 2 Algèbre », le lendemain « 3 Analyse + 2 Physique », etc.
+- Nombre d'étapes par jour proche d'avant (4,3 → 4,6 en moyenne sur le scénario 5 examens). Avec des petits chapitres, un jour peut montrer 7 étapes pour un maximum de 5 (avant : 6), car le maximum se compte en étapes moyennes. Les matières tournent d'elles-mêmes (celle qui a avancé a moins de besoin le lendemain).
+- Aucun examen en retard : « il manque X étapes » inchangé sur les 8 scénarios testés ; chaque examen finit son programme avant le début de sa marge, comme avant. Certains finissent plus tôt, d'autres un peu plus tard (Chimie : 11/12 → 17/12, marge le 30/12).
+- 3 matières un jour seulement si les 2 choisies n'ont plus assez à faire ce jour-là (vu 1 jour sur ~40 dans 2 scénarios), ou si un examen est dans sa marge (reprises finales) : il est toujours servi. Une étape déjà faite aujourd'hui dans une autre matière reste comptée et ne change pas les matières du jour.
+- Mon rythme : nouveau réglage « Matières par jour » : 1, 2 (par défaut), 3 ou Toutes (= l'ancien comportement).
+- Inchangé : plan surchargé (examen le plus proche d'abord), 2 examens ou moins, jour léger, jour de rattrapage.
+
+## 28/11 — Finitions visuelles et animations — index.html
+- Couche ajoutée en fin de feuille de style, sans toucher aux 8 styles : chacun garde ses couleurs (elle utilise --glow, --ok…).
+- Ouverture de l'app (pour tous) : les blocs arrivent en cascade, la barre du bas glisse, le bouton « + » apparaît. Changement d'onglet (bêta) : même cascade (700 ms au lieu de 260), dans le sens du changement. Un nouveau rendu pendant la cascade l'arrête au lieu de la rejouer.
+- Barres de progression (XP, objectifs, compétences) : se remplissent à l'arrivée ; XP plus douce (0,9 s).
+- Boutons : léger soulèvement au survol (ordinateur), enfoncement au toucher ; « + » tourne d'un quart de tour. Icône de l'onglet actif : petit rebond quand on change d'onglet.
+- En-tête : halo qui respire doucement derrière le profil (pas en Manhwa, Épuré, Classique).
+- Un peu de vert : les cases cochées passent au vert (--ok) en Monarque, Moderne et Classique ; le violet reste la couleur de l'action.
+- Jour (Monarque, Ombre et or) : titres de section en semi-gras avec un trait d'accent, plus d'air entre les sections.
+- Pro : chiffres à largeur fixe (XP, compteurs, minuteur), contour visible au clavier, barres de défilement fines, lissage des polices.
+- « Réduire les animations » coupe tout ce qui précède.
+- Sauvegarde de la version d'avant : index.backup-avant-refonte.html.
+
+## 23/11 — Carte « Armée des ombres » (bêta) — index.html
+- Le général (boss vaincu) apparaît dans la scène, à droite, avec l'étiquette « Général ». Avant, il était seulement compté dans le texte.
+- Le sous-titre montre ce que contient l'armée (« 5 guerriers · 5 archers · 2 gardiens · 1 général ») ; la classe choisie est indiquée à part : « Prochaine ombre : Gardien ». Avant, « Gardiens Soldat » faisait croire à des gardiens absents de l'image.
+- La dernière ombre n'est plus agrandie sans raison : la taille dépend seulement du rang (soldat, chevalier, élite).
+- Petits écrans : la scène garde 2 ombres + le général, sans chevaucher le texte.
+
+## 22/11 (6) — Objectifs séparés des quêtes (bêta) — index.html
+- Onglet Quêtes : sous-onglets en haut « Quêtes · Routines · Objectifs · Sport » (seulement les modules allumés). L'app retient le dernier ouvert.
+- Jour : « Aujourd'hui » vient d'abord. Les objectifs passent en bas, une ligne chacun (nom, barre, %, J-x) ; toucher = fiche de l'objectif ou de l'examen ; « Tout voir › » ouvre Quêtes → Objectifs.
+- Effet mesuré (utilisateur avec 4 objectifs et 5 routines) : la 1re case à cocher passe de 1 432 à 693 px à 393 px (visible sans défiler), et de 1 631 à 766 px à 320 px. Jour passe de 2,9 à 2,4 écrans.
+- La quête d'initiation « Fais avancer un objectif » ouvre directement Quêtes → Objectifs.
+
+## 22/11 (5) — Corrections de l'analyse du 22/11 (bêta sauf mention) — index.html
+- Quêtes bonus : elles se cochent enfin (la vérification n'était jamais appelée depuis le 19/11). La carte tient sur une ligne, « ⭐ Quêtes bonus 2/4 », et s'ouvre d'un toucher.
+- Prénom dans tous les thèmes : Moderne, Classique (« MOUSTAPHA ZENKAI ») et Épuré (« Bonjour, Moustapha ») ; Manhwa : taille adaptée à la longueur, plus de prénom coupé.
+- Fin du démarrage : un seul bandeau « Bien joué · 4 récompenses · +20 XP · écusson Initié » au lieu de 4 à la suite.
+- En-tête pendant l'initiation : « 0j » caché tant que la série est à 0, rang resserré.
+- Bouton « + » flottant : 48 px au lieu de 56, un peu plus au bord.
+- Pour tous : la version affichée dans les retours devient « 2026-11-22 » (elle restait à « 131 »).
+- Formulaires sous 360 px : l'intitulé au-dessus du champ.
+- Examens dans Quêtes : nom en entier ; la suppression se fait dans la fiche de l'examen (elle y était déjà).
+- Thème Classique : texte secondaire plus clair (contraste 5,6). Manhwa : la lettre du prochain rang est lisible.
+- Quêtes : les quêtes d'abord, puis objectifs, routines et sport.
+- Astuces 💡 en une phrase.
+- Petits écrans : la barre « Journée tenue · Focus » passe sur 2 lignes au lieu de déborder quand la journée est tenue.
+
+## 22/11 (3) — Progrès → Stats (bêta) — index.html
+- Carte de rang plus basse : écusson moyen (112 px) à côté du titre, « RANG C », « Rang B au niveau 22 » et la barre des rangs, puis « Ma progression » et « Ma carte de chasseur ». Environ 2 fois moins haute qu'avant.
+- Ordre : rang, puis « Répartition des stats » (graphique), puis « Tes compétences », puis la gestion des compétences.
+- En-tête compact des autres onglets : boutons son et réglages à 34 px, l'en-tête tient sur une ligne même à 320 px.
+
+## 22/11 (2) — Textes qui passaient à la ligne (bêta) — index.html
+Cause : le 19/11, les petits textes sont passés à 12 px minimum et les boutons à 40 px. Les libellés en capitales gardaient leur grand espacement, et les boutons prenaient la place des noms.
+- En-tête : « AGUERRI » et « RANG C » ne se coupent plus au milieu (sur un écran étroit, « RANG C » passe entier à la ligne) ; boutons son et réglages à 34 px.
+- Libellés en capitales (sous-titres, « Journée tenue », compteurs) : espacement réduit, ils tiennent sur une ligne.
+- Objectifs : la ligne garde le nom, J-x et ✎ ; « Supprimer l'objectif » est dans la fiche (✎). Le nom a toujours au moins 150 px.
+- Quêtes : la ligne garde ⏱ et ✎ ; « Reporter à demain » et « Supprimer » sont dans la fiche (✎). Les noms ne s'écrasent plus sur 5 à 10 lignes.
+- Boutons de ligne à 34 px, avec une zone de toucher élargie à 42 px.
+- Très petits écrans (≤ 340 px) : la barre « Journée tenue · Focus » tient dans son cadre.
+
+## 22/11 — Barre d'onglets lisible (bêta sauf mention) — index.html
+- Stats, Succès et Journal sont réunis dans un onglet « Progrès » (5 onglets au lieu de 7 : Jour, Quêtes, Agenda, Focus, Progrès). En haut de Progrès, trois boutons Stats / Succès / Journal ; l'app retient le dernier ouvert. Ils se débloquaient déjà ensemble pendant l'initiation.
+- Vérifié de 320 à 393 px de large, sur les 8 thèmes : aucun nom coupé ni chevauché (avant, à 320 px : « Quêtes », « Agenda », « Succès », « Journal » coupés).
+- Pour tous : la barre du bas prend le nombre réel d'onglets (avant : 7 colonnes même quand l'Agenda ou le Focus étaient éteints). Très petits écrans : la ligne « Journée tenue · Focus » ne dépasse plus de l'écran.
+
 ## 19/11 (6) — Confidentialité, lisibilité, haut de Jour, « Plus tard », rappels (bêta sauf mention) — index.html, confidentialite.html, beta.html
 - Nouvelle page `confidentialite.html` (à mettre à la racine du site, à côté d'index.html) : ce qui reste sur le téléphone, ce qui part sur le serveur, qui y a accès, combien de temps, comment tout supprimer. Liens depuis l'Éveil (« En continuant, tu acceptes… »), l'écran du code, Réglages → Données et la page bêta. Contact à remplir (`ZK_CONTACT` dans index.html, `CONTACT` dans confidentialite.html).
 - Bouton « 💬 Un bug, une idée ? » (Réglages) : s'affiche dès que `ZK_CONTACT` est rempli ; il ouvre ton e-mail ou ton Instagram avec la version de l'app.
