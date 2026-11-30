@@ -6999,6 +6999,7 @@ function pomoCompleteWork(endedAt){
   const exG = exGid && STATE.goals.find(g=>g.id===exGid && g.exam && !g.done);
   if(exG){ exG.exam.studyMin = (exG.exam.studyMin||0) + STATE.pomo.workMin; exG.lastMoveDate = todayStr(); examMarkRev(exG); { const dm = exG.exam.dm || (exG.exam.dm = {}), td = todayStr(); dm[td] = (dm[td]||0) + STATE.pomo.workMin; const ks = Object.keys(dm).sort(); if(ks.length > 40) ks.slice(0, ks.length - 40).forEach(k=>delete dm[k]); } }
   addSkillXP(targetSkill, xp);
+  if(targetSkill !== 'focus') addSkillXP('focus', xp);   // 30/11 : toute session de Pomodoro donne aussi de l'XP à la compétence Focus (en plus de celle de la quête)
   { const sm = STATE.pomo.skillMin = STATE.pomo.skillMin || {}; sm[targetSkill] = (sm[targetSkill]||0) + STATE.pomo.workMin; }
   try{ zaOnComplete(STATE.pomo.workMin, exG ? exG.id : null); }catch(e){ console.error(e); }   // 14/11 : armée des ombres et boss   // 14/11 : heures par compétence, automatiques
   STATE.pomo.completedToday++;
@@ -12519,7 +12520,7 @@ function examBodyHtml(g){
       ${zsOn(g.id, c.id) && zsLabel(g.id, c.id) ? `<div class="ex-srs">${zsLabel(g.id, c.id)}</div>` : ''}
       ${(c.items||[]).map(it=>`<div class="ex-it lvl${it.lvl||0}">
         <button type="button" class="ex-lvl" aria-label="Changer le niveau" onclick="examCycle('${g.id}','${it.id}')">${EXAM_ICO[it.lvl||0]}</button>
-        <span class="ex-nm">${it.kind==='theorie'?'📖':'✏️'} ${escapeHtml(it.name)}</span><em>${EXAM_LVL[it.lvl||0]}</em>
+        <span class="ex-nm">${it.kind==='theorie'?'📖':'✏️'} ${escapeHtml(it.name)}</span><em>${EXAM_LVL[it.lvl||0]}${it.zpOff ? ' · hors plan' : ''}</em>
         <button class="g-step" title="En faire une quête" aria-label="En faire une quête" onclick="examToQuest('${g.id}','${it.id}')">+ quête</button>
         <button class="icon-btn danger" aria-label="Retirer" onclick="examDelItem('${g.id}','${it.id}')">✕</button></div>`).join('')}
       <div class="ex-add"><input type="text" id="exAdd_${c.id}" placeholder="ex : Ex. 4 p. 52" maxlength="40"><button class="btn small ghost" onclick="examAddItem('${g.id}','${c.id}','theorie')">+ 📖</button><button class="btn small ghost" onclick="examAddItem('${g.id}','${c.id}','exercice')">+ ✏️</button></div>
@@ -14823,7 +14824,7 @@ function tabStats(hRank, cfg, nextRankLabel, nextRankLevel){
 function zkSkillFeeds(k){   // ce qui donne de l'XP à cette compétence, d'après les réglages réels
   const out = [];
   if(modOn('sport') && STATE.workouts.skill === k) out.push('séances de sport');
-  if(modOn('focus') && STATE.pomo.skill === k) out.push('sessions de focus');
+  if(modOn('focus') && (STATE.pomo.skill === k || k === 'focus')) out.push('sessions de focus');   // 30/11 : toutes les sessions nourrissent Focus
   try{ if(modOn('lecture') && zlSkill() === k) out.push('lecture'); }catch(e){}
   if(modOn('nutrition') && STATE.nutri && STATE.nutri.skill === k) out.push('repas notés');
   if(modOn('water') && STATE.water && STATE.water.skill === k) out.push('hydratation');   // 28/11 : l'eau donne de l'XP (25/50/75/100 %) mais n'était pas affichée
@@ -15391,7 +15392,23 @@ function zlShelf(g){
    À partir des examens (date, étapes restantes) et du rythme réel : quoi réviser aujourd'hui, date où chaque examen est prêt,
    recalcul chaque jour. Règles et sources : doc « plan-de-blocus-regles-2026-11-16 ». */
 const ZP_COL = ['#7ff0ff', '#b9a8ff', '#ffd27a', '#3fe0b0', '#ff9bab'];
-function zpOn(){ return zkBeta() && modOn('goals') && modOn('focus'); }
+function zpAvail(){ return zkBeta() && modOn('goals') && modOn('focus'); }   // le module existe
+/* 30/11 : le plan de révision ne se crée plus tout seul. Il faut dire oui (zr.ok = true). Non / pas maintenant : zr.ok = false, le plan reste
+   proposé dans l'Agenda. Un plan déjà en cours (blocSince) est gardé tel quel, sans redemander. */
+function zpOn(){ if(!zpAvail()) return false; const ok = zpR().ok; return ok === true || (ok === undefined && !!STATE.pomo.blocSince); }
+function zpCandidates(){ const t = todayStr(); return examGoals().filter(g=>g.targetDate && g.targetDate > t && zpPasses(g) > 0); }
+function zpAskNeeded(){ return zpAvail() && !zpOn() && zpR().ok === undefined && zpCandidates().length > 0; }
+function zpAsk(){
+  if(!zpAskNeeded() || window.__qsHold || window.__zjU || zjBusy() || zjTabLocked('planning') || pomoRunning || !['today', 'planning'].includes(currentTab)) return;
+  const ov = document.getElementById('overlay'); if(ov && ov.classList.contains('open')){ setTimeout(zpAsk, 1500); return; }
+  const c = zpCandidates().sort((a, b)=>a.targetDate.localeCompare(b.targetDate)), n = c.length, first = c[0], d = zpDays(todayStr(), first.targetDate);
+  openModal(`<div class="eyebrow">🎓 EXAMENS</div><h3>UN PLAN DE RÉVISION ?</h3>
+    <p style="color:var(--text-dim); margin:6px 0 12px; font-size:14px;">${n > 1 ? `Tu as ${n} examens avec une date et des chapitres` : `Ton examen « ${escapeHtml(first.name)} » a une date et des chapitres`} (le plus proche : ${escapeHtml(first.name)}, dans ${d} j). L'app peut en faire un plan : quoi réviser chaque jour, et si tu seras prêt à temps.</p>
+    <div class="zj-note">Rien n'est créé tant que tu ne dis pas oui. Tu pourras le créer plus tard depuis l'Agenda.</div>
+    <button class="btn wide" style="margin-top:12px;" onclick="zpAnswer(true)">Oui, créer le plan</button>
+    <div class="modal-actions zk-acts2"><button class="btn ghost" onclick="zpAnswer(false)">Pas maintenant</button></div>`);
+}
+function zpAnswer(yes){ zpR().ok = !!yes; queueSave(); closeModal(); render(); if(yes) showToast('PLAN DE RÉVISION', 'Plan créé', 'il est dans l\'Agenda et sur Jour', ''); }
 function zpMax(){ const m = parseInt(STATE.pomo.blocMax); return m >= 1 && m <= 10 ? m : Math.max(2, Math.min(6, STATE.pomo.dailyGoal || 4)); }
 function zpSetMax(n){ STATE.pomo.blocMax = Math.max(1, Math.min(10, n)); queueSave(); closeModal(); render(); }
 function zpDays(a, b){ return Math.round((new Date(b + 'T12:00:00') - new Date(a + 'T12:00:00')) / 86400000); }
@@ -15407,7 +15424,8 @@ function zpIsCatch(ds){ const r = zpR(); return r.c === zpDow(ds) && !r.off.incl
 function zpWorkdays(from, to){ let n = 0; for(let d = from; d <= to; d = zaAddDays(d, 1)) n += zpCap(d); return n; }
 function zpLatedays(from, to){ let n = 0; for(let d = from; d <= to; d = zaAddDays(d, 1)) n += zpCapLate(d); return n; }
 function zpFmt(ds){ return new Date(ds + 'T12:00:00').toLocaleDateString('fr-FR', {day:'numeric', month:'short'}); }
-function zpItems(g){ const o = []; (g.exam.chapters || []).forEach(c=>(c.items || []).forEach(it=>o.push({c, it}))); return o; }
+function zpItems(g){ const o = []; (g.exam.chapters || []).forEach(c=>(c.items || []).forEach(it=>{ if(!it.zpOff) o.push({c, it}); })); return o; }   // 30/11 : it.zpOff = étape retirée du plan (reste dans la fiche de l'examen)
+function zpHidden(){ let n = 0; examGoals().forEach(g=>((g.exam && g.exam.chapters) || []).forEach(c=>(c.items || []).forEach(it=>{ if(it.zpOff) n++; }))); return n; }
 const ZP_SZ = {1:['petit', 0.5], 2:['moyen', 1], 3:['gros', 1.5]};
 function zpW(c){ return (ZP_SZ[c && c.size] || ZP_SZ[2])[1]; }
 function zpSize(gid, cid){ const g = STATE.goals.find(x=>x.id === gid && x.exam), c = g && (g.exam.chapters || []).find(x=>x.id === cid); if(!c) return;
@@ -15455,7 +15473,7 @@ function zpPlan(){
   try{ zpClean(); }catch(e){}
   const t = todayStr(), W = STATE.pomo.workMin, max = zpMax(), all = examGoals();
   const ex = all.filter(g=>g.targetDate && g.targetDate > t && zpPasses(g) > 0).sort((a, b)=>a.targetDate.localeCompare(b.targetDate));
-  const skip = all.filter(g=>!ex.includes(g) && !(g.targetDate && g.targetDate <= t)).map(g=>({g, why: !g.targetDate ? 'ajoute sa date' : !examItemCount(g) ? 'ajoute ses chapitres' : 'tout est maîtrisé ✓'}));
+  const skip = all.filter(g=>!ex.includes(g) && !(g.targetDate && g.targetDate <= t)).map(g=>({g, why: !g.targetDate ? 'ajoute sa date' : !examItemCount(g) ? 'ajoute ses chapitres' : (!zpItems(g).length && zpHidden() > 0) ? 'toutes ses étapes sont retirées du plan' : 'tout est maîtrisé ✓'}));
   if(!ex.length) STATE.pomo.blocSince = null; else if(!STATE.pomo.blocSince) STATE.pomo.blocSince = t;
   const since = STATE.pomo.blocSince || t;
   const E = ex.map((g, i)=>{ const left = zpDays(t, g.targetDate), left0 = Math.max(left, zpDays(since, g.targetDate)), marge = zpMarge(left0);
@@ -15530,7 +15548,7 @@ function zpQuest(gid, cid, iid){   // la quête de cette étape : réutilisée s
     STATE.tasks.push(t); }
   return t; }
 function zpClean(){   // une quête créée par le plan disparaît si son étape a été franchie autrement
-  const n = STATE.tasks.length; STATE.tasks = STATE.tasks.filter(t=>{ if(!t.zp || t.done || !t.examLink) return true; const {it} = examFind(t.examLink.g, t.examLink.i); return !!it && ((it.lvl || 0) === t.zpL || (t.zpL === -1 && t.id === pomoLinkedTaskId)); });
+  const n = STATE.tasks.length; STATE.tasks = STATE.tasks.filter(t=>{ if(!t.zp || t.done || !t.examLink) return true; const {it} = examFind(t.examLink.g, t.examLink.i); return !!it && !it.zpOff && ((it.lvl || 0) === t.zpL || (t.zpL === -1 && t.id === pomoLinkedTaskId)); });
   if(STATE.tasks.length !== n){ if(pomoLinkedTaskId && !STATE.tasks.some(t=>t.id === pomoLinkedTaskId)) pomoLinkedTaskId = null; queueSave(); } }
 function zpStart(gid, cid, iid){
   const {g, c, it} = examFind(gid, iid); if(!it) return; closeModal();
@@ -15580,9 +15598,36 @@ function zpGo(gid, cid, iid){
     <div class="zp-do"><b>${it.kind === 'theorie' ? '📖' : '✏️'} ${h[0]}</b><span>${h[1]}</span></div>
     <div class="zp-note calm">L'étape est faite quand tu la coches, peu importe le temps passé. Si tu lances une session, réponds « Fait » à la fin et elle se coche toute seule.</div>
     <div class="zp-acts"><button type="button" class="btn small" onclick="zpStart('${gid}','${cid}','${iid}')">▶ Lancer ${STATE.pomo.workMin} min</button><button type="button" class="btn ghost small" onclick="closeModal(); zpTick('${gid}','${iid}')">✓ C'est fait</button></div>
-    <div class="modal-actions"><button class="btn ghost" onclick="closeModal()">Plus tard</button></div>`);
+    <div class="modal-actions zk-acts2"><button class="btn ghost" onclick="zpDrop('${gid}','${iid}')">🗑 Retirer du plan</button><button class="btn ghost" onclick="closeModal()">Plus tard</button></div>`);
 }
 function zpN(n, w){ return n + ' ' + w + (n > 1 ? 's' : ''); }
+/* 30/11 : modifier le plan à volonté. Retirer une étape = elle sort du plan (it.zpOff) mais reste dans la fiche de l'examen, XP intacte ;
+   « Remettre » la remet. Ajouter une étape = un nouveau point dans un chapitre de l'examen. Supprimer le plan = il disparaît, examens et XP restent. */
+function zpDrop(gid, iid){ const {it} = examFind(gid, iid); if(!it) return; it.zpOff = true; queueSave(); closeModal(); render(); showToast('PLAN DE RÉVISION', 'Étape retirée du plan', 'elle reste dans la fiche de l\'examen · « Remettre » dans l\'Agenda', ''); }
+function zpRestore(){ let n = 0; examGoals().forEach(g=>((g.exam && g.exam.chapters) || []).forEach(c=>(c.items || []).forEach(it=>{ if(it.zpOff){ delete it.zpOff; n++; } }))); if(!n) return; queueSave(); render(); showToast('PLAN DE RÉVISION', n > 1 ? n + ' étapes remises dans le plan' : '1 étape remise dans le plan', '', ''); }
+function zpAddModal(gid){
+  const gs = examGoals().filter(g=>g.exam && (g.exam.chapters || []).length);
+  if(!gs.length){ showToast('PLAN DE RÉVISION', 'Ajoute d\'abord un chapitre', 'dans la fiche d\'un examen', ''); return; }
+  const g = gs.find(x=>x.id === gid) || gs[0];
+  openModal(`<div class="eyebrow">PLAN DE RÉVISION</div><h3>AJOUTER UNE ÉTAPE</h3>
+    <div class="zp-note calm" style="margin-top:6px;">Une étape est un point à réviser, théorie ou exercices. Elle apparaît dans le plan et dans la fiche de l'examen.</div>
+    <div class="field-row"><label>Examen</label><select id="zpAx" onchange="zpAddModal(this.value)">${gs.map(x=>`<option value="${x.id}" ${x.id === g.id ? 'selected' : ''}>${escapeHtml(x.name)}</option>`).join('')}</select></div>
+    <div class="field-row"><label>Chapitre</label><select id="zpAc">${g.exam.chapters.map(c=>`<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('')}</select></div>
+    <div class="field-row"><label>Type</label><select id="zpAk"><option value="theorie">📖 Théorie</option><option value="exercice">✏️ Exercices</option></select></div>
+    <div class="field-row"><label>Nom</label><input type="text" id="zpAn" maxlength="40" placeholder="ex : Ex. 4 p. 52"></div>
+    <div class="modal-actions zk-acts2"><button class="btn ghost" onclick="closeModal()">Annuler</button><button class="btn" onclick="zpAddGo()">Ajouter</button></div>`);
+}
+function zpAddGo(){
+  const gid = (document.getElementById('zpAx') || {}).value, cid = (document.getElementById('zpAc') || {}).value, kind = (document.getElementById('zpAk') || {}).value === 'exercice' ? 'exercice' : 'theorie';
+  const g = STATE.goals.find(x=>x.id === gid && x.exam), c = g && g.exam.chapters.find(x=>x.id === cid); if(!c) return;
+  const n = (c.items || []).filter(i=>i.kind === kind).length + 1, name = (((document.getElementById('zpAn') || {}).value) || '').trim().slice(0, 40) || (kind === 'theorie' ? 'Théorie ' + n : 'Exercice ' + n);
+  (c.items = c.items || []).push({id: 'i' + examUid(), name, kind, lvl: 0}); queueSave(); closeModal(); render(); showToast('PLAN DE RÉVISION', 'Étape ajoutée', escapeHtml(g.name) + ' · ' + escapeHtml(c.name), '');
+}
+async function zpDelete(){
+  if(!(await confirmModal("Supprimer le plan de révision ? Tes examens, leurs chapitres et ton XP restent. Les quêtes du plan non faites sont retirées. Tu pourras le recréer depuis l'Agenda.", {title:'SUPPRIMER LE PLAN', confirmLabel:'Supprimer'}))) return;
+  STATE.tasks = STATE.tasks.filter(t=>!(t.zp && !t.done)); if(pomoLinkedTaskId && !STATE.tasks.some(t=>t.id === pomoLinkedTaskId)) pomoLinkedTaskId = null;
+  zpR().ok = false; STATE.pomo.blocSince = null; queueSave(); render(); showToast('PLAN DE RÉVISION', 'Plan supprimé', 'tu peux le recréer depuis l\'Agenda', '');
+}
 function zpStatus(P){
   if(P.short > 0 && P.shortEx && P.shortEx.revOnly) return {cls:'late', eve: true, txt:`⚠ Tout ne rentre plus avant ${escapeHtml(P.shortEx.g.name)} (dans ${P.shortEx.left} j). Le plan te donne d'abord les reprises, puis ce que tu n'as pas encore vu.`};
   if(P.short > 0) return {cls:'late', txt: P.fixMax ? `⚠ Il manque ${zpN(P.short, 'étape')} pour tout finir à temps avec ${P.max} par jour.` : `⚠ Même à 10 étapes par jour, tout ne rentre pas avant ${escapeHtml((P.shortEx || P.E[0]).g.name)}. Le plan sert d'abord l'examen le plus proche.`};
@@ -15641,6 +15686,12 @@ function zpRhythm(){ const r = zpR(), m = zpMax(), t = todayStr(); r.off = r.off
     ${r.off.length ? `<div class="zr-chips" style="margin-top:8px;">${r.off.map(d=>`<button type="button" class="on" onclick="zpOffDel('${d}')">${zpFmt(d)} ✕</button>`).join('')}</div>` : '<div class="zp-note calm">Un week-end, un voyage, un jour de stage : la date sort du plan.</div>'}
     <div class="modal-actions"><button class="btn" onclick="closeModal()">Fermer</button></div>`); }
 function zpPanelHtml(){
+  if(zpAvail() && !zpOn()){   // 30/11 : plan pas encore accepté → proposition seulement
+    const n = zpCandidates().length; if(!n) return '';
+    return `<div class="panel full panel-compact zp-empty" style="margin-bottom:16px;"><div class="c-tl"></div><div class="c-br"></div><div class="eyebrow">EXAMENS</div><h2>Plan de révision</h2>
+      <div class="zp-note calm" style="margin-top:6px;">${n > 1 ? n + ' examens ont' : '1 examen a'} une date et des chapitres. Veux-tu un plan jour par jour ? Rien n'est créé sans ton accord.</div>
+      <button type="button" class="btn small" style="margin-top:10px;" onclick="zpAnswer(true)">Créer mon plan de révision</button></div>`;
+  }
   if(!zpOn()) return ''; const P = zpPlan();
   if(!P.E.length) return P.skip.length ? `<div class="panel full panel-compact zp-empty" style="margin-bottom:16px;"><div class="c-tl"></div><div class="c-br"></div><div class="eyebrow">EXAMENS</div><h2>Mon plan de révision</h2>
       <div class="zp-note calm" style="margin-top:6px;">Ajoute un examen avec sa date et ses chapitres : l'app te dit quoi réviser chaque jour et si tu seras prêt à temps.</div>
@@ -15660,6 +15711,7 @@ function zpPanelHtml(){
     <div class="zp-note ${st.cls}">${st.txt}</div>
     <div class="zp-more zp-time" style="padding-left:0;">⏱ Temps, pour information : ${P.minAll ? fmtHoursMin(P.minAll) + ' passées sur ' + (P.E.length > 1 ? 'ces examens' : 'cet examen') + ' · ' : ''}environ ${fmtHoursMin(P.minRem)} restantes</div>
     <div class="zp-acts">${P.short > 0 && P.fixMax && !st.eve ? `<button type="button" class="btn small" onclick="zpSetMax(${P.fixMax})">Passer à ${P.fixMax} étapes par jour</button>` : r0 ? `<button type="button" class="btn small" onclick="zpGo('${r0.e.g.id}','${r0.c.id}','${r0.it.id}')">▶ Commencer : ${escapeHtml(r0.it.name)}</button>` : ''}<button type="button" class="btn ghost small" onclick="zpRhythm()">⚙ Mon rythme</button></div>
+    <div class="zp-acts"><button type="button" class="btn ghost small" onclick="zpAddModal()">+ Ajouter une étape</button>${zpHidden() ? `<button type="button" class="btn ghost small" onclick="zpRestore()">↺ Remettre ${zpHidden()} étape${zpHidden() > 1 ? 's' : ''} retirée${zpHidden() > 1 ? 's' : ''}</button>` : ''}<button type="button" class="btn ghost small" onclick="zpDelete()">🗑 Supprimer le plan</button></div>
     <details class="zp-how"><summary>Comment c'est calculé ?</summary><div>
       <p><b>Ce qu'il reste</b> : chaque point compte deux étapes. Théorie : comprendre, puis 1 à 3 jours plus tard réexpliquer sans notes et relire le cours. Exercices : avec la correction, puis seul. Les reprises passent avant le nouveau quand elles sont dues.</p>
       <p><b>Ton rythme</b> : les étapes que tu as vraiment cochées depuis le début du plan (14 jours au plus), jours vides compris. Jamais ce que tu prévois de faire.</p>
@@ -15828,7 +15880,7 @@ function tabPomodoro(){
       <div class="c-tl"></div><div class="c-br"></div>
       <div class="eyebrow pomo-hide-fs">ENTRAÎNEMENT</div>
       <h2 class="pomo-hide-fs">Pomodoro ${zkHelp(5)}</h2>
-      <div class="sub pomo-hide-fs">XP VERS : <span style="color:var(--cyan)">${escapeHtml(STATE.skills[linked ? linked.skill : STATE.pomo.skill]?.name || '—')}</span> · ${pomoSessionXP()} XP / SESSION</div>
+      <div class="sub pomo-hide-fs">XP VERS : <span style="color:var(--cyan)">${escapeHtml(STATE.skills[linked ? linked.skill : STATE.pomo.skill]?.name || '—')}</span>${(linked ? linked.skill : STATE.pomo.skill) !== 'focus' && STATE.skills.focus ? ' + Focus' : ''} · ${pomoSessionXP()} XP / SESSION</div>
       ${linked ? `<div class="pomo-quest pomo-hide-fs">
           <div class="pq-top"><span class="pq-label">QUÊTE EN COURS</span>
             <button class="pq-x" title="Détacher la quête" aria-label="Détacher la quête" onclick="unlinkPomoTask()">✕</button></div>
@@ -16125,6 +16177,7 @@ function render(){
   try{ document.body.style.setProperty('--zk-hd', -(Date.now() % 9000) + 'ms'); }catch(e){}   // 28/11 : le halo de l'en-tête reprend où il en était (pas de saut à chaque rendu)
   zjTick();
   if(zkBeta() && !window.__moT){ window.__moT = setTimeout(()=>{ window.__moT = null; try{ zkModOffer(); }catch(e){} }, 3000); }
+  try{ if(zpAskNeeded() && !window.__zpT){ window.__zpT = setTimeout(()=>{ window.__zpT = null; try{ zpAsk(); }catch(e){} }, 1200); } }catch(e){}   // 30/11 : demander avant de créer le plan de révision
   applyVisualTheme();
   if(!zkInstallHintShown && (STATE.stats.lifetimeXP||0) > 0) zkInstallHintCheck();
   const app = document.getElementById('app');
