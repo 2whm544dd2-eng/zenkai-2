@@ -1701,7 +1701,7 @@
 .zj-do{flex:none; width:38px; height:38px; border-radius:50%; border:0; background:linear-gradient(135deg,#7ff0ff,#9b6bff); color:#fff; font-weight:800; font-size:16px; cursor:pointer;}
 .btn:disabled{opacity:.45; cursor:not-allowed; filter:grayscale(.4);}
 .zj-route{font-size:12px; letter-spacing:.06em; color:#ffd27a; margin:8px 0 2px;}
-.zj-more span{text-decoration:underline; cursor:pointer;} .zj-more{font-size:12.5px; color:var(--text-dim); margin-top:6px;}
+.zj-more span{text-decoration:underline; cursor:pointer;} .zj-q .zj-x{flex:none; background:none; border:0; color:var(--text-dim); font-size:14px; padding:6px 4px 6px 8px; margin-right:-4px; cursor:pointer;} .zj-q.lock{opacity:.7;} .zj-q.lock>i{border:0; font-size:13px;} .zj-more{font-size:12.5px; color:var(--text-dim); margin-top:6px;}
 .tab-btn.zj-lock{position:relative; opacity:.42;} .zj-lk{position:absolute; top:2px; right:6px; font-size:9px;}
 .zj-st{display:flex; align-items:center; gap:12px; padding:11px 0; border-bottom:1px solid var(--line); opacity:.5;} .zj-st.on{opacity:1;} .zj-st em{flex:none; width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-style:normal; font-weight:800; font-size:13px; background:rgba(255,255,255,.06);} .zj-st.on em{background:#6d28d9;}
 .zj-st div{flex:1; min-width:0;} .zj-st b{display:block; font-size:14.5px;} .zj-st small{font-size:12.5px; color:var(--text-dim);} .zj-st i{font-style:normal; font-size:13px;}
@@ -3512,6 +3512,67 @@ body.zm2 .panel.head .icon-btn{width:40px; height:40px;}
 body.zm2 .fd-wrap{position:relative;} body.zm2 .fd-wrap::after{content:''; position:absolute; inset:-10px -4px -10px 0;}
 body.zm2 .nu-goal-link{position:relative;} body.zm2 .nu-goal-link::after{content:''; position:absolute; inset:-12px -6px;}
 body.zm2 .zk-gl-h .eyebrow + *{min-height:40px;}
+/* 07/12 : « Gérer le plan » en fenêtre (sans Agenda) : pas de carte dans la carte */
+.zp-modal > .panel{border:0 !important; background:none !important; box-shadow:none !important; padding:0 !important; margin:0 !important;}
+.zp-modal > .panel::before, .zp-modal > .panel::after, .zp-modal > .panel > .c-tl, .zp-modal > .panel > .c-br{display:none !important;}
+/* 08/12 : l'objectif qui avance, dans l'écran « Validé » */
+.zf-goal{animation-delay:.18s;} .zf-goal .zf-row b{font-size:17px; font-variant-numeric:tabular-nums; white-space:nowrap;}
+.zf-goal .zf-gn{flex:1; min-width:0; font-size:12.5px; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.zf-gbar{height:8px;} .zf-gbar em{animation-duration:1s; animation-delay:.55s;}
+.zf-gd{font-size:12px; color:var(--text-dim);}
+#zkFlash .zf-goal + .zf-box{margin-top:8px;}
+/* 08/12 : priorités du jour (3 non-négociables ou 1 par moment) */
+.commit-tg{margin-bottom:8px;} .commit-tg .radio-opt{font-size:12px; padding:9px 6px;}
+.commit-intro{font-size:12.5px; color:var(--text-dim); line-height:1.5; margin:4px 0 10px;}
+.commit-mosum{display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; margin-bottom:10px;}
+.commit-mosum > div{min-width:0; padding:8px; border-radius:11px; border:1px dashed rgba(255,255,255,.14); display:flex; flex-direction:column; gap:3px;}
+.commit-mosum > div.on{border-style:solid; border-color:rgba(255,201,77,.45); background:rgba(255,201,77,.06);}
+.commit-mosum span{font-size:10.5px; letter-spacing:.6px; text-transform:uppercase; color:var(--text-faint); font-weight:700;}
+.commit-mosum b{font-size:12px; font-weight:600; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.commit-mosum > div:not(.on) b{color:var(--text-faint); font-weight:500;}
+.commit-mo{display:flex; gap:5px; margin:5px 0 3px 26px;}
+.commit-mo button{flex:1; min-height:32px; border-radius:10px; border:1px solid rgba(255,255,255,.12); background:transparent; color:var(--text-dim); font:inherit; font-size:12px; cursor:pointer;}
+.commit-mo button.on{border-color:var(--gold); color:#ffd77a; background:rgba(255,201,77,.1); font-weight:700;}
+.prio-ask{display:flex; align-items:center; gap:8px; margin:0 0 14px; padding:10px 12px; border-radius:14px; border:1px dashed rgba(255,201,77,.35); background:rgba(255,201,77,.04);}
+.prio-ask span{flex:1; font-size:12.5px; line-height:1.4; color:var(--text-dim);}
+.prio-head{display:flex; align-items:flex-start; justify-content:space-between; gap:8px;}
+.prio-mo{display:flex; flex-direction:column; padding-top:6px;}
+.prio-mo + .prio-mo{border-top:1px solid rgba(255,255,255,.06); margin-top:4px;}
+.prio-mo-l{font-size:11px; letter-spacing:1px; font-weight:700; color:var(--text-faint); display:flex; align-items:center; gap:8px;}
+.prio-mo.cur .prio-mo-l{color:#ffd77a;}
+.prio-mo-l em{font-style:normal; font-size:10.5px; letter-spacing:.4px; padding:1px 7px; border-radius:20px; background:rgba(255,201,77,.15); color:#ffd77a; font-weight:600;}
+.prio-mo-none{font-size:12.5px; color:var(--text-faint); padding:10px 0 8px; cursor:pointer;}
+.prio-mo-l em.rt{background:rgba(255,120,90,.14); color:#ff9a7a;}
+.zrc-s{padding:10px 0; border-top:1px solid rgba(255,255,255,.07);}
+.zrc-h{display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:14px; font-weight:600; margin-bottom:8px;}
+.zrc-h span{font-size:12px; font-weight:500; color:var(--text-dim);}
+.zrc-h span.ok{color:#5fe3a1;}
+.zrc-bar{height:6px; border-radius:4px; background:rgba(255,255,255,.08); overflow:hidden; margin-bottom:9px;}
+.zrc-bar i{display:block; height:100%; border-radius:4px; background:linear-gradient(90deg,#3aa0ff,#5fd4ff); transition:width .5s ease;}
+.zrc-chips{display:flex; flex-wrap:wrap; gap:8px;}
+.zrc-chips button{flex:1 1 auto; min-height:38px; padding:0 12px; border-radius:12px; border:1px solid rgba(155,140,255,.35); background:rgba(155,140,255,.1); color:var(--text); font:600 13px/1 inherit; cursor:pointer;}
+.zrc-r{cursor:pointer; padding:6px 0 !important;}
+#zmr{position:fixed; top:calc(env(safe-area-inset-top, 0px) + 12px); left:50%; z-index:99; width:calc(100% - 24px); max-width:420px; display:flex; align-items:center; gap:10px; padding:10px 10px 10px 14px; border-radius:16px; background:rgba(22,18,40,.96); border:1px solid rgba(255,201,77,.4); box-shadow:0 10px 30px rgba(0,0,0,.45); transform:translate(-50%, -140%); opacity:0; transition:transform .35s cubic-bezier(.2,.9,.3,1.2), opacity .25s;}
+#zmr.on{transform:translate(-50%, 0); opacity:1;}
+.zmr-b{flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; cursor:pointer;}
+.zmr-e{font-size:10.5px; letter-spacing:1.2px; font-weight:700; color:#ffd77a;}
+.zmr-n{font-size:14px; font-weight:600; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.zmr-l{font-size:11.5px; color:#ff9a7a;}
+.zmr-go{flex:none; width:40px; height:40px; border-radius:12px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.06); color:var(--text); display:grid; place-items:center; cursor:pointer;}
+/* 09/12 : réaction au toucher — les boutons et éléments cliquables s'enfoncent légèrement.
+   « scale » (et pas transform) : ne casse pas les éléments déjà positionnés avec transform.
+   Pas de « transition » ici : elle écraserait celles déjà posées sur ces boutons (couleur, case cochée…). */
+button:active, .btn:active, .icon-btn:active, .radio-opt:active, .gp-card:active, [role="button"]:active, .zrc-chips button:active{scale:.95;}
+.chk:active{scale:.88;}
+.item[onclick]:active, .zk-next:active{scale:.985;}
+/* grands blocs : presque rien ; cartes entières cliquables (initiation, prière…) : rien, sinon toucher un bouton dedans ferait rétrécir toute la carte */
+.btn.wide:active, .zk-bonus-h:active, .zk-gl-r:active, .ih-go:active, .wk-recent:active, .oath-reminder:active{scale:.985;}
+.panel[role="button"]:active{scale:none;}
+@media (prefers-reduced-motion: reduce){ button:active, .btn:active, .icon-btn:active, .chk:active, .radio-opt:active, .gp-card:active, [role="button"]:active, .item[onclick]:active{scale:none;} }
+.prio-it .item-body{cursor:pointer;}
+.prio-it .item-body:active{scale:.98;}
+.zk-next-up{margin:6px 0 12px; padding:10px 12px; border-radius:12px; border:1px dashed rgba(255,201,77,.3); color:var(--text-dim); font-size:12.5px; cursor:pointer;}
+.zk-next-up b{color:#ffd77a; font-weight:600;}
 </style>
 </head>
 <body>
@@ -3530,7 +3591,7 @@ body.zm2 .zk-gl-h .eyebrow + *{min-height:40px;}
 <script>
 /* ========================= STORAGE (Claude artifact OR standalone phone) ========================= */
 const STORAGE_KEY = 'sl-tracker-state-v1';
-const APP_VERSION = '2026-11-22';
+const APP_VERSION = '2026-12-09';
 // 19/11 (7) : ton contact (Instagram « @pseudo » ou e-mail). Vide = le bouton « Ton avis » reste caché.
 const ZK_CONTACT = '';
 function zkContactUrl(subject, body){ const c = (ZK_CONTACT || '').trim(); if(!c) return null;
@@ -4963,7 +5024,7 @@ function goalPalierFx(g, crossed){
   // étapes : fréquentes (une par case cochée) → simple bandeau ; la fenêtre reste réservée aux 3 paliers chiffrés et aux records
   if(!goalCompleting && goalIsSteps(g) && typeof document !== 'undefined'){   // 21/10 : un chapitre / une étape finie = l'écran Validé
     const n = (g.subtasks||[]).length, dn = (g.subtasks||[]).filter(x=>x.done).length;
-    zkFlash({tag:`ÉTAPE ${dn}/${n} FRANCHIE`, title:last.lbl, sub:g.name + (rw.length ? ' · 🎁 ' + rw.join(', ') : ''), xp, skill:g.skill, segs:{done:dn, total:n}});
+    zkFlash({tag:`ÉTAPE ${dn}/${n} FRANCHIE`, title:last.lbl, sub:rw.length ? '🎁 ' + rw.join(', ') : '', xp, skill:g.skill, goal:{name:g.name, from:(dn - crossed.length) / n * 100, to:dn / n * 100, detail:`${dn}/${n} étapes`}});
     return;
   }
   if(goalCompleting || goalIsSteps(g) || typeof document === 'undefined'){ showToast(last.top, g.name + ' · ' + last.lbl, (xp ? `+${xp} XP` : 'noté') + (rw.length ? ' · 🎁 ' + rw.join(', ') : ''), 'reward'); return; }
@@ -5533,7 +5594,7 @@ function playTone(freq, duration, type, gainPeak, delay){
     osc.start(t0); osc.stop(t0+duration+0.02);
   }catch(e){ /* audio best-effort */ }
 }
-function vibrate(pattern){ try{ if(navigator.vibrate) navigator.vibrate(pattern); }catch(e){ /* ignore */ } }
+function vibrate(pattern){ try{ if(STATE && STATE.settings && STATE.settings.vibrateOn === false) return; if(navigator.vibrate) navigator.vibrate(pattern); }catch(e){ /* ignore */ } }   // 09/12 : réglable (Réglages → Gameplay)
 function sfxLevelUp(){ playTone(523.25,0.14,'triangle',0.18,0); playTone(659.25,0.14,'triangle',0.18,0.12); playTone(783.99,0.22,'triangle',0.2,0.24); vibrate([15,40,15]); }
 function sfxTransform(){ playTone(392,0.16,'sawtooth',0.14,0); playTone(587.33,0.16,'sawtooth',0.14,0.14); playTone(880,0.28,'triangle',0.2,0.28); vibrate([20,60,20,60,40]); }
 function sfxPomodoroDone(){ playTone(880,0.15,'sine',0.16,0); playTone(1108.7,0.22,'sine',0.16,0.14); vibrate(25); }
@@ -5625,15 +5686,15 @@ function xpPenalty(key, amount){
   STATE.stats.lifetimeXP = Math.max(0, (STATE.stats.lifetimeXP||0) - take);
   STATE.stats.xpBySkill[key] = Math.max(0, (STATE.stats.xpBySkill[key]||0) - take);
 }
-function addSkillXP(key, amount, rewardText){
+function addSkillXP(key, amount, rewardText, skillOnly){   // 07/12 : skillOnly = la compétence monte, mais pas le niveau de chasseur ni l'XP totale (bonus Focus du Pomodoro)
   const s = STATE.skills[key];
   if(!s) return;
-  STATE.todayStats.xpGained += amount;
+  if(!skillOnly) STATE.todayStats.xpGained += amount;
   STATE.todayStats.xpBySkill = STATE.todayStats.xpBySkill || {};
   STATE.todayStats.xpBySkill[key] = (STATE.todayStats.xpBySkill[key]||0) + amount;
-  STATE.stats.lifetimeXP = Math.max(0, (STATE.stats.lifetimeXP||0) + amount);
+  if(!skillOnly) STATE.stats.lifetimeXP = Math.max(0, (STATE.stats.lifetimeXP||0) + amount);
   STATE.stats.xpBySkill[key] = Math.max(0, (STATE.stats.xpBySkill[key]||0) + amount);
-  if(amount > 0){
+  if(amount > 0 && !skillOnly){
     STATE.stats.xpByHour[new Date().getHours()] += amount;
   }
   xpApply(s, 'xp', 'debt', amount);
@@ -5654,6 +5715,7 @@ function addSkillXP(key, amount, rewardText){
     }
   }
 
+  if(skillOnly){ checkAchievements(); queueSave(); return; }
   const prevRank = rankForLevel(STATE.hunterLevel).label;
   xpApply(STATE, 'hunterXP', 'hunterDebt', amount);
   let hLevels = 0;
@@ -5876,6 +5938,7 @@ function qsGoalForm(o, again){ try{ window.__qsCur = (!again && window.__qsHold 
   if(o.gtype === 'weight'){ const m = (o.goal || '').match(/(perdre|prendre|maigrir de)\D*?(\d+(?:[.,]\d+)?)/i); if(m){ goalDelta = (/prendre/i.test(m[1]) ? 1 : -1) * parseFloat(m[2].replace(',', '.')); } }
   { const sk = document.getElementById('mSkill'), pk = QS_PATHS[o.path]; if(sk && pk && STATE.skills[pk.skill] && !/^(exercise_|workouts_)/.test((document.getElementById('mSource') || {}).value || '')) sk.value = pk.skill; }
   if(o.gtype === 'books'){ const m = (o.goal || '').match(/\d+/), t = document.getElementById('mTargetValue'); if(m && t) t.value = m[0]; }
+  if(o.gtype === 'gym'){ const m = (o.goal || '').match(/(\d+)\s*(séances?|fois|entraînements?)/i), t = document.getElementById('mTargetValue'); if(m && t && !t.value) t.value = m[1]; const dl = /\b(ce|du) mois\b/i.test(o.goal || '') ? 'month' : /\bcette semaine\b/i.test(o.goal || '') ? 'week' : null; if(dl && !(document.getElementById('mDate') || {}).value) goalSetDeadline(dl); }   // 09/12 : « 12 séances ce mois » → cible 12, fin du mois (déjà écrit au démarrage)
   if(o.gtype === 'count' && /livre/i.test(o.goal || '')){ const u = document.getElementById('mUnit'); if(u) u.value = 'livres'; const m = (o.goal || '').match(/\d+/), t = document.getElementById('mTargetValue'); if(m && t) t.value = m[0]; }
   const f = document.getElementById('gForm'); if(f) f.insertAdjacentHTML('afterbegin', `<div class="zp-note calm" style="margin:0 0 10px;">${o.gtype === 'exam' ? 'Une matière = un examen : mets seulement les chapitres de cette matière, un par ligne, et la date de son examen.' : o.gtype === 'steps' ? 'Dernière étape : écris les étapes de ton projet dans « Paliers » (une à la fois, puis +), et ta date.' : 'Dernière étape : précise ta cible et ta date, puis enregistre.'}${zkQsLaterBtn(o, again)}</div>`); }catch(e){} }
 function zkQsLaterBtn(o, again){ if(!zkBeta()) return '';
@@ -5888,8 +5951,8 @@ function zkQsCancelled(){ const o = window.__qsCur; window.__qsCur = null; if(o 
 function zkLaterDone(k){ const L = STATE.settings.qsLater || []; if(L[k]) L.splice(k, 1); queueSave(); }
 function zkLaterGo(k){ const o = (STATE.settings.qsLater || [])[k]; if(!o) return; qsGoalForm(Object.assign({}, o, {laterK:k}), false); }
 function zkLaterDel(k){ zkLaterDone(k); render(); }
-function zkLaterHtml(){ if(!zkBeta() || currentTab !== 'today') return ''; const L = STATE.settings.qsLater || []; if(!L.length) return '';
-  return `<div class="panel full panel-compact zk-later"><div class="c-tl"></div><div class="c-br"></div><div class="eyebrow">À PRÉCISER</div>${L.map((o, k)=>`<div class="zk-lt"><div class="zk-lt-t"><b>${escapeHtml(o.goal)}</b><span>Il manque la cible et la date.</span></div><button type="button" class="btn small" onclick="zkLaterGo(${k})">Compléter</button><button type="button" class="icon-btn" aria-label="Retirer cet objectif" onclick="zkLaterDel(${k})">✕</button></div>`).join('')}</div>`; }
+function zkLaterHtml(){ if(!zkBeta() || currentTab !== 'today' || (zjS() && initActive())) return ''; const L = STATE.settings.qsLater || []; if(!L.length) return '';
+  return `<div class="panel full panel-compact zk-later"><div class="c-tl"></div><div class="c-br"></div><div class="eyebrow">À PRÉCISER</div>${L.map((o, k)=>`<div class="zk-lt"><div class="zk-lt-t"><b>${escapeHtml(o.goal)}</b><span>${o.gtype === 'exam' ? 'Il manque les chapitres et la date.' : 'Il manque la cible et la date.'}</span></div><button type="button" class="btn small" onclick="zkLaterGo(${k})">Compléter</button><button type="button" class="icon-btn" aria-label="Retirer cet objectif" onclick="zkLaterDel(${k})">✕</button></div>`).join('')}</div>`; }
 function qsChainNext(){ const o = (window.__qsForms || []).shift(); if(!o){ qsChainEnd(); return; } qsGoalForm(o, false); }
 function qsAfterGoal(g){ if(!window.__qsHold) return; if(!g || g.progressType !== 'exam'){ qsChainNext(); return; }
   const n = ((g.exam && g.exam.chapters) || []).length, dt = g.targetDate ? new Date(g.targetDate + 'T12:00:00').toLocaleDateString('fr-FR', {day:'numeric', month:'long'}) : '';
@@ -6999,7 +7062,7 @@ function pomoCompleteWork(endedAt){
   const exG = exGid && STATE.goals.find(g=>g.id===exGid && g.exam && !g.done);
   if(exG){ exG.exam.studyMin = (exG.exam.studyMin||0) + STATE.pomo.workMin; exG.lastMoveDate = todayStr(); examMarkRev(exG); { const dm = exG.exam.dm || (exG.exam.dm = {}), td = todayStr(); dm[td] = (dm[td]||0) + STATE.pomo.workMin; const ks = Object.keys(dm).sort(); if(ks.length > 40) ks.slice(0, ks.length - 40).forEach(k=>delete dm[k]); } }
   addSkillXP(targetSkill, xp);
-  if(targetSkill !== 'focus') addSkillXP('focus', xp);   // 30/11 : toute session de Pomodoro donne aussi de l'XP à la compétence Focus (en plus de celle de la quête)
+  if(targetSkill !== 'focus') addSkillXP('focus', xp, null, true);   // 30/11 : toute session de Pomodoro donne aussi de l'XP à la compétence Focus (en plus de celle de la quête) · 07/12 : sans compter une 2e fois pour le chasseur
   { const sm = STATE.pomo.skillMin = STATE.pomo.skillMin || {}; sm[targetSkill] = (sm[targetSkill]||0) + STATE.pomo.workMin; }
   try{ zaOnComplete(STATE.pomo.workMin, exG ? exG.id : null); }catch(e){ console.error(e); }   // 14/11 : armée des ombres et boss   // 14/11 : heures par compétence, automatiques
   STATE.pomo.completedToday++;
@@ -7668,7 +7731,7 @@ const ZJ_STEPS = [
   {l:2, tab:'quests',   t:'Tes quêtes',             s:'Ouvert dès le début',                     q:[],                 d:"Ajoute les routines, les quêtes et les objectifs que tu veux tenir."},
   {l:3, tab:'pomodoro', t:'Session de focus',       s:'Valide ta première action',               q:['first'],          d:'Un minuteur pour te mettre au travail. Chaque session terminée compte dans ta journée.'},
   {l:5, tab:'planning', t:'Agenda',                 s:'Termine ta première session de focus',    q:['focus'],          d:'Ta semaine type, et ton plan de révision si tu as des examens.'},
-  {l:7, tab:'stats',    t:'Stats, succès, journal', s:'Tiens une journée et crée ton premier objectif', q:['dayheld','goal'], d:'Ce que tu as tenu, en chiffres. Le parcours est terminé : tout est ouvert.'},
+  {l:7, tab:'stats',    t:'Stats, succès, journal', s:'Tiens une journée et crée ton premier objectif', q:['dayheld','goal'], d:'Ce que tu as tenu, en chiffres. Tous les onglets sont ouverts.'},
 ];
 function zjS(){ return STATE && STATE.settings && STATE.settings.zj; }
 function zjOn(){ const j = zjS(); return !!(j && !j.done); }
@@ -7682,7 +7745,9 @@ function zjDone(id){ const i = STATE.init; if(i && i.done && i.done[id]) return 
 function zjPaths(){ return (STATE.settings && STATE.settings.zjPaths) || []; }
 function zjNeed(st){ if(st.tab === 'planning' && zjPaths().includes('exams')) return ['exam']; return st.q; }   // étudiant : l'Agenda s'ouvre avec son premier examen
 const ZJ_COND = {first:'valide ta première action', focus:'termine ta première session de focus', exam:'ajoute ton premier examen', dayheld:'tiens une journée', goal:'crée ton premier objectif'};
-function zjNeedS(st){ const L = zjNeed(st).filter(id=>!zjDone(id)).map(id=>ZJ_COND[id]).filter(Boolean);   // 19/11 (2) : seulement ce qui reste à faire
+function zjNeedS(st){ const Lt = STATE.settings.qsLater || []; const L = [...new Set(zjNeed(st).filter(id=>!zjDone(id)).map(id=>{ if(id === 'exam'){ const lo = Lt.find(o=>o.gtype === 'exam'); if(lo) return `complète « ${escapeHtml(String(lo.goal).slice(0, 40))} »`; }
+    if(id === 'goal' && Lt.length){ const lo = Lt.find(o=>o.gtype !== 'exam') || Lt[0]; return `complète « ${escapeHtml(String(lo.goal).slice(0, 40))} »`; }   // 09/12 : objectif déjà écrit au démarrage
+    return ZJ_COND[id]; }).filter(Boolean))];   // 09/12 : examen noté « plus tard » → « complète »   // 19/11 (2) : seulement ce qui reste à faire
   if(!L.length){ if(st.tab === 'planning') return 'Ouvre d\'abord la session de focus'; return st.s; }
   const x = L.join(' et '); return x.charAt(0).toUpperCase() + x.slice(1); }
 function zjApplies(st){ return st.tab === 'pomodoro' ? modRaw('focus') : st.tab === 'planning' ? modRaw('agenda') : true; }   // module éteint : rien à débloquer
@@ -7716,30 +7781,65 @@ function zjTick(){   // à chaque affichage : note le jour tenu, annonce ce qui 
   const A = zjApp(); if(!Array.isArray(j.seenTabs)){ j.seenTabs = A.filter(zjStepOpen).map(x=>x.tab); queueSave(); }   // ancien format : rien à annoncer
   const fresh = A.filter(x=>zjStepOpen(x) && !j.seenTabs.includes(x.tab));
   if(fresh.length && !zjBusy() && !window.__zjU){ window.__zjU = true; const st = fresh[0]; fresh.forEach(x=>j.seenTabs.push(x.tab)); const all = A.every(zjStepOpen);   // 19/11 (2) : tout ce qui vient de s'ouvrir, en une fenêtre
-    if(all){ j.done = true; j.seen = 7; zjInitEnd(!j.test); zjTestEnd(j); } queueSave(); setTimeout(()=>zjUnlock(st, zjLevel(), fresh), 400); }
-  else if(!A.length || (A.every(zjStepOpen) && !fresh.length)){ j.done = true; j.seen = 7; zjInitEnd(!j.test); zjTestEnd(j); queueSave(); }
+    if(all){ j.done = true; j.seen = 7; if(j.test) zjInitEnd(false); zjTestEnd(j); } queueSave(); setTimeout(()=>zjUnlock(st, zjLevel(), fresh), 400); }
+  else if(!A.length || (A.every(zjStepOpen) && !fresh.length)){ j.done = true; j.seen = 7; if(j.test) zjInitEnd(false); zjTestEnd(j); queueSave(); }   // 09/12 : tous les onglets ouverts ≠ fin de l'initiation (elle finit quand ses quêtes sont faites : initCheck)
 }
 function zjNext(){ const L = zjLevel(); return ZJ_STEPS.find(x=>x.l > L) || null; }
+/* 09/12 : une seule carte, une chose à la fois. Les objectifs notés « plus tard » au démarrage deviennent les quêtes de la carte
+   (plus de carte « À préciser » à côté pendant l'initiation) ; « Tiens ta journée » n'y est plus (la barre Journée tenue le montre) ; une ligne dit la suite. */
+const ZJ_SHORT = {first:'ta première action', sport:'ta première séance', focus:'un pomodoro', book:'ton livre en cours', meal:'ton premier repas', water:"ton objectif d'eau", goalmove:'un objectif qui avance', agenda:'ta semaine type', commit:'tes priorités de demain', exam:'ton premier examen', goal:'ton premier objectif'};
+function zjLaterWhy(o){ if(o && o.gtype === 'exam') return 'Une matière, ses chapitres et sa date.';
+  if(o && o.gtype === 'gym'){ const m = String(o.goal || '').match(/(\d+)\s*(séances?|fois|entraînements?)/i); if(m){ const dl = /\b(ce|du) mois\b/i.test(o.goal) ? ', fin du mois' : /\bcette semaine\b/i.test(o.goal) ? ', fin de la semaine' : ''; return `Cible ${m[1]}${dl} : déjà rempli, vérifie et enregistre.`; } }
+  return 'Il manque la cible et la date.'; }
+function zjSeq(){ const ids = zjQuests(); if(!ids.length) return []; const i = STATE.init, d = initDefs(), L = STATE.settings.qsLater || [], out = [];
+  const q = id=>{ const n = zjQName(id, d); return {id, name:n.name, why:n.why, short:ZJ_SHORT[id] || String(n.name).toLowerCase(), go:`initShow('${id}')`}; };
+  const left = ids.filter(id=>!i.done[id] && id !== 'dayheld' && !(L.length && id === 'goal') && !(id === 'exam' && L.some(o=>o.gtype === 'exam')));   // la journée tenue : la barre ; l'objectif et l'examen : remplacés par les objectifs « plus tard »
+  if(zjExtraQ().includes('focus') && modRaw('focus') && !modOn('focus') && !i.done.focus) left.push('focus#');   // Focus pas encore ouvert : le pomodoro est annoncé dans « Ensuite »
+  if(left.includes('first')) out.push(q('first'));
+  L.forEach((o, k)=>{ const g = escapeHtml(String(o.goal).slice(0, 40)); out.push({id:'later', later:true, k, name:`Complète « ${g} »`, why:zjLaterWhy(o), short:`« ${g} » à compléter`, go:`zkLaterGo(${k})`}); });
+  left.filter(id=>id !== 'first').forEach(id=>out.push(id === 'focus#' ? {id:'focus', locked:true, name:'Termine un pomodoro', why:'Focus s\'ouvre dès ta première action.', short:ZJ_SHORT.focus, go:`zjLockModal('pomodoro')`} : q(id)));
+  return out; }
+function zjJourney(){ return [...new Set(ZJ_STEPS.filter(zjApplies).flatMap(zjNeed).concat(zjExtraQ()))]; }
+function zjProg(){ const i = STATE.init || {}, dn = i.done || {}, lt = i.lt || [], seq = zjSeq();   // 09/12 : étapes faites / à faire (pour l'en-tête)
+  const done = zjJourney().filter(id=>dn[id] && !lt.includes(id)).length + (i.laterDone || 0);
+  return {done, total: done + seq.length + (dn.dayheld || zjDone('dayheld') ? 0 : 1), seq}; }
 function zjCardHtml(){
-  if(!zjOn() || currentTab !== 'today') return ''; const n = zjAppN(), nx = zjNextStep(), A = zjApp();
-  const ns = nx ? zjNeedS(nx) : '', msg = nx ? `Prochain déblocage : <b>${nx.t}</b>. Pour l'ouvrir : ${ns.charAt(0).toLowerCase() + ns.slice(1)}.` : 'Tout est ouvert.';
+  const j = zjS(); if(!j || !(zjOn() || initActive()) || currentTab !== 'today') return ''; const nx = zjNextStep();
+  const P = initActive() ? zjProg() : null, seq = P ? P.seq : [], now = !seq.length ? [] : seq[0].later ? seq.filter(x=>x.later).slice(0, 2) : [seq[0]], rest = seq.filter(x=>!now.includes(x));
+  const ns = nx && zjOn() ? zjNeedS(nx) : '';
+  let msg = ns ? `Prochain déblocage : <b>${nx.t}</b>. Pour l'ouvrir : ${ns.charAt(0).toLowerCase() + ns.slice(1)}.` : !zjDone('dayheld') ? 'Dernière étape : <b>tiens ta journée</b>, la barre juste en dessous.' : 'Tout est fait.';
+  if(now.length){ const nt = now.length > 1 ? `complète tes ${now.length} objectifs` : now[0].later ? 'complète ton objectif' : now[0].name.charAt(0).toLowerCase() + now[0].name.slice(1);
+    const lt = rest.filter(x=>x.later), rs = []; rest.forEach(x=>{ if(!x.later || lt.length < 2) rs.push(x.short); else if(x === lt[0]) rs.push(`tes ${lt.length} objectifs à compléter`); });   // plusieurs objectifs « plus tard » = une seule étape
+    const ens = rs.slice(0, 2).join(', puis ') + (rs.length > 2 ? ', etc' : '');
+    msg = `Maintenant : <b>${nt}</b>.${ens ? ` Ensuite : ${ens}.` : ''}`; }
   const ps = zjPaths().map(k=>QS_PATHS[k]).filter(Boolean), route = ps.length ? `<div class="zj-route">TON PARCOURS : ${ps.map(p=>p.ico + ' ' + p.t).join(' · ')}</div>` : '';
+  const n = P ? P.done : zjAppN(), tot = P ? P.total : zjApp().length;
   return `<div class="panel full panel-compact zj-card" role="button" onclick="zjRoadmap()"><div class="c-tl"></div><div class="c-br"></div>
-    <div class="zj-h"><span>[ SYSTÈME ] · INITIATION</span><b>DÉBLOCAGES ${n}/${A.length}</b></div>
-    <div class="zj-pips">${A.map((x, k)=>`<i class="${k < n ? 'on' : k === n ? 'cur' : ''} key"></i>`).join('')}</div>
-    ${route}<div class="zj-msg">${msg}</div>${zjQuestsHtml()}<div class="zj-more"><span onclick="event.stopPropagation(); modalModules()">⚙ Choisir mes modules (sport, lecture, nutrition…)</span> · Voir les déblocages ›</div></div>`;
+    <div class="zj-h"><span>[ SYSTÈME ] · INITIATION</span><b>${P ? 'ÉTAPES' : 'DÉBLOCAGES'} ${n}/${tot}</b></div>
+    <div class="zj-pips">${Array.from({length: tot}).map((x, k)=>`<i class="${k < n ? 'on' : k === n ? 'cur' : ''} key"></i>`).join('')}</div>
+    ${route}<div class="zj-msg">${msg}</div>${zjQuestsHtml(now)}<div class="zj-more">Voir toutes les étapes ›</div></div>`;
 }
-function zjQuestsHtml(){ const ids = zjQuests(); if(!ids.length) return ''; const i = STATE.init, d = initDefs(), left = ids.filter(id=>!i.done[id]);
-  const show = left.slice(0, 3), doneN = ids.length - left.length;
-  return `<div class="zj-qs">${show.map(id=>`<div class="zj-q" onclick="event.stopPropagation(); initShow('${id}')"><i></i><div><b>${zjQName(id, d).name}</b><span>${zjQName(id, d).why}</span></div>${id === 'first' && zjQA() ? `<button type="button" class="zj-do" aria-label="C'est fait" onclick="event.stopPropagation(); toggleTask('${zjQA().id}')">✓</button>` : `<em>+${INIT_XP} XP</em>`}</div>`).join('')}
-    ${!left.length ? `<div class="zj-q done"><i>✓</i><div><b>Quêtes d'initiation faites</b><span>${doneN} sur ${ids.length} depuis le début</span></div></div>` : ''}</div>`; }
+function zjQuestsHtml(now){ if(!now || !now.length) return ''; const qa = zjQA();
+  return `<div class="zj-qs">${now.map(x=>`<div class="zj-q ${x.locked ? 'lock' : ''}" onclick="event.stopPropagation(); ${x.go}"><i>${x.locked ? '🔒' : ''}</i><div><b>${x.name}</b><span>${x.why}</span></div>${x.id === 'first' && qa ? `<button type="button" class="zj-do" aria-label="C'est fait" onclick="event.stopPropagation(); toggleTask('${qa.id}')">✓</button>` : `<em>+${INIT_XP} XP</em>`}${x.later ? `<button type="button" class="zj-x" aria-label="Retirer cet objectif" title="Retirer cet objectif" onclick="event.stopPropagation(); zjLaterDrop(${x.k})">✕</button>` : ''}</div>`).join('')}</div>`; }
+async function zjLaterDrop(k){ const o = (STATE.settings.qsLater || [])[k]; if(!o) return;   // 09/12 : retirer un objectif noté « plus tard » (sinon il bloquerait la fin de l'initiation)
+  const L = STATE.settings.qsLater || [], id = o.gtype === 'exam' ? 'exam' : 'goal', still = zjQuests().includes(id) && !zjDone(id) && !L.some((x, n)=>n !== k && (id === 'goal' || x.gtype === 'exam'));   // 09/12 : dire si une quête le remplace (ton parcours ou un onglet en a besoin)
+  const tail = still ? `Ta quête deviendra « ${id === 'exam' ? 'Ajoute ton premier examen' : 'Crée ton premier objectif'} » : tu le crées comme tu veux.` : 'Tu pourras toujours créer un objectif dans Quêtes.';
+  if(!(await confirmModal(`Retirer « ${String(o.goal).slice(0, 40)} » ? ${tail}`, {title:'OBJECTIF', confirmLabel:'Retirer'}))) return;
+  zkLaterDel(k); }
+function zkLaterInit(o){ if(!o || !zjS() || !initActive()) return; const i = STATE.init, t = todayStr(); i.done = i.done || {}; i.laterDone = (i.laterDone || 0) + 1; i.lt = i.lt || [];   // 09/12 : chaque objectif « plus tard » complété pendant l'initiation = une quête (+10 XP)
+  if(!i.done.goal){ i.done.goal = t; i.lt.push('goal'); } if(o.gtype === 'exam' && !i.done.exam && (STATE.goals || []).some(g=>g.exam && (g.exam.chapters || []).length)){ i.done.exam = t; i.lt.push('exam'); }   // comptées avec l'objectif, pas en plus
+  addSkillXP(dayHeldSkill(), INIT_XP); showToast("QUÊTE D'INITIATION", `Complète « ${escapeHtml(String(o.goal).slice(0, 40))} »`, `+${INIT_XP} XP`, 'reward'); }
 function zjRoadmap(){
-  const n = zjAppN(), A = zjApp();
-  openModal(`<div class="eyebrow">[ SYSTÈME ] · INITIATION · DÉBLOCAGES ${n}/${A.length}</div><h3>CE QUI S'OUVRE</h3>
+  const n = zjAppN(), A = zjApp(), P = initActive() ? zjProg() : null;
+  openModal(`<div class="eyebrow">[ SYSTÈME ] · INITIATION${P ? ` · ÉTAPES ${P.done}/${P.total}` : ''}</div>
+    ${P && (P.seq.length || !zjDone('dayheld')) ? `<h3>TES QUÊTES</h3>${zjQuestsHtml(P.seq)}${!zjDone('dayheld') ? `<div class="zj-note">Et une journée tenue : la barre « Journée tenue » sur Jour.</div>` : ''}
+      <div class="zj-note">L'initiation se termine quand elles sont toutes faites (+${INIT_END_XP} XP).</div>` : ''}
+    <h3 style="margin-top:14px;">CE QUI S'OUVRE · ${n}/${A.length}</h3>
     ${A.map(x=>{ const on = zjStepOpen(x); return `<div class="zj-st ${on ? 'on' : ''}" ${on ? '' : `role="button" onclick="zjLockModal('${x.tab}')"`}><em>${on ? '✓' : '🔒'}</em><div><b>${x.t}</b><small>${on ? 'Ouvert' : zjNeedS(x)}</small></div><i>${on ? '' : '›'}</i></div>`; }).join('')}
     <div class="zj-note">Chaque onglet s'ouvre dès que ses quêtes sont faites. Touche un onglet verrouillé pour voir quoi faire, ou débloque-le tout de suite.</div>
     ${zjS() && zjS().test && zjOn() ? `<button type="button" class="btn ghost wide" style="margin-top:10px;" onclick="zjTestNext()">⏭ Étape suivante (essai)</button>` : ''}
-    <div class="modal-actions"><button class="btn ghost" id="zjAllBtn" onclick="zjOpenAll(this)">Tout ouvrir maintenant</button><button class="btn" onclick="closeModal()">Fermer</button></div>`);
+    ${P ? `<div class="zj-more" style="margin-top:10px;"><span onclick="initSkip()">Masquer l'initiation</span></div>` : ''}
+    <div class="modal-actions">${zjOn() ? `<button class="btn ghost" id="zjAllBtn" onclick="zjOpenAll(this)">Tout ouvrir maintenant</button>` : ''}<button class="btn" onclick="closeModal()">Fermer</button></div>`);
 }
 function zjOpenAll(btn){
   if(btn && btn.dataset.sure !== '1'){ btn.dataset.sure = '1'; btn.textContent = 'Confirmer : tout ouvrir'; return; }
@@ -7865,19 +7965,23 @@ function modalDayHeld(){
    +10 XP par quête, +30 XP à la fin. Écusson « Initié » dès le début. Anciens joueurs : activable dans les réglages. */
 const INIT_XP = 10, INIT_END_XP = 30, INIT_STAGE_NAMES = ['Éveil', 'Discipline', 'Chasseur'];
 function initActive(){ const i = STATE.init; return !!(i && !i.skipped && !i.finished); }
+function zkInitEarly(){ return initActive() && (!zjS() || zjOn()); }   // 09/12 : « Te revoilà », bande du moment, priorités du jour : coupés pendant les déblocages seulement (l'initiation peut maintenant durer plus)
 function initStart(){ STATE.init = {start: todayStr(), stage: 0, stageDoneDate: null, done: {}, skipped: false, finished: false, committed: false, card: false}; }
 function initDefs(){
   const d = {};
   d.first = modOn('routines')
     ? {name:'Valide ta première routine', why:"Une routine = une habitude qui revient. Coche-la dès qu'elle est faite.", done:s=>s.stats.totalRoutinesDone > 0, show:()=>{ closeModal(); switchTab('today'); }}
     : {name:'Termine ta première quête', why:'Une quête = une chose à faire. Crée-la, fais-la, coche-la.', done:s=>s.stats.totalTasksDone > 0, show:()=>modalAddTask()};
-  d.goal = modOn('goals')
+  { const Lt = STATE.settings.qsLater || [], lk = Lt.findIndex(o=>o.gtype !== 'exam') >= 0 ? Lt.findIndex(o=>o.gtype !== 'exam') : (Lt.length ? 0 : -1);   // 09/12 : objectif noté « plus tard » → on le complète au lieu d'en créer un autre
+    if(modOn('goals') && lk >= 0){ const lo = Lt[lk]; d.goal = {name:`Complète « ${escapeHtml(String(lo.goal).slice(0, 40))} »`, why:zjLaterWhy(lo), done:s=>s.goals.length > 0, show:()=>{ closeModal(); const L2 = STATE.settings.qsLater || [], k = L2.findIndex(o=>o.gtype !== 'exam'); if(L2.length) zkLaterGo(k >= 0 ? k : 0); else modalAddGoal(); }}; } }
+  if(!d.goal) d.goal = modOn('goals')
     ? {name:'Crée ton premier objectif', why:'Un but avec une échéance : 100 kg, un examen, 20 séances ce mois…', done:s=>s.goals.length > 0, show:()=>modalAddGoal()}
     : {name:'Prépare une quête pour demain', why:"Écris maintenant ce que tu feras demain : tu n'auras plus à y penser.", done:s=>s.tasks.length > 0, show:()=>modalAddTask()};
   d.dayheld = {name:'Tiens ta première journée', why: zkBeta() ? `${Math.min(dayActions(), dayHeldMin())} sur ${dayHeldMin()} actions aujourd'hui : une routine, une quête, une séance, un repas, des pages lues…` : `Fais ${dayHeldMin()} actions aujourd'hui : la barre « Journée tenue » se remplit.`, done:s=>!!((s.todayStats && s.todayStats.dayHeld) || s.history.some(h=>h.dayHeld)), show:()=>modalDayHeld()};
-  d.commit = {name:'Choisis un non-négociable pour demain', why:"Le soir, à froid : la quête que tu tiendras quoi qu'il arrive.", done:s=>!!s.init.committed, show:()=>modalCommitTomorrow()};
+  d.commit = {name:'Fixe tes priorités de demain', why:"Le soir, à froid : 3 non-négociables, ou 1 quête par moment (matin, après-midi, soir).", done:s=>!!s.init.committed, show:()=>modalCommitTomorrow(false, 'tomorrow')};
   if(modOn('sport')) d.sport = {name:'Enregistre ta première séance', why: zkBeta() ? 'Le type et la durée suffisent : deux touches. Les exercices, plus tard si tu veux.' : 'Séries × reps × kg, ou km + minutes. Tes records sont détectés tout seuls.', done:s=>s.workouts.log.length > 0, show:()=>zkBeta() ? zkWkQuick() : modalLogWorkout()};
-  if(modOn('goals')) d.exam = {name:'Ajoute ton premier examen', why:'Sa date et ses chapitres : ton plan de révision se calcule tout seul.', done:s=>s.goals.some(g=>g.exam && (g.exam.chapters || []).length), show:()=>{ closeModal(); modalAddGoal(); }};
+  if(modOn('goals')){ const lk = (STATE.settings.qsLater || []).findIndex(o=>o.gtype === 'exam'), lo = lk >= 0 ? STATE.settings.qsLater[lk] : null;   // 09/12 : examen noté « plus tard » au démarrage → on le complète au lieu d'en créer un autre
+    d.exam = {name: lo ? `Complète « ${escapeHtml(String(lo.goal).slice(0, 40))} »` : 'Ajoute ton premier examen', why:'Sa date et ses chapitres : ton plan de révision se calcule tout seul.', done:s=>s.goals.some(g=>g.exam && (g.exam.chapters || []).length), show:()=>{ closeModal(); const k = (STATE.settings.qsLater || []).findIndex(o=>o.gtype === 'exam'); if(k >= 0) zkLaterGo(k); else modalAddGoal(); }}; }
   if(modOn('nutrition') && typeof nuS === 'function') d.meal = {name:'Note ton premier repas', why:'Un repas en deux touches : tes protéines du jour se calculent.', done:()=>{ try{ return Object.values(nuS().days || {}).some(l=>(l || []).length); }catch(e){ return false; } }, show:()=>{ closeModal(); modalNutrition(); }};
   if(modOn('lecture') && typeof zlS === 'function') d.book = {name:'Ajoute le livre que tu lis', why:'Titre et pages : ta progression et tes livres finis s\'affichent dans Jour.', done:s=>!!(s.books && (s.books.list || []).length), show:()=>{ closeModal(); zlBookModal(); }};
   if(modOn('focus')) d.focus = {name:'Termine un pomodoro', why:'25 minutes sans distraction. Enchaîne-les pour un combo.', done:s=>(s.stats.totalPomoSessions||0) > 0, show:()=>{ closeModal(); switchTab('pomodoro'); }};
@@ -7895,22 +7999,23 @@ function initStageIds(idx){
   const pools = [['first','goal','dayheld'], ['commit','sport','focus','water','agenda','goalmove','first'], ['notif','streak3','card']];
   return pools[idx].filter(id=>d[id]).filter((id,k,arr)=>arr.indexOf(id)===k).slice(0, 3);
 }
-function zjQuests(){ if(!zjOn() || !initActive()) return []; const d = initDefs(), out = [];   // les quêtes qui ouvrent les prochains onglets, dans l'ordre
+function zjQuests(){ if(!zjS() || !initActive()) return []; const d = initDefs(), out = [];   // les quêtes qui ouvrent les prochains onglets, dans l'ordre
   ZJ_STEPS.filter(x=>!zjStepOpen(x)).forEach(x=>zjNeed(x).forEach(id=>{ if(d[id] && !out.includes(id)) out.push(id); }));
   zjExtraQ().forEach(id=>{ if(d[id] && !out.includes(id)) out.push(id); }); return out; }
-const ZJ_PQ = {exams:['exam'], sport:['sport'], read:['book'], food:['meal','water'], project:['goalmove'], days:['commit']};
+const ZJ_PQ = {exams:['exam','focus'], sport:['sport'], read:['book'], food:['meal','water'], project:['goalmove','focus'], days:['commit']};   // 09/12 : examens et projet demandent aussi un premier pomodoro
 function zjExtraQ(){ const out = []; zjPaths().forEach(k=>(ZJ_PQ[k] || []).forEach(id=>{ if(!out.includes(id)) out.push(id); })); ['sport','book','meal','water'].forEach(id=>{ if(!out.includes(id)) out.push(id); }); return out; }   // d'abord les quêtes de tes réponses, puis celles de tes modules
 function zjInitEnd(full){ const i = STATE.init; if(!i || i.finished || i.skipped) return; i.finished = true;   // fin du parcours = fin de l'initiation
   if(full){ addSkillXP(dayHeldSkill(), INIT_END_XP); setTimeout(()=>showToast('INITIATION TERMINÉE', 'Le Système te reconnaît', `+${INIT_END_XP} XP`, 'reward'), 900); } }
 const ZK_BONUS = ['commit', 'streak3', 'notif', 'card'];
+function zkBonusIds(){ const d = initDefs(); return [...new Set(zjExtraQ().concat(ZK_BONUS))].filter(id=>d[id]); }   // 09/12 : les quêtes de tes réponses (séance, pomodoro, livre…) restent après l'initiation, avant les bonus généraux
 function zkBonusLeft(){ const i = STATE.init, j = STATE.settings.zj; if(!zkBeta() || !i || !i.finished || i.skipped || !j || !j.done || j.test || STATE.settings.bonusOff) return [];
-  const d = initDefs(); return ZK_BONUS.filter(id=>d[id] && !i.done[id]); }
+  return zkBonusIds().filter(id=>!i.done[id]); }
 function zkBonusCheck(){ const left = zkBonusLeft(); if(!left.length) return; const i = STATE.init, d = initDefs(), today = todayStr(); let n = 0;
   left.forEach(id=>{ try{ if(d[id].done(STATE)){ i.done[id] = today; n++; showToast('QUÊTE BONUS', d[id].name, `+${INIT_XP} XP`, 'reward'); } }catch(e){} });
   if(n){ addSkillXP(dayHeldSkill(), n * INIT_XP); queueSave(); setTimeout(render, 0); } }
 function zkBonusHtml(){ if(currentTab !== 'today') return ''; const left = zkBonusLeft(); if(!left.length) return ''; const d = initDefs();
   if(!window.__zkBonusCk){ window.__zkBonusCk = true; setTimeout(()=>{ window.__zkBonusCk = false; zkBonusCheck(); }, 0); }
-  const tot = ZK_BONUS.filter(id=>d[id]).length, open = !!window.__zkBonusOpen;
+  const tot = zkBonusIds().length, open = !!window.__zkBonusOpen;
   // 22/11 : une ligne repliée ; la liste s'ouvre d'un toucher
   return `<div class="panel full panel-compact zk-bonus ${open ? 'open' : ''}"><div class="c-tl"></div><div class="c-br"></div>
     <button type="button" class="zk-bonus-h" onclick="window.__zkBonusOpen = ${!open}; render();" aria-expanded="${open}"><span>⭐ Quêtes bonus <b>${tot - left.length}/${tot}</b></span><em>+${INIT_XP} XP chacune ${open ? '▲' : '▼'}</em></button>
@@ -7929,7 +8034,7 @@ function zkQuestsBeta(){
         ${renderTasksList()}
         <div style="display:flex; gap:8px;">
           <button class="btn wide" onclick="zkCreate('quest')">+ NOUVELLE QUÊTE</button>
-          <button class="btn ghost small" title="Choisir tes quêtes non-négociables pour demain" onclick="modalCommitTomorrow()">🌙</button>
+          <button class="btn ghost small" title="Mes priorités : aujourd'hui ou demain" onclick="modalCommitTomorrow()">🌙</button>
         </div>
         <div style="display:flex; align-items:center; justify-content:space-between; margin-top:14px; padding-top:14px; border-top:1px solid rgba(47,184,255,0.15);">
           <span class="sub" style="margin:0;">${STATE.tasks.filter(t=>t.type!=='repetable' && t.completedDate===todayStr()).length} QUÊTE(S) ACCOMPLIE(S) AUJOURD'HUI</span>
@@ -7985,9 +8090,11 @@ function zkBonusOff(){ STATE.settings.bonusOff = true; queueSave(); render(); }
 function initCheck(){
   if(!initActive()){ zkBonusCheck(); return; }
   const i = STATE.init, today = todayStr();
-  if(zjOn()){ const d = initDefs(); let n = 0;   // parcours : pas d'étapes, seulement les quêtes déjà ouvertes
+  if(zjS()){ const d = initDefs(); let n = 0;   // parcours : pas d'étapes, seulement les quêtes déjà ouvertes
     [...new Set(zjQuests().concat(ZJ_STEPS.flatMap(zjNeed)))].filter(id=>d[id]).forEach(id=>{ if(!i.done[id] && (d[id].done(STATE) || (id === 'first' && zjDone('first')))){ i.done[id] = today; n++; showToast("QUÊTE D'INITIATION", zjQName(id, d).name, `+${INIT_XP} XP`, 'reward'); } });
-    if(n) addSkillXP(dayHeldSkill(), n * INIT_XP); return; }
+    if(n) addSkillXP(dayHeldSkill(), n * INIT_XP);
+    if(!zjOn() && !zjS().test && zjDone('dayheld') && !zjSeq().length){ zjInitEnd(true); queueSave(); setTimeout(render, 0); }   // 09/12 : fin = toutes SES quêtes faites (onglets ouverts, objectifs complétés, quêtes de ses réponses, une journée tenue)
+    return; }
   if(i.stageDoneDate){
     if(today > i.stageDoneDate){ i.stage++; i.stageDoneDate = null; queueSave(); render(); }
     return;
@@ -8020,7 +8127,7 @@ async function initSkip(){
   STATE.init.skipped = true; queueSave(); closeModal(); render();
 }
 /* 04/11 : sur l'écran Jour, l'initiation tient sur une ligne. La liste complète s'ouvre au toucher. */
-function initLineHtml(){ if(zjOn()) return '';
+function initLineHtml(){ if(zjS()) return '';
   if(!initActive()) return '';
   const i = STATE.init, d = initDefs(), ids = initStageIds(i.stage), nextId = ids.find(x=>!i.done[x]);
   const total = [0,1,2].reduce((a,k)=>a + initStageIds(k).length, 0), doneN = Object.keys(i.done).length;
@@ -8467,22 +8574,57 @@ function zmPin(ds, key, target, reopen){
   Object.keys(P).forEach(d=>{ if(d < t) delete P[d]; });
   (P[ds] || (P[ds] = {}))[key] = target; zmSbCache = {k:'', v:null}; queueSave(); render(); if(reopen) schedOpenBlock(reopen, ds);
 }
+/* 08/12 : glisser pour changer d'onglet — la page suit le doigt. Sous-onglets d'abord (Quêtes, Progrès), puis l'onglet principal voisin.
+   Ignoré : bord de l'écran (geste retour du téléphone), champs, zones qui défilent de côté, carte de chasseur, fenêtre ou écran « Validé » ouverts. */
 let zmSw = null;
+function zmSwNodes(){ return [...document.querySelectorAll('#app > .tabbar-wrap ~ *:not(.fab)')]; }
+function zmSwBlocked(){
+  return document.getElementById('overlay')?.classList.contains('open') || document.getElementById('zkFlash')?.classList.contains('on') || document.querySelector('.pr-fx')
+    || (document.getElementById('rankUp') && getComputedStyle(document.getElementById('rankUp')).display !== 'none');
+}
+function zmSwTarget(dir){   // {sub: bouton} ou {tab: id} ou null
+  const nav = document.querySelector('#app .zk-qnav, #app .zk-pnav');
+  if(nav){ const bs = [...nav.querySelectorAll('.tab-btn')], i = bs.findIndex(b=>b.classList.contains('active')), nb = bs[i + dir]; if(i >= 0 && nb) return {sub: nb}; }
+  const main = [...document.querySelectorAll('#app .tabbar-wrap .tab-btn')].filter(b=>b.offsetParent !== null || getComputedStyle(b).display !== 'none');
+  const ids = main.map(b=>((b.getAttribute('onclick') || '').match(/switchTab\('(\w+)'\)/) || [])[1]).filter(Boolean);
+  const cur = ZK_PROG.includes(currentTab) ? (ids.includes(currentTab) ? currentTab : (ids.includes('prog') ? 'prog' : ids.find(x=>ZK_PROG.includes(x)))) : currentTab;
+  let i = ids.indexOf(cur); if(i < 0) return null;
+  for(let j = i + dir; j >= 0 && j < ids.length; j += dir){ if(!zjTabLocked(ids[j])) return {tab: ids[j]}; }
+  return null;
+}
 document.addEventListener('touchstart', e=>{ zmSw = null;
-  if(!document.body.classList.contains('zm2') || e.touches.length !== 1) return;
-  if(!document.querySelector('#app .zk-qnav, #app .zk-pnav') || document.getElementById('overlay')?.classList.contains('open')) return;
+  if(e.touches.length !== 1 || !document.getElementById('app') || zmSwBlocked()) return;
+  const t = e.touches[0], W = window.innerWidth; if(t.clientX < 24 || t.clientX > W - 24) return;
   for(let n = e.target; n && n !== document.body; n = n.parentElement){
-    if(n.matches && n.matches('input, textarea, select, .tabbar-wrap, .zk-qnav, .zk-pnav, .za-pick')) return;
+    if(n.matches && n.matches('input, textarea, select, .tabbar-wrap, .zk-qnav, .zk-pnav, .za-pick, .hc-tilt, .zv-arise, canvas, [data-noswipe], #overlay, #zkFlash, .pr-fx, #rankUp')) return;
     if(n.scrollWidth > n.clientWidth + 4 && /auto|scroll/.test(getComputedStyle(n).overflowX)) return; }
-  const t = e.touches[0]; zmSw = {x:t.clientX, y:t.clientY, t:Date.now()}; }, {passive:true});
-document.addEventListener('touchend', e=>{ if(!zmSw) return; const t = e.changedTouches[0], dx = t.clientX - zmSw.x, dy = t.clientY - zmSw.y, dt = Date.now() - zmSw.t; zmSw = null;
-  if(Math.abs(dx) < 70 || Math.abs(dy) > Math.abs(dx) * 0.5 || dt > 700) return; zmSwipe(dx < 0 ? 1 : -1); }, {passive:true});
-function zmSwipe(dir){
-  const nav = document.querySelector('#app .zk-qnav, #app .zk-pnav'); if(!nav) return;
-  const bs = [...nav.querySelectorAll('.tab-btn')], nb = bs[bs.findIndex(b=>b.classList.contains('active')) + dir]; if(!nb) return;
-  nb.click();
-  const app = document.getElementById('app'); if(!app || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  app.style.setProperty('--zk-dx', (dir > 0 ? 14 : -14) + 'px'); app.classList.remove('zk-tabin'); void app.offsetWidth; app.classList.add('zk-tabin');
+  zmSw = {x:t.clientX, y:t.clientY, t:Date.now(), mode:null, dx:0}; }, {passive:true});
+document.addEventListener('touchmove', e=>{ const s = zmSw; if(!s || e.touches.length !== 1) return;
+  const t = e.touches[0], dx = t.clientX - s.x, dy = t.clientY - s.y;
+  if(!s.mode){ if(Math.abs(dx) < 10 && Math.abs(dy) < 10) return; s.mode = Math.abs(dx) > Math.abs(dy) * 1.2 ? 'h' : 'v'; if(s.mode === 'h'){ s.tg = {'-1': zmSwTarget(1), '1': zmSwTarget(-1)}; s.nodes = zmSwNodes(); } }
+  if(s.mode !== 'h') return;
+  const has = s.tg[dx < 0 ? '-1' : '1'], W = window.innerWidth, v = has ? dx * 0.92 : dx * 0.22;   // pas d'onglet de ce côté : élastique
+  s.dx = dx; if(zkReduced()) return;
+  s.nodes.forEach(n=>{ n.style.transition = 'none'; n.style.transform = `translate3d(${v}px,0,0)`; n.style.opacity = String(Math.max(0.35, 1 - Math.abs(v) / W * 0.9)); });
+}, {passive:true});
+document.addEventListener('touchend', e=>{ const s = zmSw; zmSw = null; if(!s || s.mode !== 'h') return;
+  const ct = e.changedTouches && e.changedTouches[0]; if(ct) s.dx = ct.clientX - s.x;
+  const W = window.innerWidth, dx = s.dx, dt = Date.now() - s.t, fast = Math.abs(dx) > 45 && Math.abs(dx) / Math.max(1, dt) > 0.45;
+  const tg = s.tg[dx < 0 ? '-1' : '1'], go = tg && (Math.abs(dx) > W * 0.25 || fast);
+  const back = ()=>s.nodes.forEach(n=>{ n.style.transition = 'transform .22s cubic-bezier(.2,.8,.3,1), opacity .22s'; n.style.transform = ''; n.style.opacity = ''; setTimeout(()=>{ n.style.transition = ''; }, 260); });
+  if(!go){ back(); return; }
+  const dir = dx < 0 ? 1 : -1, out = ()=>{ zmSwipe(dir, tg); };
+  if(zkReduced()){ out(); return; }
+  s.nodes.forEach(n=>{ n.style.transition = 'transform .14s ease-in, opacity .14s ease-in'; n.style.transform = `translate3d(${dx < 0 ? -W * 0.45 : W * 0.45}px,0,0)`; n.style.opacity = '0'; });
+  setTimeout(out, 120);
+}, {passive:true});
+document.addEventListener('touchcancel', ()=>{ const s = zmSw; zmSw = null; if(s && s.nodes) s.nodes.forEach(n=>{ n.style.transform = ''; n.style.opacity = ''; n.style.transition = ''; }); }, {passive:true});
+function zmSwipe(dir, tg){
+  tg = tg || zmSwTarget(dir); if(!tg) return;
+  if(tg.sub) tg.sub.click(); else switchTab(tg.tab);
+  try{ vibrate(8); }catch(e){}
+  const app = document.getElementById('app'); if(!app || zkReduced()) return;
+  app.style.setProperty('--zk-dx', (dir > 0 ? 46 : -46) + 'px'); app.classList.remove('zk-tabin'); void app.offsetWidth; app.classList.add('zk-tabin');
   clearTimeout(zkTabT); zkTabT = setTimeout(()=>app.classList.remove('zk-tabin'), 700);
 }
 function prInShort(m){ return m < 60 ? `${m} min` : `${Math.floor(m/60)} h${m%60 ? ' ' + String(m%60).padStart(2,'0') : ''}`; }   // 07/11 : la ligne repliée coupait « dans … »
@@ -8664,7 +8806,7 @@ function remLeftList(){
 }
 function remAheadItems(){
   const r = remCfg(), out = [], nowMin = new Date().getHours()*60 + new Date().getMinutes(), toMin = t => { const [h, m] = String(t).split(':').map(Number); return h*60 + m; };
-  const commitTxt = 'Quelles quêtes sont non-négociables demain ?';
+  const commitTxt = 'Tes priorités de demain ?';
   for(let i = 0; i < 3; i++){
     const d = new Date(); d.setDate(d.getDate()+i); const ds = wkDateStr(d);
     // soir : dernier appel et/ou non-négociables de demain, en une seule notification
@@ -9087,7 +9229,7 @@ function checkCommitmentNotifications(hhmm, today){
   const hour = parseInt(hhmm.split(':')[0], 10);
   const alreadySetForTomorrow = STATE.commitment.forDate === tomorrowStr();
   if(false && !alreadySetForTomorrow && hour>=20 && STATE.commitment.eveningNotifiedDate !== today && STATE.tasks.some(t=>!t.done)){   // 07/11 : remplacé par le dernier appel (Mes rappels)
-    if(!pushActive) fireNotification('SYSTÈME // ZENKAI', "🌙 Quelles quêtes sont non-négociables demain ?", 'hunter-log-commitment-evening');
+    if(!pushActive) fireNotification('SYSTÈME // ZENKAI', "🌙 Tes priorités de demain ? Choisis-les à froid.", 'hunter-log-commitment-evening');
     STATE.commitment.eveningNotifiedDate = today;
     queueSave();
   }
@@ -10070,6 +10212,53 @@ function zkSegBar(done, total){
   return `<div class="zk-segbar" aria-label="${done} sur ${total}">${Array.from({length:total}, (_,i)=>`<i class="${i < done ? 'on' : ''} ${fresh && i === done-1 ? 'new' : ''}"></i>`).join('')}</div>`;
 }
 
+/* ===== 08/12 : barres qui se remplissent + objectif qui avance + moment « Journée tenue » ===== */
+/* Barres : chaque barre marquée data-bk garde sa dernière largeur affichée ; si elle a monté depuis, elle se remplit au lieu de sauter
+   (même en revenant plus tard sur l'onglet). Largeur lue à l'écran (getComputedStyle) : un 2e rendu juste après ne coupe pas l'animation. */
+const zkBarMem = {};
+function zkReduced(){ try{ return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){ return false; } }
+function zkBarFills(w){ return [...w.querySelectorAll('[style*="width"]')].filter(el=>/width:\s*[\d.]+%/.test(el.getAttribute('style') || '')); }
+function zkBarSnap(root){
+  try{
+    if(!root) return; const seen = {};
+    root.querySelectorAll('[data-bk]').forEach(w=>{
+      const k = w.getAttribute('data-bk'), key = k + '#' + (seen[k] = (seen[k] || 0) + 1);
+      zkBarMem[key] = zkBarFills(w).map(el=>{ const p = el.parentElement, pw = p ? p.getBoundingClientRect().width : 0; return pw ? el.getBoundingClientRect().width / pw * 100 : null; });
+    });
+  }catch(e){}
+}
+function zkBarPlay(root){
+  try{
+    if(!root || zkReduced()) return; const seen = {};
+    root.querySelectorAll('[data-bk]').forEach(w=>{
+      const k = w.getAttribute('data-bk'), key = k + '#' + (seen[k] = (seen[k] || 0) + 1), old = zkBarMem[key];
+      if(!old) return;
+      const fills = zkBarFills(w); if(fills.length !== old.length) return;
+      fills.forEach((el, i)=>{
+        const to = parseFloat((el.getAttribute('style').match(/width:\s*([\d.]+)%/) || [])[1]), from = old[i];
+        if(from == null || isNaN(to) || to <= from + 0.4) return;
+        el.style.transition = 'none'; el.style.width = from + '%'; void el.offsetWidth;
+        el.style.transition = 'width .9s cubic-bezier(.2,.75,.25,1) ' + (0.05 * i).toFixed(2) + 's'; el.style.width = to + '%';
+        setTimeout(()=>{ el.style.transition = ''; }, 1200);
+      });
+    });
+  }catch(e){}
+}
+/* Objectif qui avance : dans l'écran « Validé », la barre de l'objectif monte de la part de cette étape (option goal de zkFlash). */
+function zkGoalExact(g){
+  try{
+    if(g.progressType === 'exam' && g.exam){ const ch = g.exam.chapters || []; return ch.length ? ch.reduce((a,c)=>{ const it = c.items || []; return a + (it.length ? it.reduce((x,i)=>x + (i.lvl||0), 0) / (2*it.length) * 100 : 0); }, 0) / ch.length : 0; }
+    return goalProgressPct(g);
+  }catch(e){ return 0; }
+}
+function zkGoalDetail(g){
+  try{
+    if(g.progressType === 'exam' && g.exam){ const ch = g.exam.chapters || [], n = examItemCount(g), d = ch.reduce((a,c)=>a + (c.items||[]).reduce((x,i)=>x + (i.lvl||0), 0), 0); return `${d}/${2*n} étapes de révision`; }
+    if(g.subtasks && g.subtasks.length) return `${g.subtasks.filter(x=>x.done).length}/${g.subtasks.length} étapes`;
+    if(g.progressType === 'quantifie' && g.targetValue) return `${goalFmtVal(g, +g.currentValue || 0)} sur ${goalFmtVal(g, +g.targetValue)}`;
+  }catch(e){}
+  return '';
+}
 /* ===== 21/10 : A — écran « Validé » court (1,7 s, ne bloque rien : un toucher le ferme et passe à travers) ===== */
 let zkFlashT = null;
 function zkFlash(o){
@@ -10088,11 +10277,15 @@ function zkFlash(o){
         <div class="zf-bar"><i style="width:${Math.max(0, pct-gain).toFixed(1)}%"></i><em style="width:${gain.toFixed(1)}%"></em></div>
         <div class="zf-line"><span>${ts.dayHeld ? 'Journée tenue' : 'Journée'} · ${acts}/${min}</span><div class="zf-dots">${Array.from({length:min}, (_,i)=>`<i class="${i < acts ? 'on' : ''}"></i>`).join('')}</div></div></div>`;
     }
+    const gl = o.goal;   // 08/12 : l'objectif avance de la part de cette étape (de → à), dans l'écran
+    const gbox = gl ? (()=>{ const f = v => (Math.round(v) !== Math.round(v * 10) / 10 && v < 10 ? v.toFixed(1).replace('.', ',') : Math.round(v)) + ' %', a = Math.max(0, Math.min(100, gl.from)), b = Math.max(a, Math.min(100, gl.to));
+      return `<div class="zf-box zf-goal"><div class="zf-row"><small class="zf-gn">🎯 ${escapeHtml(gl.name)}</small><b>${f(a)} → ${f(b)}</b></div>
+        <div class="zf-bar zf-gbar"><i style="width:${a.toFixed(2)}%"></i><em style="width:${(b - a).toFixed(2)}%"></em></div>${gl.detail ? `<div class="zf-gd">${escapeHtml(gl.detail)}</div>` : ''}</div>`; })() : '';
     el.className = 'on tone-' + (o.tone || 'glow');
     el.innerHTML = `<div class="zf-card ${o.rare ? 'rare' : ''}"><span class="zf-tag">${escapeHtml(o.tag)}</span>
       <div class="zf-check"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
       <div class="zf-title">${escapeHtml(o.title)}</div>${o.sub ? `<div class="zf-sub">${escapeHtml(o.sub)}</div>` : ''}
-      ${o.segs && o.segs.total ? `<div class="zf-segs">${Array.from({length:Math.min(o.segs.total, 20)}, (_,i)=>`<i class="${i < o.segs.done ? 'on' : ''} ${i === o.segs.done-1 ? 'new' : ''}"></i>`).join('')}</div>` : ''}${box}
+      ${gbox}${o.segs && o.segs.total ? `<div class="zf-segs">${Array.from({length:Math.min(o.segs.total, 20)}, (_,i)=>`<i class="${i < o.segs.done ? 'on' : ''} ${i === o.segs.done-1 ? 'new' : ''}"></i>`).join('')}</div>` : ''}${box}
       <div class="zf-foot">touche pour continuer</div></div>`;
     clearTimeout(zkFlashT); zkFlashT = setTimeout(zkFlashOff, o.ms || 1800);
   }catch(e){}
@@ -10262,16 +10455,16 @@ function zkStepsTpl(k){
 function zkReadSteps(){ return modalSteps.map(x=>({n:String(x.n||'').trim().slice(0,40), t:String(x.t||'').trim().slice(0,40)})).filter(x=>x.n).slice(0,12); }
 
 /* ---- Prochaine quête ---- */
-function zkNextQuest(){
+function zkNextQuest(noPrio){   // 09/12 : noPrio → les priorités sont déjà dans leur carte juste au-dessus, on ne les répète pas
   const today = todayStr();
   const open = t => !t.done && !questPeriodDone(t) && !(t.type==='limitee' && t.dueDate && t.dueDate < today) && !(t.type==='repetable' && (!t.every || t.every==='libre') && t.lastDoneDay === today);
-  const com = (STATE.commitment && STATE.commitment.forDate === today) ? STATE.tasks.filter(t=>STATE.commitment.taskIds.includes(t.id) && open(t)) : [];
-  if(com.length) return {kind:'task', t:com[0]};
-  { const qa = STATE.settings && STATE.settings.qsTask && STATE.tasks.find(t=>t.id === STATE.settings.qsTask); if(qa && open(qa) && !(zkBeta() && zjOn() && zjQA() && zjQuests().includes('first'))) return {kind:'task', t:qa, first:true}; }   // 19/11 : la première action du démarrage passe en premier
+  const cm = commitOf(today), com = cm ? cm.taskIds.map(id=>STATE.tasks.find(t=>t.id===id)).filter(t=>t && open(t)) : [];   // 08/12 : rangées de matin à soir
+  if(com.length && !noPrio){ const now = zkMoIdx(zkMoNow()), cur = cm.mode === 'mo' && cm.mo ? com.find(t=>zkMoIdx(cm.mo[t.id]) === now) : null; return {kind:'task', t:cur || com[0]}; }
+  { const qa = STATE.settings && STATE.settings.qsTask && STATE.tasks.find(t=>t.id === STATE.settings.qsTask); if(qa && open(qa) && !(noPrio && cm && cm.taskIds.includes(qa.id)) && !(zkBeta() && zjOn() && zjQA() && zjQuests().includes('first'))) return {kind:'task', t:qa, first:true}; }   // 19/11 : la première action du démarrage passe en premier
   // routines du jour + quêtes à heure fixe du jour (planning) : la plus proche dans le temps d'abord
   const cand = [];
   if(modOn('routines')) STATE.routines.filter(r=>!routineDone(r) && routineDueToday(r)).forEach(r=>cand.push({kind:'routine', r, time:r.time||null, g:(r.steps||[]).length?1:0}));
-  planningItems().filter(x=>x.kind==='task' && !x.done).forEach(x=>{ const t = STATE.tasks.find(y=>y.id===x.id); if(t && open(t)) cand.push({kind:'task', t, time:x.time, g:0}); });
+  planningItems().filter(x=>x.kind==='task' && !x.done).forEach(x=>{ const t = STATE.tasks.find(y=>y.id===x.id); if(t && open(t) && !(noPrio && cm && cm.taskIds.includes(t.id))) cand.push({kind:'task', t, time:x.time, g:0}); });
   if(modOn('nutrition') && typeof nuS === 'function'){ const h = new Date().getHours();
     nuPlansOn(today).filter(pl=>!nuPlanDone(pl) && !nuDay().some(e=>e.m===pl.meal)).forEach(pl=>{ const m = NU_MEALS.find(x=>x[0]===pl.meal); if(m && h >= m[2][0] - 1 && h < m[2][1]) cand.push({kind:'meal', id:m[0], name:m[1], pl, time:pl.time || NU_MEAL_T[pl.meal], g:0}); }); }
   if(!cand.length) return null;
@@ -10469,7 +10662,7 @@ const ZA_BOSSES = {   // [nom, couleur, ce qu'il incarne, sa faiblesse, faibless
   hydre:["L'Hydre aux Onglets",'#3f8cff','Tout commencer, rien finir.',"Écris ton intention ou lie une quête avant de lancer : une seule chose.",'une seule chose à la fois'],
   brise:['Le Briseur de Chaînes','#9fd8ff',"Une session, et c'est fini.","Enchaîne deux sessions sans dépasser ta pause (combo).",'enchaîner 2 sessions'],
   doute:['Le Doute','#e6e6f0','« À quoi bon ? »',"Tiens ta journée : les preuves battent le doute.",'tenir ta journée'],
-  voleur:['Le Voleur de Matins','#7a6bff','Il vole les matins des soirs sans plan.',"Fais une session sur une de tes non-négociables du jour (choisies la veille).",'une non-négociable'],
+  voleur:['Le Voleur de Matins','#7a6bff','Il vole les matins des soirs sans plan.',"Fais une session sur une de tes priorités du jour.",'une priorité'],
   roi:['Le Roi des Excuses','#ffcf5c','Il a une excuse pour chaque jour.',"Frappe chaque jour de la semaine, sans exception.",'frapper chaque jour'],
 };
 const ZA_ORDER = ['flemme','brou','scroll','lend','hydre','brise','doute','voleur','roi'];
@@ -10634,7 +10827,7 @@ function zaWeakHit(w, min){
     case 'hydre': return !!(pomoLinkedTaskId || (pomoIntent && pomoIntent.trim()));
     case 'brise': return !!(STATE.pomo.combo && STATE.pomo.combo.count >= 2);
     case 'doute': return !!((STATE.todayStats && STATE.todayStats.dayHeld) || dayActions() + 1 >= dayHeldMin());
-    case 'voleur': { const c = STATE.commitment; return !!(c && c.forDate === today && pomoLinkedTaskId && (c.taskIds || []).includes(pomoLinkedTaskId)); }
+    case 'voleur': { const c = commitOf(today); return !!(c && pomoLinkedTaskId && (c.taskIds || []).includes(pomoLinkedTaskId)); }
     case 'roi': { for(let ds = w.mon; ds < today; ds = zaAddDays(ds, 1)) if(!(w.days[ds] > 0)) return false; return true; }
   }
   return false;
@@ -10677,7 +10870,7 @@ function zaVictory(){   // 15/11 (2) : séquence plein écran — coup final, ch
   if(document.getElementById('zaVic')) return;
   v.shown = true; queueSave(); zaDefs();
   const B = ZA_BOSSES[v.b] || ZA_BOSSES.flemme, nx = zaNextBoss(v.b), NB = ZA_BOSSES[nx], rk = ZA_BRK[v.r] || 'D', fin = v.b === 'roi';
-  const hz = (navigator.vibrate ? (p)=>{ try{ navigator.vibrate(p); }catch(e){} } : ()=>{});
+  const hz = (p)=>vibrate(p);
   const parts = Array.from({length:26}, (_, i)=>`<i style="--x:${(Math.random() * 2 - 1) * 150 | 0}px;--y:${-(80 + Math.random() * 260) | 0}px;--d:${(Math.random() * .5).toFixed(2)}s;--s:${(3 + Math.random() * 6) | 0}px;left:${20 + Math.random() * 60}%;top:${30 + Math.random() * 50}%"></i>`).join('');
   const el = document.createElement('div'); el.id = 'zaVic'; el.className = 'zv'; el.style.setProperty('--bc', B[1]);
   el.innerHTML = `<div class="zv-bg"></div><div class="zv-flash"></div>
@@ -11154,7 +11347,9 @@ function zeFieldHtml(r){
 }
 
 function zkNextHtml(){
-  const n = zkNextQuest();
+  const pc = commitOf(todayStr()), pcOpen = pc && pc.taskIds.some(id=>{ const t = STATE.tasks.find(x=>x.id===id); return t && !t.done && !questPeriodDone(t); });
+  const n = zkNextQuest(!!pc);
+  if(!n && pcOpen) return `<div class="zk-next-up" onclick="const e=document.querySelector('.prio-card'); if(e) e.scrollIntoView({behavior:'smooth', block:'center'});">▲ Ta prochaine quête est dans <b>tes priorités</b>, plus haut.</div>`;
   if(!n){
     if(!modOn('routines')) return '';
     const anyToday = STATE.routines.some(r=>routineDueToday(r) || routineDone(r));
@@ -11167,12 +11362,12 @@ function zkNextHtml(){
     const tomorrowSet = STATE.commitment && STATE.commitment.forDate === tomorrowStr();
     if(zmMode()) return zmScoreCardHtml(held ? `Journée tenue · ${st} j d'affilée` : 'Routines du jour faites',   // 28/11 : Monarque — le score du jour remplace « Tout est fait »
       plan ? `<div class="zk-allset-s" style="color:var(--text);">${plan}</div>` : '',
-      tomorrowSet ? `<div class="zk-allset-s">Demain est prêt : ta quête non-négociable est choisie.</div>` : (STATE.tasks.some(t=>!t.done) ? `<button class="btn small" onclick="modalCommitTomorrow()">Choisir la quête non-négociable de demain</button>` : ''));
+      tomorrowSet ? `<div class="zk-allset-s">Demain est prêt : tes priorités sont choisies.</div>` : (STATE.tasks.some(t=>!t.done) ? `<button class="btn small" onclick="modalCommitTomorrow(false, 'tomorrow')">Fixer mes priorités de demain</button>` : ''));
     return `<div class="zk-allset"><div class="zk-allset-t">Tout est fait.</div>
       <div class="zk-allset-s">${held ? `Journée tenue · ${st} jour${st>1?'s':''} d'affilée.${plan ? '' : ' Repos mérité.'}` : 'Toutes tes quêtes du jour sont faites.'}</div>
       ${plan ? `<div class="zk-allset-s" style="color:var(--text);">${plan}</div>` : ''}
       <div class="zk-allset-g"><div><b>+${ts.xpGained||0}</b><span>XP</span></div><div><b>${ts.routinesDone||0}</b><span>routines</span></div><div><b>${ts.tasksDone||0}</b><span>quêtes</span></div></div>
-      ${tomorrowSet ? `<div class="zk-allset-s">Demain est prêt : ta quête non-négociable est choisie.</div>` : (STATE.tasks.some(t=>!t.done) ? `<button class="btn small" onclick="modalCommitTomorrow()">Choisir la quête non-négociable de demain</button>` : '')}</div>`;
+      ${tomorrowSet ? `<div class="zk-allset-s">Demain est prêt : tes priorités sont choisies.</div>` : (STATE.tasks.some(t=>!t.done) ? `<button class="btn small" onclick="modalCommitTomorrow(false, 'tomorrow')">Fixer mes priorités de demain</button>` : '')}</div>`;
   }
   const play = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>';
   if(n.kind === 'meal'){
@@ -11183,7 +11378,7 @@ function zkNextHtml(){
   }
   if(n.kind === 'task'){
     const t = n.t, sk = STATE.skills[t.skill];
-    return `<div class="zk-next"><div class="zk-next-b"><span class="zk-next-e">PROCHAINE QUÊTE · ${n.time ? escapeHtml(n.time) : n.first ? 'TA PREMIÈRE ACTION' : 'NON-NÉGOCIABLE'}</span><span class="zk-next-n">${escapeHtml(taskName(t))}</span><span class="zk-next-m">${escapeHtml(sk ? sk.name : '—')} · +${t.xp} XP</span></div><button type="button" class="zk-next-go" aria-label="Valider ${escapeHtml(taskName(t))}" onclick="toggleTask('${t.id}')">✓</button></div>`;
+    return `<div class="zk-next"><div class="zk-next-b"><span class="zk-next-e">PROCHAINE QUÊTE · ${n.time ? escapeHtml(n.time) : n.first ? 'TA PREMIÈRE ACTION' : (()=>{ const cm = commitOf(todayStr()), k = cm && cm.mode === 'mo' && cm.mo && cm.mo[t.id]; return k ? 'PRIORITÉ DU ' + (k === 'm' ? 'MATIN' : k === 'a' ? "L'APRÈS-MIDI" : 'SOIR') : 'NON-NÉGOCIABLE'; })()}</span><span class="zk-next-n">${escapeHtml(taskName(t))}</span><span class="zk-next-m">${escapeHtml(sk ? sk.name : '—')} · +${t.xp} XP</span></div><button type="button" class="zk-next-go" aria-label="Valider ${escapeHtml(taskName(t))}" onclick="toggleTask('${t.id}')">✓</button></div>`;
   }
   const r = n.r, sk = STATE.skills[r.skill], st = (r.steps||[]).length, streak = routineStreakAlive(r) ? r.streak : 0;
   return `<div class="zk-next"><div class="zk-next-b"><span class="zk-next-e">${zmMode() ? 'PROCHAINE ROUTINE' : 'PROCHAINE QUÊTE'}${r.time ? ' · ' + escapeHtml(r.time) : ''}</span><span class="zk-next-n">${escapeHtml(r.name)}</span><span class="zk-next-m">${escapeHtml(sk ? sk.name : '—')}${st ? ` · ${st} étapes` : ''} · +${r.xp} XP${streak ? ` · 🔥 ${streak} j` : ''}</span></div><button type="button" class="zk-next-go" aria-label="${st ? 'Lancer' : 'Valider'} ${escapeHtml(r.name)}" onclick="zkNextGo('${r.id}')">${st ? play : '✓'}</button></div>`;
@@ -11734,25 +11929,47 @@ async function deleteTask(id, after){
 }
 
 /* ---- engagement non-négociable pour demain (pré-engagement du soir) ---- */
+/* 08/12 : priorités du jour — « 3 non-négociables » ou « 1 par moment » (matin, après-midi, soir), pour aujourd'hui ou demain.
+   taskIds reste la source de vérité (rangé de matin à soir) ; mode = 'nn' | 'mo', mo = {taskId: 'm'|'a'|'s'}.
+   Fixer demain alors qu'aujourd'hui a déjà ses priorités : celles d'aujourd'hui passent dans commitPrev (avant : elles disparaissaient à 20 h). */
+const ZK_MO = [['m', 'Matin', 'avant 12 h'], ['a', 'Après-midi', '12 h – 18 h'], ['s', 'Soir', 'après 18 h']];
+function zkMoNow(){ const h = new Date().getHours(); return h < 12 ? 'm' : h < 18 ? 'a' : 's'; }
+function zkMoIdx(k){ return ZK_MO.findIndex(x=>x[0] === k); }
+function commitOf(ds){ const c = STATE.commitment; if(c && c.forDate === ds && (c.taskIds || []).length) return c; const p = STATE.commitPrev; return (p && p.forDate === ds && (p.taskIds || []).length) ? p : null; }
 let commitmentSelection = [];
 function eligibleCommitmentTasks(){
   const today = todayStr();
-  return STATE.tasks.filter(t=> !t.done && !questPeriodDone(t) && !(t.type==='limitee' && t.dueDate && t.dueDate < today));
+  return STATE.tasks.filter(t=> commitmentSelection.includes(t.id) || (!t.done && !questPeriodDone(t) && !(t.type==='limitee' && t.dueDate && t.dueDate < today)));
 }
 let commitReturn = false;   // on revient à l'engagement après avoir modifié une quête depuis celui-ci
 function editTaskFromCommit(id){ commitReturn = true; modalEditTask(id); }
 let commitmentSlots = {};   // build 78 : quête non-négociable → plage horaire de demain (journée type)
-function modalCommitTomorrow(keepSelection){
+let commitDay = 'tomorrow', commitMode = 'nn', commitMo = {};
+function commitDate(){ return commitDay === 'today' ? todayStr() : tomorrowStr(); }
+function commitLoad(){
+  const cur = commitOf(commitDate());
+  commitmentSelection = cur ? [...cur.taskIds] : [];
+  commitmentSlots = cur && cur.slots ? {...cur.slots} : {};
+  commitMode = cur ? (cur.mode === 'mo' ? 'mo' : 'nn') : ((STATE.settings && STATE.settings.prioMode) === 'mo' ? 'mo' : 'nn');
+  commitMo = cur && cur.mo ? {...cur.mo} : {};
+  if(commitMode === 'mo') commitmentSelection.forEach(id=>{ if(!commitMo[id]) commitMoAssign(id); });
+}
+function modalCommitTomorrow(keepSelection, day){
   if(!keepSelection){
-    const cur = STATE.commitment && STATE.commitment.forDate===tomorrowStr() ? STATE.commitment : null;
-    commitmentSelection = cur ? [...cur.taskIds] : [];
-    commitmentSlots = cur && cur.slots ? {...cur.slots} : {};
+    commitDay = day === 'today' || day === 'tomorrow' ? day : (new Date().getHours() >= 18 ? 'tomorrow' : 'today');
+    commitLoad();
   }
+  const mo = commitMode === 'mo', tmr = commitDay === 'tomorrow';
+  const sum = mo ? `<div class="commit-mosum">${ZK_MO.map(([k, l])=>{ const id = commitmentSelection.find(x=>commitMo[x] === k), t = id && STATE.tasks.find(x=>x.id === id);
+      return `<div class="${t ? 'on' : ''}"><span>${l}</span><b>${t ? escapeHtml(taskName(t)) : 'à choisir'}</b></div>`; }).join('')}</div>` : '';
   openModal(`
-    <h3>ENGAGEMENT DE DEMAIN</h3>
-    <p style="font-family:var(--font-mono); font-size:10.5px; color:var(--text-dim); line-height:1.5; margin-bottom:10px;">
-      Choisis 1 à 3 quêtes non-négociables pour demain, à froid, ce soir. Elles seront mises en évidence dès l'ouverture de l'app demain.
+    <h3>TES PRIORITÉS</h3>
+    <div class="radio-group commit-tg"><div class="radio-opt ${!tmr ? 'active' : ''}" onclick="commitSetDay('today')">Aujourd'hui</div><div class="radio-opt ${tmr ? 'active' : ''}" onclick="commitSetDay('tomorrow')">Demain</div></div>
+    <div class="radio-group commit-tg"><div class="radio-opt ${!mo ? 'active' : ''}" onclick="commitSetMode('nn')">🌟 3 non-négociables</div><div class="radio-opt ${mo ? 'active' : ''}" onclick="commitSetMode('mo')">🌗 1 par moment</div></div>
+    <p class="commit-intro">
+      ${mo ? `Une priorité le matin, une l'après-midi, une le soir. Coche une quête, puis choisis son moment.` : `Choisis 1 à 3 quêtes que tu tiendras quoi qu'il arrive${tmr ? ', à froid, ce soir' : ''}.`} ${tmr ? 'Elles seront mises en évidence dès l\'ouverture de l\'app demain.' : 'Elles s\'affichent en haut de l\'écran Jour.'}
     </p>
+    ${sum}
     <div id="commitmentList">${commitmentListHtml()}</div>
     <div style="display:flex; gap:6px; margin-top:8px;">
       <input type="text" id="commitmentQuickAddInput" placeholder="Aucune quête qui convient ? Crée-en une…" maxlength="60" style="flex:1;" onkeypress="if(event.key==='Enter'){event.preventDefault();addQuickCommitmentTask();}">
@@ -11760,16 +11977,37 @@ function modalCommitTomorrow(keepSelection){
     </div>
     <div class="modal-actions"><button class="btn ghost" onclick="closeModal()">Annuler</button><button class="btn" onclick="submitCommitment()">Valider</button></div>
   `);
-  setTimeout(()=>{ if(!eligibleCommitmentTasks().length) document.getElementById('commitmentQuickAddInput')?.focus(); }, 50);
+  if(!keepSelection) setTimeout(()=>{ if(!eligibleCommitmentTasks().length) document.getElementById('commitmentQuickAddInput')?.focus(); }, 50);
+}
+function commitRefresh(){ const i = document.getElementById('commitmentQuickAddInput'), v = i ? i.value : ''; modalCommitTomorrow(true); const j = document.getElementById('commitmentQuickAddInput'); if(j && v) j.value = v; }
+function commitSetDay(d){ if(d === commitDay) return; commitDay = d; commitLoad(); commitRefresh(); }
+function commitSetMode(m){
+  if(m === commitMode) return; commitMode = m;
+  if(STATE.settings) STATE.settings.prioMode = m;
+  if(m === 'mo') commitmentSelection.forEach(id=>{ if(!commitMo[id]) commitMoAssign(id); });
+  commitRefresh();
+}
+function commitMoAssign(id){   // le premier moment libre, à partir de maintenant si c'est pour aujourd'hui
+  const used = commitmentSelection.filter(x=>x !== id).map(x=>commitMo[x]);
+  const from = commitDay === 'today' ? zkMoIdx(zkMoNow()) : 0;
+  const order = [...ZK_MO.slice(from), ...ZK_MO.slice(0, from)].map(x=>x[0]);
+  commitMo[id] = order.find(k=>!used.includes(k)) || order[0];
+}
+function commitSetMo(id, k){
+  const other = commitmentSelection.find(x=>x !== id && commitMo[x] === k);
+  if(other) commitMo[other] = commitMo[id];
+  commitMo[id] = k; commitRefresh();
 }
 function commitmentListHtml(){
   const list = eligibleCommitmentTasks();
   if(!list.length) return '<div class="empty">AUCUNE QUÊTE EN ATTENTE — CRÉES-EN UNE CI-DESSOUS</div>';
+  const ds = commitDate(), mo = commitMode === 'mo';
   return list.map(t=>{
     const checked = commitmentSelection.includes(t.id);
     const sk = STATE.skills[t.skill];
-    const tmrBlocks = schedBlocksOn(tomorrowStr()).filter(b=>b.kind!=='repos');
-    const slotSel = checked && tmrBlocks.length ? `<div class="commit-slot"><span>🕒 Demain :</span><select onchange="commitmentSlots['${t.id}'] = this.value || undefined" onclick="event.stopPropagation()">
+    const tmrBlocks = schedBlocksOn(ds).filter(b=>b.kind!=='repos');
+    const moSel = checked && mo ? `<div class="commit-mo">${ZK_MO.map(([k, l])=>`<button type="button" class="${commitMo[t.id] === k ? 'on' : ''}" onclick="commitSetMo('${t.id}', '${k}')">${l}</button>`).join('')}</div>` : '';
+    const slotSel = checked && tmrBlocks.length ? `<div class="commit-slot"><span>🕒 ${commitDay === 'today' ? "Aujourd'hui" : 'Demain'} :</span><select onchange="commitmentSlots['${t.id}'] = this.value || undefined" onclick="event.stopPropagation()">
         <option value="">Sans plage</option>${tmrBlocks.map(b=>`<option value="${b.id}" ${commitmentSlots[t.id]===b.id?'selected':''}>${b.start}–${b.end} · ${escapeHtml(b.name)}</option>`).join('')}</select></div>` : '';
     return `<div class="commit-wrap"><div class="commit-row">
       <div class="radio-opt ${checked?'active':''}" style="text-align:left; display:flex; align-items:center; gap:8px; flex:1; min-width:0;" onclick="toggleCommitmentTask('${t.id}')">
@@ -11777,7 +12015,7 @@ function commitmentListHtml(){
         <span class="commit-meta"><b style="color:${RANK_BADGE_GLOW[t.rank]||'inherit'}">${t.rank}</b> · ${escapeHtml(sk ? sk.name : '—')}</span>
       </div>
       <button type="button" class="icon-btn" title="Modifier" aria-label="Modifier la quête" onclick="editTaskFromCommit('${t.id}')">✎</button>
-    </div>${slotSel}</div>`;
+    </div>${moSel}${slotSel}</div>`;
   }).join('');
 }
 function addQuickCommitmentTask(){
@@ -11789,36 +12027,91 @@ function addQuickCommitmentTask(){
   if(!defaultSkill){ showToast('AUCUNE COMPÉTENCE', 'Crée d\'abord une compétence', '', 'penalty'); return; }
   const t = {id:'t'+Date.now(), name, skill:defaultSkill, priority:'moyenne', type:'secondaire', rank:'D', xp:RANK_XP.D, done:false, time:null, dueDate:null, notifiedDate:null, timesCompleted:0, completedDate:null, subtasks:[]};
   STATE.tasks.push(t);
-  if(commitmentSelection.length<3) commitmentSelection.push(t.id);
+  if(commitmentSelection.length<3){ commitmentSelection.push(t.id); if(commitMode === 'mo') commitMoAssign(t.id); }
   queueSave();
   input.value = '';
-  const wrap = document.getElementById('commitmentList');
-  if(wrap) wrap.innerHTML = commitmentListHtml();
+  commitRefresh();
   showToast('QUÊTE CRÉÉE', name, 'Touche ✎ pour régler le rang et la compétence');
 }
 function toggleCommitmentTask(id){
   const i = commitmentSelection.indexOf(id);
-  if(i>=0){ commitmentSelection.splice(i,1); delete commitmentSlots[id]; }
+  if(i>=0){ commitmentSelection.splice(i,1); delete commitmentSlots[id]; delete commitMo[id]; }
   else{
-    if(commitmentSelection.length>=3){ showToast('LIMITE', 'Maximum 3 quêtes', 'Retire-en une avant d\'en ajouter une autre'); return; }
+    if(commitmentSelection.length>=3){ showToast('LIMITE', commitMode === 'mo' ? 'Un seul choix par moment' : 'Maximum 3 quêtes', 'Retire-en une avant d\'en ajouter une autre'); return; }
     commitmentSelection.push(id);
+    if(commitMode === 'mo') commitMoAssign(id);
   }
-  const wrap = document.getElementById('commitmentList');
-  if(wrap) wrap.innerHTML = commitmentListHtml();
+  commitRefresh();
 }
 function submitCommitment(){
-  if(!commitmentSelection.length){ closeModal(); return; }
-  const slots = {}; commitmentSelection.forEach(id=>{ if(commitmentSlots[id]) slots[id] = commitmentSlots[id]; });
-  STATE.commitment = {forDate: tomorrowStr(), taskIds:[...commitmentSelection], slots, promptDismissedDate: todayStr(), eveningNotifiedDate: todayStr(), morningNotifiedDate: null};
-  if(STATE.init) STATE.init.committed = true;
+  const ds = commitDate(), today = todayStr(), mo = commitMode === 'mo';
+  if(!commitmentSelection.length){
+    if(commitOf(ds)){
+      if(STATE.commitPrev && STATE.commitPrev.forDate === ds) STATE.commitPrev = null;
+      if(STATE.commitment && STATE.commitment.forDate === ds){
+        if(STATE.commitPrev){ STATE.commitment = STATE.commitPrev; STATE.commitPrev = null; }
+        else STATE.commitment = {forDate:null, taskIds:[], promptDismissedDate: todayStr(), eveningNotifiedDate:null, morningNotifiedDate:null};
+      }
+      queueSave(); closeModal(); render(); syncPushState();
+      showToast('PRIORITÉS RETIRÉES', ds === today ? "Aujourd'hui : plus de priorité fixée" : 'Demain : plus de priorité fixée', '');
+    } else closeModal();
+    return;
+  }
+  const ids = mo ? [...commitmentSelection].sort((a,b)=>zkMoIdx(commitMo[a]) - zkMoIdx(commitMo[b])) : [...commitmentSelection];
+  const slots = {}; ids.forEach(id=>{ if(commitmentSlots[id]) slots[id] = commitmentSlots[id]; });
+  const obj = {forDate: ds, taskIds: ids, slots, mode: mo ? 'mo' : 'nn', promptDismissedDate: todayStr(), eveningNotifiedDate: todayStr(), morningNotifiedDate: ds === today ? today : null};
+  if(mo){ obj.mo = {}; ids.forEach(id=>{ obj.mo[id] = commitMo[id]; }); }
+  if(STATE.settings) STATE.settings.prioMode = obj.mode;
+  const cur = STATE.commitment;
+  if(ds === today && cur && cur.forDate === tomorrowStr() && (cur.taskIds || []).length) STATE.commitPrev = obj;
+  else {
+    if(ds !== today && cur && cur.forDate === today && (cur.taskIds || []).length) STATE.commitPrev = cur;
+    else if(STATE.commitPrev && STATE.commitPrev.forDate !== today) STATE.commitPrev = null;
+    STATE.commitment = obj;
+  }
+  if(STATE.init && ds !== today) STATE.init.committed = true;
   queueSave(); closeModal(); render();
-  showToast('ENGAGEMENT PRIS', `${commitmentSelection.length} quête(s) verrouillée(s)`, 'Rendez-vous demain');
+  showToast(ds === today ? 'PRIORITÉS DU JOUR' : 'ENGAGEMENT PRIS', mo ? ids.map(id=>ZK_MO[zkMoIdx(commitMo[id])][1]).join(' · ') : `${ids.length} quête(s) verrouillée(s)`, ds === today ? 'En haut de l\'écran Jour' : 'Rendez-vous demain');
   syncPushState();
 }
 function dismissCommitmentPrompt(){
   STATE.commitment = STATE.commitment || {forDate:null, taskIds:[], promptDismissedDate:null};
   STATE.commitment.promptDismissedDate = todayStr();
   queueSave(); render();
+}
+/* 08/12 : carte « Tes priorités du jour » sur Jour (remplace « Non-négociable aujourd'hui ») */
+function prioCardHtml(){
+  const today = todayStr(), c = commitOf(today);
+  if(!c){
+    if(zkDay1() || zkInitEarly() || (STATE.settings && STATE.settings.prioSkip === today) || !STATE.tasks.some(t=>!t.done)) return '';
+    return `<div class="prio-ask"><span>Fixe tes priorités du jour : 3 non-négociables ou 1 par moment.</span><button class="btn small" onclick="modalCommitTomorrow(false, 'today')">Choisir</button><button class="icon-btn" title="Pas aujourd'hui" aria-label="Pas aujourd'hui" onclick="STATE.settings.prioSkip = todayStr(); queueSave(); render();">✕</button></div>`;
+  }
+  const mo = c.mode === 'mo' && c.mo, now = zkMoNow();
+  // 09/12 : un seul ✎ (en haut). On touche le nom pour modifier la quête. Icône pomodoro comme dans Quêtes.
+  const tasks = c.taskIds.map(id=>STATE.tasks.find(x=>x.id===id)).filter(Boolean);
+  const isDn = t => t.done || questPeriodDone(t);
+  const row = (t, lab) => {
+    const dn = isDn(t), sk = STATE.skills[t.skill];
+    const bid = c.slots && c.slots[t.id], bl = bid && schedBlocks().find(x=>x.id===bid);
+    return `<div class="item prio-it">
+          <div class="chk ${dn?'done':''}" onclick="toggleTask('${t.id}')">${dn?'✓':''}</div>
+          <div class="item-body" role="button" title="Modifier la quête" onclick="modalEditTask('${t.id}')"><div class="item-name ${dn?'done':''}">${escapeHtml(taskName(t))}</div>
+            <div class="item-meta">${lab || ''}<span class="rank-chip" title="${ZK_RK_T}" style="color:${RANK_BADGE_GLOW[t.rank]||'inherit'}; font-size:9px; padding:1px 4px;">${zkRk(t.rank)}</span><span>${escapeHtml(sk ? sk.name : '—')}</span><span class="xp-tag">+${t.xp} XP</span>${bl ? `<span>🕒 ${bl.start}–${bl.end} · ${escapeHtml(bl.name)}</span>` : ''}</div></div>
+          ${!dn && modOn('focus') ? `<button class="icon-btn" title="Faire un pomodoro sur cette quête" aria-label="Faire un pomodoro sur cette quête" onclick="startPomoForTask('${t.id}')"><svg class="pq-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.2" r="7.3"/><path d="M12 13.2V9.2M10 3h4M12 3v2.9"/></svg></button>` : ''}
+        </div>`;
+  };
+  const done = tasks.filter(isDn).length;
+  const body = mo ? ZK_MO.map(([k, l])=>{
+      const t = tasks.find(x=>c.mo[x.id] === k), cur = k === now, late = t && !isDn(t) && zkMoIdx(k) < zkMoIdx(now);
+      return `<div class="prio-mo ${cur ? 'cur' : ''} ${late ? 'late' : ''}"><div class="prio-mo-l">${l.toUpperCase()}${cur ? '<em>maintenant</em>' : late ? '<em class="rt">à rattraper</em>' : ''}</div>${t ? row(t) : `<div class="prio-mo-none" onclick="modalCommitTomorrow(false, 'today')">Rien de prévu · choisir</div>`}</div>`;
+    }).join('') : tasks.map(t=>row(t)).join('');
+  return `
+    <div class="panel full prio-card" style="border-color:var(--gold); box-shadow:0 0 0 1px rgba(255,201,77,0.15), inset 0 0 30px rgba(255,201,77,0.04);">
+      <div class="c-tl" style="border-color:var(--gold);"></div><div class="c-br" style="border-color:var(--gold);"></div>
+      <div class="prio-head"><div><div class="eyebrow" style="color:var(--gold);">${mo ? 'EN 3 MOMENTS' : 'NON-NÉGOCIABLES'} · ${done}/${tasks.length}</div>
+      <h2>🌟 Tes priorités du jour</h2></div><button class="icon-btn" title="Changer mes priorités" aria-label="Changer mes priorités" onclick="modalCommitTomorrow(false, 'today')">✎</button></div>
+      ${body}
+    </div>`;
 }
 
 /* ---- historique des tâches accomplies ---- */
@@ -12356,12 +12649,13 @@ function submitAddGoal(){
   }
   if(linkedSource === 'protein_days' && STATE.settings.modules && !modRaw('nutrition')){ STATE.settings.modules.nutrition = true; setTimeout(()=>showToast('NUTRITION', 'Module Nutrition allumé', 'note tes repas : l\'objectif avance tout seul', 'reward'), 600); }
   if(linkedSource === 'books_done' && STATE.settings.modules && !modRaw('lecture')){ STATE.settings.modules.lecture = true; setTimeout(()=>showToast('LECTURE', 'Module Lecture allumé', 'marque tes livres « fini » : l\'objectif avance tout seul', 'reward'), 600); }
+  if(!editId && zkLaterK != null && zkLaterK !== ''){ const lo = (STATE.settings.qsLater || [])[+zkLaterK]; zkLaterDone(+zkLaterK); try{ zkLaterInit(lo); }catch(e){} }   // 09/12 : avant le rendu, sinon « À PRÉCISER » gardait l'objectif complété (et « Compléter » visait le mauvais)
   queueSave(); closeModal();
   refreshQuantifiedGoals();
   goalPushSoon();
   if(gg && !gg.done && gg.progressType==='binaire' && !(gg.subtasks||[]).length && (gg.progressPercent||0) >= 100){ completeGoal(gg); return; }
   render();
-  if(!editId){ window.__qsCur = null; if(zkLaterK != null && zkLaterK !== '') zkLaterDone(+zkLaterK); }
+  if(!editId) window.__qsCur = null;
   if(window.__qsHold && !editId) setTimeout(()=>qsAfterGoal(gg), 150);
   else if(gg && gg.progressType==='exam' && !editId) setTimeout(()=>modalExam(gg.id), 120);
 }
@@ -12387,11 +12681,11 @@ function examFind(gid, iid){
   for(const c of g.exam.chapters){ const it = (c.items||[]).find(i=>i.id===iid); if(it) return {g, c, it}; }
   return {g};
 }
-function examRefresh(g){ const b = document.getElementById('examBody'); if(b) b.innerHTML = examBodyHtml(g); }
+function examRefresh(g){ const b = document.getElementById('examBody'); if(b){ zkBarSnap(b); b.innerHTML = examBodyHtml(g); zkBarPlay(b); } }
 function examSetLvl(gid, iid, lvl){
   const {g, c, it} = examFind(gid, iid); if(!it || g.done) return;
   lvl = Math.max(0, Math.min(2, lvl)); const d = lvl - (it.lvl||0); if(!d) return;
-  const minLvl = () => Math.min(...(c.items||[]).map(i=>i.lvl||0)), before = minLvl();
+  const minLvl = () => Math.min(...(c.items||[]).map(i=>i.lvl||0)), before = minLvl(), gBefore = zkGoalExact(g);
   it.lvl = lvl; if(d > 0) it.t = todayStr();   // 16/11 : date du passage, pour espacer la reprise
   { const sd = g.exam.sd || (g.exam.sd = {}), k = todayStr(); sd[k] = Math.max(0, (sd[k] || 0) + d); const ks = Object.keys(sd).sort(); if(ks.length > 40) ks.slice(0, ks.length - 40).forEach(x=>delete sd[x]);
     const su = g.exam.su || (g.exam.su = {}); su[k] = Math.max(0, Math.round(((su[k] !== undefined ? su[k] : (sd[k] - d)) + d * zpW(c)) * 2) / 2); Object.keys(su).filter(x=>!(x in sd)).forEach(x=>delete su[x]); }   // 16/11 (9) : étapes cochées par jour
@@ -12404,8 +12698,8 @@ function examSetLvl(gid, iid, lvl){
     const after = minLvl(), chs = g.exam.chapters;
     if(after > before){
       const doneCh = chs.filter(x=>Math.min(...(x.items||[]).map(i=>i.lvl||0)) >= after).length;
-      zkFlash({tag: after === 2 ? 'CHAPITRE MAÎTRISÉ' : 'CHAPITRE TERMINÉ', title:c.name, sub:`${g.name} · ${examPct(g)} % prêt`, xp:d * EXAM_STEP_XP, skill:g.skill, segs:{done:doneCh, total:chs.length}});
-    } else zkCheckFx(d * EXAM_STEP_XP);
+      zkFlash({tag: after === 2 ? 'CHAPITRE MAÎTRISÉ' : 'CHAPITRE TERMINÉ', title:c.name, sub:`${doneCh}/${chs.length} chapitres`, xp:d * EXAM_STEP_XP, skill:g.skill, goal:{name:g.name, from:gBefore, to:zkGoalExact(g), detail:zkGoalDetail(g)}});
+    } else { zkCheckFx(d * EXAM_STEP_XP); zkFlash({tag:'RÉVISION', title:`${c.name} · ${it.name || zpWhat(it)}`, xp:d * EXAM_STEP_XP, skill:g.skill, ms:1600, goal:{name:g.name, from:gBefore, to:zkGoalExact(g), detail:zkGoalDetail(g)}}); }   // 08/12 : l'examen avance dans l'écran « Validé »
   }
 }
 function examNextDo(gid){ const g = STATE.goals.find(x=>x.id===gid); const n = g && examNextStep(g); if(n) examSetLvl(gid, n.it.id, (n.it.lvl||0) + 1); }
@@ -12520,7 +12814,7 @@ function examBodyHtml(g){
       ${zsOn(g.id, c.id) && zsLabel(g.id, c.id) ? `<div class="ex-srs">${zsLabel(g.id, c.id)}</div>` : ''}
       ${(c.items||[]).map(it=>`<div class="ex-it lvl${it.lvl||0}">
         <button type="button" class="ex-lvl" aria-label="Changer le niveau" onclick="examCycle('${g.id}','${it.id}')">${EXAM_ICO[it.lvl||0]}</button>
-        <span class="ex-nm">${it.kind==='theorie'?'📖':'✏️'} ${escapeHtml(it.name)}</span><em>${EXAM_LVL[it.lvl||0]}${it.zpOff ? ' · hors plan' : ''}</em>
+        <span class="ex-nm">${it.kind==='theorie'?'📖':'✏️'} ${escapeHtml(it.name)}</span><em>${EXAM_LVL[it.lvl||0]}${it.zpOff && zpOn() ? ' · hors plan' : ''}</em>
         <button class="g-step" title="En faire une quête" aria-label="En faire une quête" onclick="examToQuest('${g.id}','${it.id}')">+ quête</button>
         <button class="icon-btn danger" aria-label="Retirer" onclick="examDelItem('${g.id}','${it.id}')">✕</button></div>`).join('')}
       <div class="ex-add"><input type="text" id="exAdd_${c.id}" placeholder="ex : Ex. 4 p. 52" maxlength="40"><button class="btn small ghost" onclick="examAddItem('${g.id}','${c.id}','theorie')">+ 📖</button><button class="btn small ghost" onclick="examAddItem('${g.id}','${c.id}','exercice')">+ ✏️</button></div>
@@ -12676,7 +12970,8 @@ function goalBarKind(g){
 function goalNum(v){ v = Math.round((+v||0)*100)/100; return Math.abs(v) >= 1000 ? v.toLocaleString('fr-FR',{maximumFractionDigits:2}).replace(/[\u202f\u00a0]/g,' ') : String(v).replace('.',','); }
 function zkUnit(u, v){ if(!zkBeta() || !u || Math.abs(+v || 0) >= 2 || !/^[a-zàâçéèêëîïôûùüœ]{4,}s$/i.test(u) || /^(fois|mois|pas|kilos?)$/i.test(u)) return u; return u.slice(0, -1); }   // 19/11 (6)
 function goalFmtVal(g, v){ if(g.linkedSource === 'focus_minutes') return `${String(Math.round(v/60*10)/10).replace('.',',')} h`; return g.linkedSource === 'exercise_time' ? wkFmtDur(v) : `${goalNum(v)} ${zkUnit(g.unit||'', v)}`.trim(); }
-function goalBarHtml(g, pct){
+function goalBarHtml(g, pct){ return `<div class="gb-wrap" data-bk="g${g.id}" style="display:contents">${goalBarHtml0(g, pct)}</div>`; }   // 08/12 : la barre se remplit
+function goalBarHtml0(g, pct){
   const k = goalBarKind(g);
   const segs = fills => `<div class="gb-seg">${fills.map(f=>`<i><b style="width:${Math.max(0,Math.min(100,f))}%"></b></i>`).join('')}</div>`;
   if(k === 'exam'){
@@ -13849,7 +14144,7 @@ const ZK_GUIDE = [
   {id:'jour', ico:'☀', t:'Ta journée', it:[
     {t:'Prochaine quête', d:"La carte du haut de « Jour » te dit quoi faire maintenant. Un toucher pour valider.", go:()=>{ closeModal(); switchTab('today'); }},
     {t:'Journée tenue', d:"Fais ton minimum d'actions (2 par jour la 1re semaine, puis 3 ; réglable) pour tenir la journée et garder ta série de jours. Rater un jour ne casse pas ta série, en rater deux d'affilée, si (pareil pour tes routines).", go:()=>modalDayHeld()},
-    {t:'Non-négociable de demain', d:"Le soir, choisis LA quête que tu tiendras quoi qu'il arrive (🌟).", go:()=>modalCommitTomorrow()},
+    {t:'Priorités du jour ou de demain', d:"3 non-négociables, ou 1 quête par moment (matin, après-midi, soir). Le soir, à froid, pour demain (🌙).", go:()=>modalCommitTomorrow(false, 'tomorrow')},
   ]},
   {id:'routines', mod:'routines', ico:'🔁', t:'Routines (habitudes)', it:[
     {t:'Créer une routine guidée', d:'5 questions, ou une idée toute faite (lever, lecture, soin…).', go:()=>{ closeModal(); zkCreate('routine'); }},
@@ -13942,6 +14237,106 @@ function returnCardHtml(){
     : `<button type="button" class="btn wide" style="margin-top:4px;" onclick="modalAddTask()">Choisir une action pour aujourd'hui</button>`}
     <button type="button" class="q-more" style="margin-top:8px;" onclick="returnClose()">Plus tard</button></div>`;
 }
+/* ---- 09/12 : « Te revoilà » — retour dans l'app après plusieurs heures le même jour ----
+   L'app note l'heure de la dernière visite (localStorage 'zk-seen'). Si on revient le même jour
+   après ZRC_GAP, une fenêtre propose de noter d'un geste l'eau, les repas, la séance et les routines. */
+const ZRC_GAP = 4 * 3600e3;
+let zrcFrom = 0;
+function zrcSeen(){ try{ localStorage.setItem('zk-seen', String(Date.now())); }catch(e){} }
+function zrcData(){
+  const h = new Date().getHours(), out = {};
+  if(modOn('water') && STATE.water.currentMl < STATE.water.goalMl) out.water = true;
+  if(modOn('nutrition') && typeof nuDay === 'function'){ const d = nuDay(); out.meals = NU_MEALS.filter(m=>h >= m[2][0] && !d.some(e=>e.m === m[0])); if(!out.meals.length) delete out.meals; }
+  if(modOn('sport') && !(STATE.workouts.log||[]).some(w=>w.date === todayStr())) out.sport = true;
+  if(modOn('routines')){ out.rout = STATE.routines.filter(r=>routineDueToday(r)); if(!out.rout.some(r=>!routineDone(r))) delete out.rout; }
+  return out;
+}
+function zrcCheck(){
+  let prev = 0; try{ prev = +localStorage.getItem('zk-seen') || 0; }catch(e){}
+  zrcSeen();
+  if(!prev || !STATE || !STATE.settings) return;
+  const now = Date.now();
+  if(now - prev < ZRC_GAP || new Date(prev).toDateString() !== new Date(now).toDateString()) return;
+  if(!STATE.settings.awakeningDone || zkDay1() || zkInitEarly() || returnCard() || STATE.settings.returnCheck === false) return;
+  setTimeout(()=>{
+    if(zmSwBlocked() || zkRunOn() || pomoRunning) return;   // fenêtre, animation, séance guidée ou Focus en cours
+    const d = zrcData(); if(!d.water && !d.meals && !d.sport && !d.rout) return;
+    zrcFrom = prev; modalCheckin();
+  }, 1200);
+}
+function modalCheckin(){
+  const d = zrcData(), from = new Date(zrcFrom || Date.now()), hm = from.getHours() + ' h ' + String(from.getMinutes()).padStart(2, '0');
+  const L = v => (v/1000).toLocaleString('fr-FR', {maximumFractionDigits:2}) + ' L';
+  const sec = [];
+  if(modOn('water')){ const w = STATE.water, pct = Math.min(100, w.currentMl / w.goalMl * 100);
+    sec.push(`<div class="zrc-s"><div class="zrc-h">💧 Tu as bu ?<span>${L(w.currentMl)} / ${L(w.goalMl)}</span></div>
+      <div class="zrc-bar"><i style="width:${pct}%"></i></div>
+      <div class="zrc-chips">${[250, 500, 750].map(ml=>`<button type="button" onclick="addWater(${ml}); modalCheckin()">+${ml} ml</button>`).join('')}</div></div>`); }
+  if(d.meals) sec.push(`<div class="zrc-s"><div class="zrc-h">🍽️ Tu as mangé ?</div>
+      <div class="zrc-chips">${d.meals.map(m=>`<button type="button" onclick="closeModal(); modalNutrition('${m[0]}')">${escapeHtml(m[1])}</button>`).join('')}</div></div>`);
+  if(modOn('sport')){ const done = (STATE.workouts.log||[]).some(w=>w.date === todayStr());
+    sec.push(`<div class="zrc-s"><div class="zrc-h">🏋️ Séance de sport${done ? '<span class="ok">notée ✓</span>' : ''}</div>
+      ${done ? '' : `<div class="zrc-chips"><button type="button" onclick="closeModal(); modalLogWorkout()">Je l'ai faite · la noter</button></div>`}</div>`); }
+  if(modOn('routines')){ const rs = STATE.routines.filter(r=>routineDueToday(r));
+    if(rs.length) sec.push(`<div class="zrc-s"><div class="zrc-h">✅ Tes routines<span>${rs.filter(r=>routineDone(r)).length} / ${rs.length}</span></div>
+      ${rs.map(r=>{ const dn = routineDone(r); return `<div class="item zrc-r" onclick="toggleRoutine('${r.id}'); modalCheckin()"><div class="chk ${dn?'done':''}">${dn?'✓':''}</div><div class="item-body"><div class="item-name ${dn?'done':''}">${escapeHtml(r.name)}</div></div></div>`; }).join('')}</div>`); }
+  openModal(`<div class="eyebrow" style="color:var(--accent-2, #9be7ff);">TE REVOILÀ</div><h3 style="margin-top:2px;">Depuis ${hm}, tu as…</h3>
+    <div class="q-hint" style="margin-bottom:6px;">Note d'un geste ce que tu as fait pendant ce temps. Rien n'est obligatoire.</div>
+    ${sec.join('')}
+    <div class="modal-actions"><button class="btn" onclick="closeModal()">C'est noté</button></div>`);
+}
+/* ---- 09/12 : petit rappel du moment (priorités « 1 par moment ») ----
+   Une fois par moment et par jour, à l'ouverture : une bande discrète en haut, qui part seule
+   au bout de 8 s. Pas de notification, rien à fermer. */
+let zmrT = null, zmrWait = false;
+function zmrHide(){ clearTimeout(zmrT); const el = document.getElementById('zmr'); if(el){ el.classList.remove('on'); setTimeout(()=>el.remove(), 300); } }
+function zmrCheck(){
+  const today = todayStr(), c = commitOf(today);
+  if(!c || c.mode !== 'mo' || !c.mo || !STATE.settings.awakeningDone || zkInitEarly()) return;
+  const k = zkMoNow(), seen = STATE.settings.moSeen || {};
+  if(seen.d === today && seen.k === k) return;
+  const isDn = t => t.done || questPeriodDone(t);
+  const tasks = c.taskIds.map(id=>STATE.tasks.find(x=>x.id===id)).filter(Boolean);
+  const t = tasks.find(x=>c.mo[x.id] === k);
+  const late = tasks.filter(x=>!isDn(x) && zkMoIdx(c.mo[x.id]) < zkMoIdx(k)).length;
+  if((!t || isDn(t)) && !late) return;
+  if(zmrWait) return; zmrWait = true;
+  setTimeout(()=>{
+    zmrWait = false;
+    if(zmSwBlocked() || zkRunOn()){ setTimeout(zmrCheck, 4000); return; }   // fenêtre ou séance guidée ouverte : on retente plus tard
+    STATE.settings.moSeen = {d: today, k}; queueSave();
+    const lab = (ZK_MO.find(m=>m[0] === k) || [0, ''])[1].toUpperCase(), ic = k === 'm' ? '🌅' : k === 'a' ? '☀️' : '🌙';
+    const go = t && !isDn(t) ? t : tasks.find(x=>!isDn(x) && zkMoIdx(c.mo[x.id]) < zkMoIdx(k));
+    zmrHide(); const el = document.createElement('div'); el.id = 'zmr';
+    el.innerHTML = `<div class="zmr-b" onclick="zmrHide(); switchTab('today'); setTimeout(()=>{ const e = document.querySelector('.prio-card'); if(e) e.scrollIntoView({behavior:'smooth', block:'center'}); }, 80);">
+        <span class="zmr-e">${ic} ${lab}${t && !isDn(t) ? ' · TA PRIORITÉ' : ''}</span>
+        <span class="zmr-n">${t && !isDn(t) ? escapeHtml(taskName(t)) : 'Ta priorité de ce moment est faite.'}</span>
+        ${late ? `<span class="zmr-l">+ ${late} à rattraper</span>` : ''}</div>
+      ${go && modOn('focus') ? `<button type="button" class="zmr-go" title="Faire un pomodoro sur cette quête" aria-label="Faire un pomodoro sur cette quête" onclick="zmrHide(); startPomoForTask('${go.id}')"><svg class="pq-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.2" r="7.3"/><path d="M12 13.2V9.2M10 3h4M12 3v2.9"/></svg></button>` : ''}`;
+    document.body.appendChild(el); void el.offsetWidth; el.classList.add('on');
+    zmrT = setTimeout(zmrHide, 8000);
+  }, 2600);
+}
+/* ---- 09/12 : raccourcis de l'écran d'accueil (?go=eau|repas|seance|focus) ---- */
+function modalWaterQuick(){
+  const w = STATE.water, L = v => (v/1000).toLocaleString('fr-FR', {maximumFractionDigits:2}) + ' L', pct = Math.min(100, w.currentMl / w.goalMl * 100);
+  openModal(`<div class="eyebrow">💧 HYDRATATION</div><h3 style="margin-top:2px;">${L(w.currentMl)} / ${L(w.goalMl)}</h3>
+    <div class="zrc-bar" style="margin:10px 0 12px;"><i style="width:${pct}%"></i></div>
+    <div class="zrc-chips">${[250, 500, 750].map(ml=>`<button type="button" onclick="addWater(${ml}); modalWaterQuick()">+${ml} ml</button>`).join('')}</div>
+    <div class="modal-actions"><button class="btn" onclick="closeModal()">Fermer</button></div>`);
+}
+function zkGoParam(){
+  let g = null; try{ g = new URLSearchParams(location.search).get('go'); }catch(e){}
+  if(!g) return;
+  try{ history.replaceState(null, '', location.pathname + location.hash); }catch(e){}
+  if(!STATE.settings.awakeningDone) return;
+  setTimeout(()=>{
+    if(g === 'eau'){ if(modOn('water')) modalWaterQuick(); }
+    else if(g === 'repas'){ if(modOn('nutrition')) modalNutrition(); else modalModules(); }   // module coupé : on propose de l'activer
+    else if(g === 'seance'){ if(modOn('sport')) modalLogWorkout(); }
+    else if(g === 'focus'){ switchTab('pomodoro'); }
+  }, 500);
+}
 function zkHelp(si){ return `<button type="button" class="zg-q" aria-label="Comment ça marche ?" title="Comment ça marche ?" onclick="event.stopPropagation(); zkGuideOpen=${si}; modalGuide()">?</button>`; }   // « ? » à côté des titres → la bonne rubrique du guide
 function modalGeneralSettings(){
   const notifState = (typeof Notification!=='undefined') ? Notification.permission : 'unsupported';
@@ -13991,6 +14386,20 @@ function modalGeneralSettings(){
           <div class="radio-opt ${!STATE.settings.soundOn?'active':''}" id="soundOff" onclick="setSoundPref(false)">DÉSACTIVÉS</div>
         </div>
       </div>
+      <div class="field-row"><label>Vibrations</label>
+        <div class="radio-group">
+          <div class="radio-opt ${STATE.settings.vibrateOn!==false?'active':''}" onclick="STATE.settings.vibrateOn = true; queueSave(); vibrate(12); this.classList.add('active'); this.nextElementSibling.classList.remove('active');">ACTIVÉES</div>
+          <div class="radio-opt ${STATE.settings.vibrateOn===false?'active':''}" onclick="STATE.settings.vibrateOn = false; queueSave(); this.classList.add('active'); this.previousElementSibling.classList.remove('active');">DÉSACTIVÉES</div>
+        </div>
+      </div>
+      <div class="q-hint" style="margin:-6px 0 12px;">Une vibration très courte quand tu valides. Sur iPhone, le navigateur ne vibre pas du tout.</div>
+      <div class="field-row"><label>Le point au retour</label>
+        <div class="radio-group">
+          <div class="radio-opt ${STATE.settings.returnCheck!==false?'active':''}" onclick="STATE.settings.returnCheck = true; queueSave(); this.classList.add('active'); this.nextElementSibling.classList.remove('active');">ACTIVÉ</div>
+          <div class="radio-opt ${STATE.settings.returnCheck===false?'active':''}" onclick="STATE.settings.returnCheck = false; queueSave(); this.classList.add('active'); this.previousElementSibling.classList.remove('active');">DÉSACTIVÉ</div>
+        </div>
+      </div>
+      <div class="q-hint" style="margin:-6px 0 12px;">Si tu reviens dans l'app après 4 h ou plus le même jour, une fenêtre te propose de noter l'eau, les repas, la séance et les routines.</div>
       <div class="field-row"><label>Pénalités</label>
         <div class="radio-group">
           <div class="radio-opt ${STATE.settings.penaltiesEnabled?'active':''}" id="penOn" onclick="setPenaltyPref(true)">ACTIVÉES</div>
@@ -14241,7 +14650,7 @@ function renderTasksList(){
     const daysLeft = t.type==='limitee' && t.dueDate ? Math.round((new Date(t.dueDate+'T00:00:00') - new Date(today+'T00:00:00'))/86400000) : null;
     const urgent = false;
     const pDone = questPeriodDone(t);
-    const committed = STATE.commitment && STATE.commitment.forDate===today && STATE.commitment.taskIds.includes(t.id);
+    const committed = !!(commitOf(today) && commitOf(today).taskIds.includes(t.id));
     const subtasks = t.subtasks||[];
     const {toggle:subToggle, list:subList} = renderSubtasksBlock(t);
     return `
@@ -14578,24 +14987,7 @@ function tabToday(){
     ${oathReminderHtml()}
 
 
-    ${(STATE.commitment && STATE.commitment.forDate===todayStr() && STATE.commitment.taskIds.length) ? `
-    <div class="panel full" style="border-color:var(--gold); box-shadow:0 0 0 1px rgba(255,201,77,0.15), inset 0 0 30px rgba(255,201,77,0.04);">
-      <div class="c-tl" style="border-color:var(--gold);"></div><div class="c-br" style="border-color:var(--gold);"></div>
-      <div class="eyebrow" style="color:var(--gold);">ENGAGEMENT D'HIER SOIR</div>
-      <h2>🌟 Non-négociable aujourd'hui</h2>
-      ${STATE.commitment.taskIds.map(id=>{
-        const t = STATE.tasks.find(x=>x.id===id);
-        if(!t) return '';
-        const dn = t.done || questPeriodDone(t);
-        const sk = STATE.skills[t.skill];
-        return `<div class="item">
-          <div class="chk ${dn?'done':''}" onclick="toggleTask('${t.id}')">${dn?'✓':''}</div>
-          <div class="item-body"><div class="item-name ${dn?'done':''}">${escapeHtml(taskName(t))}</div>
-            <div class="item-meta"><span class="rank-chip" title="${ZK_RK_T}" style="color:${RANK_BADGE_GLOW[t.rank]||'inherit'}; font-size:9px; padding:1px 4px;">${zkRk(t.rank)}</span><span>${escapeHtml(sk ? sk.name : '—')}</span><span class="xp-tag">+${t.xp} XP</span>${(()=>{ const bid = STATE.commitment.slots && STATE.commitment.slots[t.id], bl = bid && schedBlocks().find(x=>x.id===bid); return bl ? `<span>🕒 ${bl.start}–${bl.end} · ${escapeHtml(bl.name)}</span>` : ''; })()}</div></div>
-          <button class="icon-btn" title="Modifier" aria-label="Modifier la quête" onclick="modalEditTask('${t.id}')">✎</button>
-        </div>`;
-      }).join('')}
-    </div>` : ''}
+    ${prioCardHtml()}
 
     ${(()=>{
       const h = new Date().getHours();
@@ -14603,9 +14995,9 @@ function tabToday(){
       const dismissedToday = STATE.commitment && STATE.commitment.promptDismissedDate === todayStr();
       if(h>=20 && !alreadySet && !dismissedToday && STATE.tasks.some(t=>!t.done)){
         return `<div class="panel full" style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
-          <div class="tip-banner" style="margin:0; flex:1;">🌙 Quelles quêtes sont non-négociables demain ? Choisis-les maintenant, à froid.</div>
+          <div class="tip-banner" style="margin:0; flex:1;">🌙 Tes priorités de demain ? Choisis-les maintenant, à froid.</div>
           <div style="display:flex; gap:8px;">
-            <button class="btn small" onclick="modalCommitTomorrow()">Choisir</button>
+            <button class="btn small" onclick="modalCommitTomorrow(false, 'tomorrow')">Choisir</button>
             <button class="icon-btn" title="Plus tard" aria-label="Plus tard" onclick="dismissCommitmentPrompt()">✕</button>
           </div>
         </div>`;
@@ -14633,7 +15025,7 @@ function tabToday(){
       ${zpTodayCard()}
       ${zlTodayCard()}
       ${modOn('routines') ? `<div class="today-card">
-        <div class="today-card-title">ROUTINES (${pendingRoutines.length} restantes)</div>
+        <div class="today-card-title">ROUTINES (${pendingRoutines.length} restante${pendingRoutines.length > 1 ? 's' : ''})</div>
         ${(()=>{ const rt = STATE.routines.filter(r=>routineDone(r) || routineDueToday(r)); return zkSegBar(rt.filter(routineDone).length, rt.length); })()}
         ${renderRoutinesList(true)}
       </div>` : ''}
@@ -14706,7 +15098,7 @@ function tabQuests(){
         ${renderTasksList()}
         <div style="display:flex; gap:8px;">
           <button class="btn wide" onclick="zkCreate('quest')">+ NOUVELLE QUÊTE</button>
-          <button class="btn ghost small" title="Choisir tes quêtes non-négociables pour demain" onclick="modalCommitTomorrow()">🌙</button>
+          <button class="btn ghost small" title="Mes priorités : aujourd'hui ou demain" onclick="modalCommitTomorrow()">🌙</button>
         </div>
         <div style="display:flex; align-items:center; justify-content:space-between; margin-top:14px; padding-top:14px; border-top:1px solid rgba(47,184,255,0.15);">
           <span class="sub" style="margin:0;">${STATE.tasks.filter(t=>t.type!=='repetable' && t.completedDate===todayStr()).length} QUÊTE(S) ACCOMPLIE(S) AUJOURD'HUI</span>
@@ -14768,7 +15160,7 @@ function tabStats(hRank, cfg, nextRankLabel, nextRankLevel){
         ${STATE.settings.identityTitlesEnabled ? `<div class="skill-identity">${identityLine}</div>` : ''}
       </div>
       <div class="skill-bar-wrap">
-        <div class="skill-track"><div class="skill-fill" style="width:${pct}%"></div></div>
+        <div class="skill-track" data-bk="s${k}"><div class="skill-fill" style="width:${pct}%"></div></div>
         <div class="skill-meta">NIV ${s.level} · ${s.xp}/${need} XP</div>
       </div>
       <div class="rank-chip" style="color:${r.color}">${r.label}</div>
@@ -14878,7 +15270,7 @@ function zkSkillsHtml(){
     <div class="eyebrow">STATUT</div><h2>Tes compétences</h2><div class="sub">CHAQUE ACTION DONNE DE L'XP À UNE COMPÉTENCE</div>
     ${ks.map(k=>{ const sk = STATE.skills[k], need = xpToNextSkill(sk.level), pct = Math.max(0, Math.min(100, Math.round((sk.xp || 0) / need * 100))), r = rankForLevel(sk.level), f = zkSkillFeeds(k), t = td[k] || 0;
       return `<div class="zk-sk"><div class="zk-sk-h"><b>${escapeHtml(sk.name)}</b><span class="zk-sk-r" style="color:${r.color}">RANG ${r.label}</span><em>Niv. ${sk.level}</em></div>
-        <div class="zk-sk-bar"><i style="width:${pct}%"></i></div>
+        <div class="zk-sk-bar" data-bk="s${k}"><i style="width:${pct}%"></i></div>
         <div class="zk-sk-m"><span>${Math.max(0, Math.round(sk.xp || 0))} / ${need} XP pour le niveau ${sk.level + 1}</span>${t > 0 ? `<span class="zk-sk-t">+${t} aujourd'hui</span>` : ''}</div>
         ${zmMode() && (sk.debt || 0) > 0 ? `<div class="zk-sk-d">⚠ ${Math.round(sk.debt)} XP à rattraper (une action décochée après un passage de niveau) : tes prochains gains les remboursent d'abord.</div>` : ''}
         <div class="zk-sk-f">${f.length ? 'Monte avec : ' + f.join(' · ') : 'Rien ne la fait monter pour l\'instant : relie-lui une routine ou une quête.'}</div></div>`; }).join('')}</div>`; }
@@ -14948,9 +15340,9 @@ function schedKey(dateStr, b){ return dateStr + '|' + b.id; }
 function schedAssigned(b, dateStr){   // quêtes attachées à cette plage ce jour-là (+ non-négociables placées le soir d'avant)
   if(!dateStr) return [];
   const ids = [...((STATE.schedule.assign || {})[schedKey(dateStr, b)] || [])];
-  const c = STATE.commitment;
-  if(c && c.forDate === dateStr && c.slots) c.taskIds.forEach(id=>{ if(c.slots[id]===b.id && !ids.includes(id)) ids.push(id); });
-  const nn = c && c.forDate === dateStr ? c.taskIds : [];
+  const c = commitOf(dateStr);
+  if(c && c.slots) c.taskIds.forEach(id=>{ if(c.slots[id]===b.id && !ids.includes(id)) ids.push(id); });
+  const nn = c ? c.taskIds : [];
   return ids.map(id=>STATE.tasks.find(t=>t.id===id)).filter(Boolean).map(t=>Object.assign(Object.create(t), {nn: nn.includes(t.id)}));
 }
 function schedCommitted(b, dateStr){ return schedAssigned(b, dateStr); }
@@ -14966,7 +15358,7 @@ function schedDetach(blockId, dateStr, taskId){
   const b = schedBlocks().find(x=>x.id===blockId); if(!b) return;
   const k = schedKey(dateStr, b), a = STATE.schedule.assign || {};
   if(a[k]){ a[k] = a[k].filter(x=>x!==taskId); if(!a[k].length) delete a[k]; }
-  const c = STATE.commitment; if(c && c.forDate === dateStr && c.slots && c.slots[taskId] === blockId) delete c.slots[taskId];
+  const c = commitOf(dateStr); if(c && c.slots && c.slots[taskId] === blockId) delete c.slots[taskId];
   queueSave(); render(); syncPushState(); schedOpenBlock(blockId, dateStr);
 }
 let schedAttachAfter = null;   // quête créée depuis une plage : on l'y attache puis on revient à la plage
@@ -15397,18 +15789,29 @@ function zpAvail(){ return zkBeta() && modOn('goals') && modOn('focus'); }   // 
    proposé dans l'Agenda. Un plan déjà en cours (blocSince) est gardé tel quel, sans redemander. */
 function zpOn(){ if(!zpAvail()) return false; const ok = zpR().ok; return ok === true || (ok === undefined && !!STATE.pomo.blocSince); }
 function zpCandidates(){ const t = todayStr(); return examGoals().filter(g=>g.targetDate && g.targetDate > t && zpPasses(g) > 0); }
-function zpAskNeeded(){ return zpAvail() && !zpOn() && zpR().ok === undefined && zpCandidates().length > 0; }
+/* 07/12 : après « Pas maintenant », on ne redemande que pour un examen qui n'était pas encore là (zr.no = examens déjà proposés). */
+function zpNewCands(){ const no = zpR().no || []; return zpCandidates().filter(g=>!no.includes(g.id)); }
+function zpAskNeeded(){ if(!zpAvail() || zpOn()) return false; const r = zpR(), ok = r.ok; if(ok === false && !Array.isArray(r.no)) r.no = zpCandidates().map(g=>g.id);   // refus d'avant le 07/12 : les examens déjà là comptent comme proposés
+  return ok === undefined ? zpCandidates().length > 0 : ok === false && zpNewCands().length > 0; }
+function zpWhere(){ return modOn('agenda') ? "l'Agenda" : "l'écran Jour"; }   // 07/12 : sans le module Agenda, le plan se gère depuis Jour
 function zpAsk(){
   if(!zpAskNeeded() || window.__qsHold || window.__zjU || zjBusy() || zjTabLocked('planning') || pomoRunning || !['today', 'planning'].includes(currentTab)) return;
   const ov = document.getElementById('overlay'); if(ov && ov.classList.contains('open')){ setTimeout(zpAsk, 1500); return; }
-  const c = zpCandidates().sort((a, b)=>a.targetDate.localeCompare(b.targetDate)), n = c.length, first = c[0], d = zpDays(todayStr(), first.targetDate);
+  const re = zpR().ok === false, c = (re ? zpNewCands() : zpCandidates()).sort((a, b)=>a.targetDate.localeCompare(b.targetDate)), n = c.length, first = c[0], d = zpDays(todayStr(), first.targetDate);
   openModal(`<div class="eyebrow">🎓 EXAMENS</div><h3>UN PLAN DE RÉVISION ?</h3>
-    <p style="color:var(--text-dim); margin:6px 0 12px; font-size:14px;">${n > 1 ? `Tu as ${n} examens avec une date et des chapitres` : `Ton examen « ${escapeHtml(first.name)} » a une date et des chapitres`} (le plus proche : ${escapeHtml(first.name)}, dans ${d} j). L'app peut en faire un plan : quoi réviser chaque jour, et si tu seras prêt à temps.</p>
-    <div class="zj-note">Rien n'est créé tant que tu ne dis pas oui. Tu pourras le créer plus tard depuis l'Agenda.</div>
+    <p style="color:var(--text-dim); margin:6px 0 12px; font-size:14px;">${re ? (n > 1 ? `${n} nouveaux examens ont une date et des chapitres` : `Nouvel examen : « ${escapeHtml(first.name)} » a une date et des chapitres`) : n > 1 ? `Tu as ${n} examens avec une date et des chapitres` : `Ton examen « ${escapeHtml(first.name)} » a une date et des chapitres`} (le plus proche : ${escapeHtml(first.name)}, dans ${d} j). L'app peut en faire un plan : quoi réviser chaque jour, et si tu seras prêt à temps.</p>
+    <div class="zj-note">Rien n'est créé tant que tu ne dis pas oui. Tu pourras le créer plus tard depuis ${zpWhere()}.</div>
     <button class="btn wide" style="margin-top:12px;" onclick="zpAnswer(true)">Oui, créer le plan</button>
     <div class="modal-actions zk-acts2"><button class="btn ghost" onclick="zpAnswer(false)">Pas maintenant</button></div>`);
 }
-function zpAnswer(yes){ zpR().ok = !!yes; queueSave(); closeModal(); render(); if(yes) showToast('PLAN DE RÉVISION', 'Plan créé', 'il est dans l\'Agenda et sur Jour', ''); }
+function zpAnswer(yes){ const r = zpR(); r.ok = !!yes; if(!yes) r.no = zpCandidates().map(g=>g.id); queueSave(); closeModal(); render(); if(yes) showToast('PLAN DE RÉVISION', 'Plan créé', modOn('agenda') ? 'il est dans l\'Agenda et sur Jour' : 'il est sur l\'écran Jour', ''); }
+/* 07/12 : « Gérer le plan ». Avec l'Agenda : l'onglet Agenda. Sans : le même panneau dans une fenêtre (ajouter, retirer, rythme, supprimer). */
+function zpManage(){
+  if(modOn('agenda') && !zjTabLocked('planning')){ switchTab('planning'); return; }
+  const h = zpPanelHtml(); if(!h) return;
+  openModal(`<div class="zp-modal">${h.replace(/margin-bottom:16px;/, 'margin-bottom:0;')}</div><div class="modal-actions"><button class="btn" onclick="closeModal()">Fermer</button></div>`);
+}
+function zpManageRefresh(){ if(document.querySelector('#overlay.open .zp-modal')) zpManage(); }
 function zpMax(){ const m = parseInt(STATE.pomo.blocMax); return m >= 1 && m <= 10 ? m : Math.max(2, Math.min(6, STATE.pomo.dailyGoal || 4)); }
 function zpSetMax(n){ STATE.pomo.blocMax = Math.max(1, Math.min(10, n)); queueSave(); closeModal(); render(); }
 function zpDays(a, b){ return Math.round((new Date(b + 'T12:00:00') - new Date(a + 'T12:00:00')) / 86400000); }
@@ -15603,15 +16006,16 @@ function zpGo(gid, cid, iid){
 function zpN(n, w){ return n + ' ' + w + (n > 1 ? 's' : ''); }
 /* 30/11 : modifier le plan à volonté. Retirer une étape = elle sort du plan (it.zpOff) mais reste dans la fiche de l'examen, XP intacte ;
    « Remettre » la remet. Ajouter une étape = un nouveau point dans un chapitre de l'examen. Supprimer le plan = il disparaît, examens et XP restent. */
-function zpDrop(gid, iid){ const {it} = examFind(gid, iid); if(!it) return; it.zpOff = true; queueSave(); closeModal(); render(); showToast('PLAN DE RÉVISION', 'Étape retirée du plan', 'elle reste dans la fiche de l\'examen · « Remettre » dans l\'Agenda', ''); }
-function zpRestore(){ let n = 0; examGoals().forEach(g=>((g.exam && g.exam.chapters) || []).forEach(c=>(c.items || []).forEach(it=>{ if(it.zpOff){ delete it.zpOff; n++; } }))); if(!n) return; queueSave(); render(); showToast('PLAN DE RÉVISION', n > 1 ? n + ' étapes remises dans le plan' : '1 étape remise dans le plan', '', ''); }
-function zpAddModal(gid){
+function zpDrop(gid, iid){ const {it} = examFind(gid, iid); if(!it) return; it.zpOff = true; queueSave(); closeModal(); render(); showToast('PLAN DE RÉVISION', 'Étape retirée du plan', 'elle reste dans la fiche de l\'examen · « Remettre » dans ' + zpWhere(), ''); }
+function zpRestore(){ let n = 0; examGoals().forEach(g=>((g.exam && g.exam.chapters) || []).forEach(c=>(c.items || []).forEach(it=>{ if(it.zpOff){ delete it.zpOff; n++; } }))); if(!n) return; queueSave(); render(); zpManageRefresh(); showToast('PLAN DE RÉVISION', n > 1 ? n + ' étapes remises dans le plan' : '1 étape remise dans le plan', '', ''); }
+function zpAddModal(gid, nm, kd){   // 07/12 : changer d'examen garde le nom et le type déjà saisis
   const gs = examGoals().filter(g=>g.exam && (g.exam.chapters || []).length);
   if(!gs.length){ showToast('PLAN DE RÉVISION', 'Ajoute d\'abord un chapitre', 'dans la fiche d\'un examen', ''); return; }
   const g = gs.find(x=>x.id === gid) || gs[0];
+  setTimeout(()=>{ const a = document.getElementById('zpAn'), k = document.getElementById('zpAk'); if(a && nm) a.value = nm; if(k && kd) k.value = kd; }, 0);
   openModal(`<div class="eyebrow">PLAN DE RÉVISION</div><h3>AJOUTER UNE ÉTAPE</h3>
     <div class="zp-note calm" style="margin-top:6px;">Une étape est un point à réviser, théorie ou exercices. Elle apparaît dans le plan et dans la fiche de l'examen.</div>
-    <div class="field-row"><label>Examen</label><select id="zpAx" onchange="zpAddModal(this.value)">${gs.map(x=>`<option value="${x.id}" ${x.id === g.id ? 'selected' : ''}>${escapeHtml(x.name)}</option>`).join('')}</select></div>
+    <div class="field-row"><label>Examen</label><select id="zpAx" onchange="zpAddModal(this.value, (document.getElementById('zpAn') || {}).value, (document.getElementById('zpAk') || {}).value)">${gs.map(x=>`<option value="${x.id}" ${x.id === g.id ? 'selected' : ''}>${escapeHtml(x.name)}</option>`).join('')}</select></div>
     <div class="field-row"><label>Chapitre</label><select id="zpAc">${g.exam.chapters.map(c=>`<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('')}</select></div>
     <div class="field-row"><label>Type</label><select id="zpAk"><option value="theorie">📖 Théorie</option><option value="exercice">✏️ Exercices</option></select></div>
     <div class="field-row"><label>Nom</label><input type="text" id="zpAn" maxlength="40" placeholder="ex : Ex. 4 p. 52"></div>
@@ -15624,9 +16028,9 @@ function zpAddGo(){
   (c.items = c.items || []).push({id: 'i' + examUid(), name, kind, lvl: 0}); queueSave(); closeModal(); render(); showToast('PLAN DE RÉVISION', 'Étape ajoutée', escapeHtml(g.name) + ' · ' + escapeHtml(c.name), '');
 }
 async function zpDelete(){
-  if(!(await confirmModal("Supprimer le plan de révision ? Tes examens, leurs chapitres et ton XP restent. Les quêtes du plan non faites sont retirées. Tu pourras le recréer depuis l'Agenda.", {title:'SUPPRIMER LE PLAN', confirmLabel:'Supprimer'}))) return;
+  if(!(await confirmModal("Supprimer le plan de révision ? Tes examens, leurs chapitres et ton XP restent. Les quêtes du plan non faites sont retirées. Tu pourras le recréer depuis " + zpWhere() + ".", {title:'SUPPRIMER LE PLAN', confirmLabel:'Supprimer'}))) return;
   STATE.tasks = STATE.tasks.filter(t=>!(t.zp && !t.done)); if(pomoLinkedTaskId && !STATE.tasks.some(t=>t.id === pomoLinkedTaskId)) pomoLinkedTaskId = null;
-  zpR().ok = false; STATE.pomo.blocSince = null; queueSave(); render(); showToast('PLAN DE RÉVISION', 'Plan supprimé', 'tu peux le recréer depuis l\'Agenda', '');
+  const r = zpR(); r.ok = false; r.no = zpCandidates().map(g=>g.id); STATE.pomo.blocSince = null; queueSave(); render(); showToast('PLAN DE RÉVISION', 'Plan supprimé', 'tu peux le recréer depuis ' + zpWhere(), '');
 }
 function zpStatus(P){
   if(P.short > 0 && P.shortEx && P.shortEx.revOnly) return {cls:'late', eve: true, txt:`⚠ Tout ne rentre plus avant ${escapeHtml(P.shortEx.g.name)} (dans ${P.shortEx.left} j). Le plan te donne d'abord les reprises, puis ce que tu n'as pas encore vu.`};
@@ -15639,6 +16043,11 @@ function zpStatus(P){
 }
 function zpName(P){ return P.E.length && P.E[0].left <= 21 ? 'Blocus' : 'Révisions'; }   // « blocus » = les 3 dernières semaines
 function zpTodayCard(){
+  if(zpAvail() && !zpOn() && !modOn('agenda')){   // 07/12 : sans Agenda, la proposition de plan reste ici
+    const n = zpCandidates().length; if(!n) return '';
+    return `<div class="today-card zp-card"><div class="today-card-title">EXAMENS · PLAN DE RÉVISION</div><div class="zp-note calm" style="margin-top:0;">${n > 1 ? n + ' examens ont' : '1 examen a'} une date et des chapitres. Un plan jour par jour ? Rien n'est créé sans ton accord.</div>
+      <button type="button" class="btn small" style="margin-top:8px;" onclick="zpAnswer(true)">Créer mon plan de révision</button></div>`;
+  }
   if(!zpOn() || zjTabLocked('planning')) return ''; const P = zpPlan(), exDay = examGoals().filter(g=>g.targetDate === P.t && !g.done).map(g=>escapeHtml(g.name)).join(', ');
   if(!P.E.length) return exDay ? `<div class="today-card zp-card"><div class="today-card-title">EXAMEN AUJOURD'HUI</div><div class="zp-note calm" style="margin-top:0;">🎓 ${exDay}</div></div>` : '';
   const rows = zpRows(P), left = P.left, st = zpStatus(P), first = P.E[0];
@@ -15646,7 +16055,7 @@ function zpTodayCard(){
   const head = P.rest ? (P.restWhy === 'catch' ? 'RATTRAPAGE · TU ES À JOUR' : P.restWhy === 'date' ? 'DATE OFF · RIEN DE PRÉVU' : 'JOUR OFF · RIEN DE PRÉVU') : left === 0 ? 'PLAN DU JOUR FAIT ✓' : `${zpN(nTodo, 'étape').toUpperCase()} AUJOURD'HUI${P.doneToday ? ` · ${P.doneToday} FAITE${P.doneToday > 1 ? 'S' : ''}` : ''}`;
   const over = !P.rest && left === 0, show = rows.slice(0, over ? 2 : 4);
   const time = [left > 0 && !P.rest ? `environ ${fmtHoursMin(P.minLeft)} de travail` : '', P.minToday ? `${fmtHoursMin(P.minToday)} passées aujourd'hui` : ''].filter(Boolean).join(' · ');
-  return `<div class="today-card zp-card"><div class="today-card-title" role="button" onclick="switchTab('planning')">${zpName(P).toUpperCase()} — ${escapeHtml(first.g.name).toUpperCase()} DANS ${first.left} J · ${head} ›</div>
+  return `<div class="today-card zp-card"><div class="today-card-title" role="button" onclick="zpManage()">${zpName(P).toUpperCase()} — ${escapeHtml(first.g.name).toUpperCase()} DANS ${first.left} J · ${head} ›</div>
     ${exDay ? `<div class="zp-note calm">🎓 Examen aujourd'hui : ${exDay}</div>` : ''}${P.missed && P.restWhy !== 'catchwork' ? `<div class="zp-note late">${P.missed} jour${P.missed > 1 ? 's' : ''} sans révision : ${zpR().c >= 0 ? 'ton jour de rattrapage les reprendra' : 'le plan s\'est recalculé'}.</div>` : ''}
     ${P.restWhy === 'catchwork' ? `<div class="zp-note late">Jour de rattrapage : tu as raté ${P.missed} jour${P.missed > 1 ? 's' : ''} cette semaine, voici de quoi revenir dans les temps.</div>` : ''}${P.rest ? `<div class="zp-note calm">${P.restWhy === 'catch' ? 'Jour de rattrapage, et tu es à jour : rien d\'obligatoire.' : 'Rien de prévu aujourd\'hui.'} Si tu veux prendre de l'avance :</div>` : over && show.length ? `<div class="zp-note ok">Tu as coché tout ce qui était prévu aujourd'hui. Si tu veux prendre de l'avance :</div>` : ''}
     ${show.map((r, k)=>`<div class="item zp-row"><i class="zp-bar" style="background:${r.e.col}"></i>
@@ -15704,7 +16113,7 @@ function zpPanelHtml(){
   return `<div class="panel full zp-panel" style="margin-bottom:16px;"><div class="c-tl"></div><div class="c-br"></div><div class="eyebrow">EXAMENS</div><h2>${zpName(P) === 'Blocus' ? 'Mon blocus' : 'Mon plan de révision'}</h2>
     <div class="sub">${P.missed ? `${P.missed} JOUR${P.missed > 1 ? 'S' : ''} SANS RÉVISION · LE PLAN S'EST RECALCULÉ` : 'CALCULÉ À PARTIR DE TES EXAMENS ET DES ÉTAPES QUE TU COCHES'}</div>
     ${P.E.map(e=>`<div class="zp-ex" role="button" onclick="modalExam('${e.g.id}')"><div class="zp-ex-h"><b><i style="background:${e.col}"></i>${escapeHtml(e.g.name)}</b><span>${zpFmt(e.g.targetDate)} · J-${e.left}</span></div>
-      <div class="zp-bar2"><i style="width:${examPct(e.g)}%; background:${e.col}"></i></div>
+      <div class="zp-bar2" data-bk="zp${e.g.id}"><i style="width:${examPct(e.g)}%; background:${e.col}"></i></div>
       <div class="zp-ex-f"><span>${examPct(e.g)} % prêt · ${zpN(e.passes, 'étape')} à faire · ${e.marge} j de marge</span><span class="${e.slack === null ? 'calm' : e.slack >= 0 ? 'ok' : 'late'}">${e.slack === null ? (P.pace.known ? 'aucune étape cochée' : 'rythme pas encore mesuré') : `prêt le ${zpFmt(e.ready)} · ${e.slack >= 0 ? (e.slack === 0 ? 'juste à temps' : e.slack + " j d'avance") : (-e.slack) + ' j de retard'}`}</span></div></div>`).join('')}
     ${P.skip.map(x=>`<div class="zp-skip" role="button" onclick="modalExam('${x.g.id}')">📚 ${escapeHtml(x.g.name)} : ${x.why} ›</div>`).join('')}
     <div class="today-card-title" style="margin-top:14px;">CE QUE TU FAIS, JOUR PAR JOUR</div>${zpDaysHtml(P, 7)}<button type="button" class="btn ghost small wide" style="margin-top:8px;" onclick="zpAllModal()">Voir tout le plan ›</button>
@@ -16238,7 +16647,7 @@ function render(){
       </div>
       <div class="xp-row">
         <span class="xp-label">XP</span>
-        <div class="xp-track"><div class="xp-fill" style="width:${hPct}%"></div></div>
+        <div class="xp-track" data-bk="hunter"><div class="xp-fill" style="width:${hPct}%"></div></div>
         <span class="xp-label">${STATE.hunterXP} / ${hXpNext}</span>
       </div>
     </div>
@@ -16258,12 +16667,13 @@ function render(){
       </div>
       <div class="xp-row">
         <span class="xp-label">XP</span>
-        <div class="xp-track"><div class="xp-fill" style="width:${hPct}%"></div></div>
+        <div class="xp-track" data-bk="hunter"><div class="xp-fill" style="width:${hPct}%"></div></div>
         <span class="xp-label">${STATE.hunterXP} / ${hXpNext}</span>
       </div>
     </div>
   `;
 
+  zkBarSnap(app);   // 08/12 : barres qui se remplissent
   app.innerHTML = `
     <div id="installHint" class="${zkBeta() ? 'ih-c' : ''}" style="${installHintText ? 'display:block' : ''}">${installHintText ? zkIHInner() : ''}</div>
     ${headBlock}
@@ -16279,6 +16689,7 @@ function render(){
   `;
   if(currentTab==='pomodoro') renderPomo();
   setupTabbarScrollFade();
+  zkBarPlay(app);
   try{ zmPost(); }catch(e){}   // 28/11 : ergonomie Monarque (repli des modules de Jour, bouton + qui ne cache rien)
   if(dayHeldNeedsUpdate()) setTimeout(checkDayHeld, 0);
   { const a = dayActions(); if(window.__zwActs !== undefined && window.__zwActs !== a){ try{ goalPushSoon(); }catch(e){} } window.__zwActs = a; }   // 14/11 : relances (démarrage, dernier appel) à jour dès la 1re action
@@ -16309,6 +16720,13 @@ function zkSetIcons(){
       background_color: '#05070c', theme_color: '#05070c',
       icons: [{src: icon192, sizes:'192x192', type:'image/png'}, {src: icon512, sizes:'512x512', type:'image/png'}],
     };
+    // 09/12 : raccourcis (appui long sur l'icône, Android). URL absolues : le manifeste est un blob.
+    try{ const sc = (e, bg)=>{ const c = document.createElement('canvas'); c.width = c.height = 96; const x = c.getContext('2d');
+        x.fillStyle = bg; x.beginPath(); x.arc(48, 48, 48, 0, Math.PI*2); x.fill(); x.font = '52px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(e, 48, 52); return c.toDataURL('image/png'); };
+      const u = g => new URL('./?go=' + g, location.href).href;
+      manifest.shortcuts = [['eau', 'Eau', 'Noter un verre', '💧', '#0d3a5c'], ['repas', 'Repas', 'Noter un repas', '🍽️', '#4a2a10'], ['seance', 'Séance', 'Noter ma séance', '🏋️', '#3a1530'], ['focus', 'Focus', 'Lancer un Focus', '⏱️', '#2a1d5c']]
+        .map(([g, n, d, e, bg])=>({name: n, short_name: n, description: d, url: u(g), icons: [{src: sc(e, bg), sizes: '96x96', type: 'image/png'}]}));
+    }catch(e){}
     document.getElementById('manifestLink').href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], {type:'application/json'}));
   }catch(e){}
 }
@@ -16441,6 +16859,11 @@ async function bootRest(){
     if(STATE.pendingWeeklyRecap){ STATE.pendingWeeklyRecap = false; queueSave(); setTimeout(()=>modalWeeklyRecap(), 400); }
   }catch(e){} }, 60000);
   setInterval(checkWaterReminder, 60000); checkWaterReminder();
+  // 09/12 : « Te revoilà » (même jour, après plusieurs heures)
+  zkGoParam(); zrcCheck(); zmrCheck();
+  setInterval(()=>{ if(document.visibilityState === 'visible'){ zrcSeen(); zmrCheck(); } }, 60000);   // zmrCheck : le moment peut changer app ouverte
+  document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState === 'visible'){ zrcCheck(); zmrCheck(); } else zrcSeen(); });
+  window.addEventListener('pagehide', zrcSeen);
   document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='visible') checkWaterReminder(); });
   if(STATE.pendingWeeklyRecap){
     STATE.pendingWeeklyRecap = false;

@@ -1,5 +1,120 @@
 # ZENKAI — build 78 (mise en ligne du 14/10/2026)
 
+## 09/12 — Carte des priorités, « Te revoilà », rappel du moment, toucher, raccourcis — index.html
+Remplace le zip du 08/12 (il contient aussi ses changements). `APP_VERSION = '2026-12-09'`.
+
+**Carte « Tes priorités du jour »**
+- Un seul ✎ (en haut, pour changer les priorités). Pour modifier une quête : toucher son nom.
+- Icône pomodoro ⏱ sur chaque priorité pas faite, comme dans Quêtes : ouvre Focus avec la quête liée.
+- Mode « 1 par moment » : un moment passé dont la priorité n'est pas faite affiche « à rattraper ».
+
+**Prochaine quête sans doublon**
+- Quand la carte des priorités est affichée, la Prochaine quête ne répète plus une priorité : elle montre la prochaine routine, quête planifiée ou repas.
+- S'il ne reste que des priorités : « ▲ Ta prochaine quête est dans tes priorités, plus haut » (touche = remonte à la carte). Rien ne disparaît.
+
+**« Te revoilà » (retour après 4 h ou plus, le même jour)**
+- Fenêtre : eau (+250 / +500 / +750 ml), repas pas encore notés (si Nutrition active), séance (si aucune notée), routines du jour à cocher. Rien d'obligatoire.
+- Pas le 1er jour, pas pendant l'initiation, pas si une autre fenêtre est ouverte. Désactivable : Réglages → Gameplay → « Le point au retour ».
+- L'heure de dernière visite est gardée sur l'appareil (`localStorage 'zk-seen'`).
+
+**Petit rappel du moment**
+- Mode « 1 par moment » : à l'ouverture, une fois par moment et par jour, une bande en haut (« ☀️ APRÈS-MIDI · TA PRIORITÉ … », « + 1 à rattraper »). Elle part seule après 8 s. ⏱ = pomodoro sur la quête, toucher = aller à la carte.
+
+**Réaction au toucher**
+- Boutons, cases et lignes cliquables s'enfoncent légèrement à l'appui (propriété `scale`, coupée si « réduire les animations »).
+- Réglages → Gameplay → « Vibrations » : coupe toutes les vibrations de l'app (elles existaient déjà, courtes). Sur iPhone, le navigateur ne vibre jamais.
+
+**Carte d'initiation : une seule carte, une chose à la fois**
+- La carte montre ce qu'il faut faire maintenant (« Maintenant : … »), puis la suite en une ligne (« Ensuite : un pomodoro, puis ta première séance »). Tout est calculé à partir des réponses du démarrage et des modules actifs : rien d'écrit en dur pour un profil.
+- Les objectifs notés « Plus tard » au démarrage deviennent les quêtes de la carte (« Complète « … » », +10 XP chacun). La carte « À préciser » n'apparaît plus pendant l'initiation. Elle revient ensuite pour ce qui reste.
+- « Crée ton premier objectif » n'est plus demandé quand des objectifs attendent d'être complétés. « Prochain déblocage » dit « complète « … » ».
+- « Tiens ta première journée » n'est plus dans la carte : la barre Journée tenue, juste en dessous, le montre déjà. La quête compte toujours.
+- Parcours « examens » et « projet » : un premier pomodoro est demandé une fois Focus ouvert.
+- Après l'initiation, les quêtes liées aux réponses qui n'ont pas été faites (séance, pomodoro, livre, repas…) passent dans « ⭐ Quêtes bonus », avant les bonus généraux. Avant, elles disparaissaient.
+- Le lien « ⚙ Choisir mes modules » quitte la carte (toujours dans Réglages ⚙ → Gameplay).
+- **Fin de l'initiation : quand tes quêtes sont faites.** Avant, elle finissait dès que les 3 onglets étaient ouverts, même s'il restait des objectifs « plus tard » ou la séance du parcours. Maintenant il faut : les quêtes de tes réponses (examen, séance, livre, repas, eau, pomodoro…), les objectifs « plus tard » complétés ou retirés, et une journée tenue. Alors « Initiation terminée » (+30 XP). Les onglets, eux, s'ouvrent toujours au même rythme.
+- En-tête de la carte : « ÉTAPES n/total » pendant l'initiation (faites / à faire, journée tenue comprise), au lieu de « DÉBLOCAGES n/3 ».
+- ✕ à droite d'un objectif « plus tard » : le retirer, après confirmation. Si ton parcours ou un onglet en a besoin, la confirmation le dit (« Ta quête deviendra « Ajoute ton premier examen » »).
+- « Voir toutes les étapes » : « TES QUÊTES » (toutes, dans l'ordre), puis « CE QUI S'OUVRE », et un lien « Masquer l'initiation ». « Tout ouvrir maintenant » n'apparaît que tant qu'un onglet reste fermé.
+- Les onglets tous ouverts, les anciens rappels du début (bannière « priorités de demain », fenêtres du moment) suivent la règle d'après l'initiation, même si elle n'est pas finie.
+- Vérifié automatiquement sur 57 combinaisons (1, 2 ou 3 parcours ; objectifs remplis, « plus tard » ou retirés) : l'initiation ne finit jamais avec une quête en attente, ne reste jamais bloquée sans rien à faire, l'en-tête correspond toujours aux pastilles.
+- Vérifié automatiquement sur 46 combinaisons de réponses (1, 2 ou 3 parcours, objectifs remplis ou « plus tard ») : jamais de quête en double, jamais une chose déjà faite, toujours une quête pour l'onglet suivant, aucun texte cassé. Sur l'écran Jour du 1er jour, les tâches commencent à 636 px au lieu de 914.
+
+**Raccourcis écran d'accueil (Android)**
+- Appui long sur l'icône de l'app installée : Eau, Repas, Séance, Focus (`?go=eau|repas|seance|focus`).
+- Il faudra peut-être désinstaller puis réinstaller l'app pour que les raccourcis apparaissent. iPhone : pas de raccourcis pour les apps web.
+
+**Vérification complète (corrections du même jour)**
+- Réaction au toucher : la règle ne remplace plus les transitions déjà posées sur les boutons et les cases (couleur, case qui se coche).
+- Réaction au toucher : les grands boutons s'enfoncent à peine (98,5 %), et les cartes entières cliquables (initiation, prière) ne bougent plus quand on touche un bouton à l'intérieur.
+- « Te revoilà » ne s'ouvre pas pendant une séance guidée ni pendant un Focus en cours. Le rappel du moment attend la fin d'une séance guidée, sans s'empiler.
+- Prochaine quête : la « première action » du démarrage n'est plus répétée si elle est aussi une priorité.
+- Vocabulaire unifié sur « priorités » : quête bonus « Fixe tes priorités de demain », bannière et notification du soir « Tes priorités de demain ? », bouton « Fixer mes priorités de demain », guide, boss Voleur de Matins (« une de tes priorités du jour »).
+- Initiation : un examen noté « Plus tard » au démarrage donne la quête « Complète « nom » » (au lieu de « Ajoute ton premier examen »), qui ouvre ce même examen. « Prochain déblocage » dit la même chose. « À préciser » d'un examen : « Il manque les chapitres et la date » (au lieu de « la cible »).
+- « ROUTINES (1 restante) » au singulier.
+- « À préciser » : un objectif complété depuis la carte en disparaît tout de suite. Avant, il restait affiché jusqu'au rendu suivant, et « Compléter » sur la ligne restante pouvait ouvrir l'autre objectif.
+- Démarrage, objectif sport : « 12 séances ce mois » (ou « 3 séances cette semaine ») pré-remplit la cible et l'échéance du formulaire. Avant, il fallait réécrire le chiffre déjà tapé.
+
+**Comment vérifier**
+1. Jour avec des priorités « 1 par moment » : un seul ✎, ⏱ sur chaque priorité pas faite, « à rattraper » sur les moments passés ; la Prochaine quête ne répète pas la priorité.
+2. Toucher le nom d'une priorité → fenêtre de modification. ⏱ → onglet Focus, quête liée (comme dans Quêtes).
+3. Ouvrir l'app le matin, revenir 4 h plus tard → « Te revoilà ». +500 ml met la barre à jour ; cocher une routine la valide.
+4. Changer de moment (12 h, 18 h) puis rouvrir l'app → la bande en haut, une seule fois.
+5. Réglages → Gameplay : « Vibrations » et « Le point au retour ».
+6. Android, app installée : appui long sur l'icône → 4 raccourcis.
+7. Démarrage « Reprendre le sport », objectif « 12 séances ce mois » : le formulaire arrive avec 12 et la fin du mois. « Plus tard », puis « Compléter » depuis Jour : la ligne disparaît dès l'enregistrement.
+8. Nouveau compte (bêta), « examens » + « sport », les 2 objectifs en « Plus tard » : la carte dit « Maintenant : fais ta première action. Ensuite : tes 2 objectifs à compléter… » ; pas de carte « À préciser ». Après la 1re action : les 2 objectifs dans la carte. Toucher « 12 séances ce mois » → formulaire rempli → Ajouter → +10 XP, la ligne part.
+9. Même compte : ✕ sur l'objectif examen → la confirmation annonce « Ajoute ton premier examen » ; Retirer → la carte le demande. Faire ensuite l'examen, un pomodoro, la séance et tenir la journée → toast « INITIATION TERMINÉE +30 XP », la carte disparaît. Tant qu'il reste une quête, la carte reste, même avec les 3 onglets ouverts.
+10. Console : zéro erreur JS au chargement.
+
+## 08/12 — Priorités par moment, barres qui se remplissent, moment « Journée tenue » — index.html
+Remplace le zip du 07/12 (il contient aussi ses corrections).
+
+**Priorités du jour (3 non-négociables ou 1 par moment)**
+- Fenêtre « TES PRIORITÉS » : ligne « Choisir » sur Jour, 🌙 dans Quêtes, ou la bannière du soir.
+  - En haut : Aujourd'hui / Demain (par défaut : aujourd'hui avant 18 h, demain après).
+  - Mode : « 🌟 3 non-négociables » (comme avant) ou « 🌗 1 par moment » : coche une quête, puis Matin / Après-midi / Soir sous la quête (un seul par moment ; choisir un moment déjà pris échange les deux).
+- Jour : carte « Tes priorités du jour » (« EN 3 MOMENTS · x/3 » ou « NON-NÉGOCIABLES · x/3 »), le moment en cours marqué « maintenant », ✎ pour changer. Sans priorité : une ligne « Choisir » (✕ = pas aujourd'hui), cachée le 1er jour et pendant l'initiation.
+- Prochaine quête : « PRIORITÉ DU MATIN / DE L'APRÈS-MIDI / DU SOIR » (celle du moment en cours d'abord).
+- Fixer demain ne fait plus disparaître les priorités d'aujourd'hui (avant : la carte du jour disparaissait dès qu'on choisissait demain le soir).
+- Une priorité faite compte pour la journée tenue (déjà le cas pour toute quête : rien de plus, pas de double compte). Aucun nouveau rappel par moment (horaires encore à valider).
+
+**Barres qui se remplissent**
+- Objectifs, compétences, XP du chasseur, plan de révision : une barre qui a monté se remplit (0,9 s) au lieu de sauter, y compris en revenant plus tard sur l'onglet et dans la fiche d'examen. Une barre qui baisse change sans animation.
+
+**Objectif qui avance, dans l'écran « Validé »**
+- Quand tu finis une étape d'objectif ou une étape de révision d'examen, l'écran « Validé » montre la barre de l'objectif : « 🎯 Examen de maths 37 % → 40 % », la part de cette étape se remplit en blanc, avec « 12/30 étapes de révision ». Même chose pour « ÉTAPE 2/5 FRANCHIE » et « CHAPITRE TERMINÉ ».
+- Une étape de révision simple a maintenant son écran « RÉVISION » (1,6 s ; avant : seulement l'onde autour de la case).
+- Le bandeau en bas de l'écran essayé dans la première version du 08/12 est retiré.
+
+**Journée tenue**
+- Pas de changement : la notification « JOURNÉE TENUE » reste comme avant (l'écran doré essayé dans la première version du 08/12 est retiré).
+
+**Glisser entre les onglets**
+- Glisser le doigt de côté au milieu de l'écran : la page suit le doigt ; lâché après ¼ de largeur (ou geste rapide), l'onglet voisin arrive par le côté, sinon la page revient. Dans Quêtes et Progrès, les sous-onglets passent d'abord, puis l'onglet principal voisin (ordre de la barre du bas, onglets verrouillés sautés). Au bout de la barre : effet élastique.
+- Ignoré : départ à moins de 24 px du bord (geste retour du téléphone), champs de saisie, zones qui défilent de côté, sélecteur de l'armée des ombres, carte de chasseur, fenêtre ou écran « Validé » ouverts. Avant : seulement entre sous-onglets, sans suivre le doigt.
+
+**Autre**
+- APP_VERSION = '2026-12-08' (affichée dans les retours des bêta-testeurs).
+
+**Comment vérifier (téléphone)**
+0. Glisse de droite à gauche au milieu de Jour : Quêtes arrive ; continue : Routines, Objectifs, Sport, Agenda… Un geste court ou parti du bord ne change rien.
+1. Jour → « Choisir » → « 1 par moment » → coche 3 quêtes, règle leur moment → Valider : la carte apparaît, le moment en cours est marqué.
+2. Coche une étape de révision d'un examen, ou une étape d'objectif : l'écran « Validé » montre « 🎯 objectif x % → y % » et la barre avance. Va sur Quêtes → Objectifs : la barre se remplit.
+3. Atteins ton minimum du jour : simple notification « JOURNÉE TENUE », comme avant.
+4. Après 18 h, choisis les priorités de demain : celles d'aujourd'hui restent sur Jour.
+
+## 07/12 — Plan de révision sans Agenda, XP Focus sans double compte — index.html
+- XP Focus (tous les styles) : le bonus Focus du Pomodoro (30/11) fait monter la compétence Focus, mais ne compte plus une 2e fois pour le niveau de chasseur, l'XP totale ni « XP gagnée » du jour. Avant : une session liée à une quête comptait double pour le rang (25 min = 40 XP au lieu de 20). `addSkillXP(key, xp, null, true)` = compétence seule.
+- Plan de révision sans le module Agenda (l'onglet Agenda n'existe pas) :
+  - après « Pas maintenant » ou « Supprimer le plan », la carte « Créer mon plan de révision » est sur l'écran Jour (avant : nulle part) ;
+  - le titre de la carte du plan sur Jour ouvre « Gérer le plan » : le panneau de l'Agenda dans une fenêtre (Mon rythme, + Ajouter une étape, Remettre, Supprimer le plan). Avec l'Agenda, il ouvre l'Agenda comme avant (avant, sans Agenda, ce titre ne menait nulle part) ;
+  - les textes disent « depuis l'écran Jour » au lieu de « depuis l'Agenda » quand l'Agenda est éteint.
+- Après « Pas maintenant », la question revient une fois si un NOUVEL examen avec date et chapitres apparaît (« Nouvel examen : … »), jamais pour ceux déjà proposés (`STATE.pomo.zr.no`). Un refus fait avec la version du 30/11 ne relance rien pour les examens déjà là.
+- « hors plan » n'apparaît dans la fiche de l'examen que si un plan est en cours.
+- « Ajouter une étape » : changer d'examen garde le nom et le type déjà saisis.
+- À vérifier (module Agenda éteint) : créer un examen avec date et chapitres → « Pas maintenant » → la carte est sur Jour ; « Créer mon plan » → toucher le titre de la carte du plan → la fenêtre de gestion ; finir une session de focus liée à une quête → le niveau de chasseur prend l'XP une seule fois, Focus et la compétence de la quête montent.
+
 ## 30/11 — XP Focus à chaque session, plan de révision sur demande — index.html
 - Pomodoro (tous les styles) : chaque session terminée donne aussi de l'XP à la compétence Focus, en plus de celle de la quête, de l'examen ou du livre liés (avant : Focus ne recevait l'XP que si c'était la compétence choisie et qu'aucune quête n'était liée). Même montant que la session (combo compris). Si la compétence de la session est déjà Focus, rien n'est ajouté (pas de doublon). Le bonus de cycle reste sur la compétence de la session. L'XP totale et du jour comptent les deux : une session liée à une quête rapporte donc 2 × l'XP de la session au total. « Monte avec » (Stats) cite « sessions de focus » pour Focus ; l'écran Focus affiche « XP VERS : Apprentissage + Focus ».
 - Plan de blocus / de révision (bêta) : il ne se crée plus tout seul. Quand un examen a une date et des chapitres, une fenêtre « Un plan de révision ? » demande : « Oui, créer le plan » ou « Pas maintenant ». Sans oui, rien n'est calculé : ni carte sur Jour, ni étapes dans l'Agenda, ni quêtes du plan. Après « Pas maintenant », l'Agenda garde une carte « Créer mon plan de révision ». La fenêtre n'apparaît que sur Jour ou Agenda, jamais pendant une session ni pendant l'initiation. Un plan déjà en cours est gardé sans redemander. Réglage : `STATE.pomo.zr.ok` (true = accepté, false = refusé, absent = pas encore demandé).
