@@ -1,7 +1,108 @@
 # ZENKAI — build 78 (mise en ligne du 14/10/2026)
 
-## 09/12 — Carte des priorités, « Te revoilà », rappel du moment, toucher, raccourcis — index.html
+## 10/12 — Prière en 1 toucher, blocus : matières du jour et échange de jours, mini-timer Focus sur PC — index.html
+
+**Prière en 1 toucher** (`prTap`)
+- Toucher une prière la note directement : ✓ à l'heure, ou ↺ rattrapée si la prière suivante a déjà commencé. Re-toucher : l'autre état, puis « pas encore ». Plus de fenêtre à ouvrir.
+- Une prière dont l'heure n'est pas arrivée ne se coche pas (message « pas encore l'heure »).
+- La case « 🕌 PRIÈRE » à côté de l'Agenda : s'il y a une prière à noter, elle affiche « ✓ Maghrib · touche : faite » et un toucher la note. Sinon, elle ouvre la carte comme avant.
+
+**Blocus : les matières du jour, et échanger deux jours** (`zpSwapModal`, `zpSwap`, `zpForce`, `zpR().sw`)
+- Chaque jour du plan (Agenda, « Tout mon plan ») et la carte Blocus de Jour montrent d'abord les matières du jour (pastille de couleur + nom).
+- Bouton ⇄ : choisir un autre jour des 2 semaines à venir. Les matières des deux jours s'échangent, avec leurs étapes (marche aussi avec 2 matières par jour). Les jours aux mêmes matières ne sont pas proposés.
+- Le plan se recalcule chaque jour : l'échange est gardé comme « ce jour-là, ces matières-là » et marqué « échangé ». « ↺ Remettre comme avant » dans la même fenêtre l'annule.
+- Limite : si une matière est déjà finie à la date choisie (le plan la répartit sur les jours d'avant), ce jour-là garde les autres matières.
+
+**Mini-timer Focus (PC, Chrome ou Edge)** (`zpipOpen`)
+- Focus → bouton ⧉ : une petite fenêtre (temps restant, FOCUS/PAUSE, intention, Pause/Démarrer, ↩ retour à l'app) reste au-dessus de toutes les fenêtres, même hors du navigateur.
+- Elle avance seule, même quand l'onglet ZENKAI est caché, et termine la session à l'heure.
+- Le bouton n'apparaît pas sur téléphone, ni dans les navigateurs qui n'ont pas cette fonction (Firefox, Safari).
+
+**Tests**
+1. Prière ouverte : toucher Dhuhr (passée) → ✓ ; re-toucher → ↺ ; re-toucher → vide. Toucher Icha avant l'heure → « pas encore l'heure ».
+2. Agenda avec une plage en cours, une prière passée non notée : la case « 🕌 PRIÈRE » affiche « ✓ Nom » ; un toucher → notée.
+3. Blocus : sous « Aujourd'hui », les matières du jour ; ⇄ → choisir samedi → les matières d'aujourd'hui et de samedi sont échangées, les étapes d'aujourd'hui changent de matière. ⇄ → « Remettre comme avant ».
+4. Sur PC (Chrome/Edge) : Focus → ⧉ → la petite fenêtre s'ouvre ; aller dans une autre application : elle reste visible et le temps défile. Pause depuis la petite fenêtre → le Focus de l'app est en pause aussi.
+
+## 09/12 (2) — Une seule série sur Jour, habitude acquise, « Après quoi ? », pause déclarée — index.html, netlify/functions/send-reminders.js
+
+**Une seule série sur Jour**
+- Retiré de Jour : la pastille « N j de série » de l'en-tête, les 🔥 des routines, de « Prochaine routine » et du titre Lecture (« · N J DE SUITE »).
+- La seule série affichée sur Jour est le 🔥 de la barre « Journée tenue ». L'avertissement « ⚠ raté la dernière fois : pas deux » reste.
+- Les séries de chaque routine restent visibles dans l'onglet Quêtes et dans la fiche de la routine.
+
+**Habitude acquise** (`zaqEligible`, `zaqAnswer`, `zaqCheck`, champs `r.acq`, `r.autoQ`, `r.autoAskD`, `r.acqKept`)
+- À partir de 30 jours de série, toutes les 2 semaines, après avoir coché une routine quotidienne : « « Nom » : tu le fais sans y penser ? » (1 à 5), en bas de la carte Routines. ✕ = pas maintenant (reposée 2 semaines plus tard).
+- Deux réponses de suite à 4 ou 5 → fenêtre « SYSTÈME // HABITUDE ACQUISE ». « La garder dans ma liste » annule et ne repose plus la question.
+- Une habitude acquise passe dans la ligne repliée « ✓ ACQUISES · n » (toucher pour déplier et cocher). Elle compte toujours pour la journée tenue, mais n'a plus de rappel, plus d'avertissement « pas deux », ni de pénalité (retard ou série rompue).
+- Perdue après 7 jours prévus sans la cocher (jours de repos et de pause non comptés) : elle revient dans la liste avec son rappel, et la question repart de zéro.
+
+**« Après quoi ? »** (`r.after`, `zancFieldHtml`)
+- Formulaire de routine → « + Plus d'options » → « Après quoi ? (facultatif) » : Au réveil, Après Fajr, Après Isha, En rentrant, Avant de dormir, ✎ Autre (texte libre). Re-toucher la puce sélectionnée l'enlève.
+- Affiché sous le nom de la routine (« Après Isha · 21:30 ») et repris dans le texte du rappel (« Après Isha · Étirements — dans 30 min »).
+
+**Pause déclarée** (`STATE.pauses = [{from, to, why}]`, `zpsOn`, `modalPause`)
+- Toucher la barre « Journée tenue » → « ⏸ Je fais une pause » : raison (Malade, Voyage, Examens, Autre), durée (1, 2, 3, 5 ou 7 j), à partir d'aujourd'hui. 14 jours de pause au plus par mois.
+- Pendant la pause : barre bleue « ⏸ PAUSE · MALADE · J1/3 · 🧊 N j » avec « Reprendre » ; « 🧊 série gelée » à la place de « pas deux ».
+- Les jours de pause ne cassent aucune série (routines, journée tenue) et ne comptent pas comme une absence (pas de « Te revoilà » juste après une pause). Pas de pénalité (eau, Focus, série rompue, retard). Ce qu'on coche compte normalement.
+- Aucun rappel, dans l'app comme sur le serveur, sauf la prière et la fin d'un pomodoro lancé. Le serveur reçoit les pauses (`state.pz`) et compte l'absence à partir de la fin de la pause.
+- Le lendemain d'une pause, pas de faux « raté la dernière fois » : un jour de pause ne compte pas comme un raté.
+- « Reprendre » termine la pause hier (ou l'annule si elle commençait aujourd'hui). Le lendemain de la fin : toast « Pause terminée · Tes séries sont intactes ».
+
+**Tests**
+1. Jour : plus de « j de série » dans l'en-tête, plus de 🔥 dans les routines ni dans « Prochaine routine ». Quêtes → Routines : les 🔥 sont toujours là.
+2. Modifier une routine → « + Plus d'options » → choisir « Après Isha » → Enregistrer : sur Jour, « Après Isha » en violet sous le nom. Rouvrir, re-toucher « Après Isha », Enregistrer : il disparaît. Essayer « ✎ Autre » avec un texte.
+3. Toucher la barre « Journée tenue » → « Je fais une pause » → Malade, 3 j → la barre devient bleue « ⏸ PAUSE · MALADE · J1/3 ». Le lendemain, la série 🧊 n'a pas bougé. « Reprendre » → la barre redevient normale.
+4. Pause en cours : aucune notification de routine, de plage ni d'objectif (la prière sonne toujours).
+5. Rouvrir la pause après 14 jours utilisés dans le mois : message « Tu as déjà utilisé tes 14 jours ».
+6. Habitude acquise (long à tester en vrai : 30 jours de série). Dans labo.html ou la console : mettre `streak = 30` à une routine non cochée, `autoQ = [{d:'2026-11-25', v:4}]`, `autoAskD = '2026-11-25'`, la cocher → la question apparaît ; répondre 4 → fenêtre « Habitude acquise », la routine passe dans « ✓ ACQUISES ».
+
+## 09/12 — Carte des priorités, « Te revoilà », rappel du moment, toucher, raccourcis, rappels après une absence, Focus dans le sens horaire, Focus et calendrier sur PC — index.html, netlify/functions/send-reminders.js, netlify/functions/subscribe.js
 Remplace le zip du 08/12 (il contient aussi ses changements). `APP_VERSION = '2026-12-09'`.
+
+**Rappels après une absence (serveur)**
+- L'app envoie au serveur le dernier jour où elle a été ouverte (aussi quand on la rouvre sans la recharger). Avec plusieurs appareils, le plus récent compte : ouvrir l'app sur le PC suffit pour que le téléphone ne te croie pas absent.
+- Jours 2 et 3 sans ouvrir l'app : rappels habituels gardés (c'est le jour « ne rate pas deux fois »), plus un message le 2e jour vers 10 h : « Hier n'a pas compté. Ne rate pas deux fois : reviens aujourd'hui, « ta routine » pour commencer. »
+- À partir du 4e jour : plus aucun rappel de routine, de plage ni d'objectif. Un seul message le 4e jour (« Reprends petit… »), le 7e (« Ton rang n'a pas bougé… ») et le 14e (« Dernier rappel : je me tais jusqu'à ton retour »), puis silence.
+- Dès que l'app est rouverte, tout repart comme avant. Les anciennes versions de l'app (sans date d'ouverture) gardent les rappels habituels.
+- La routine citée est une routine quotidienne prévue tous les jours (celle qui a la plus longue série en cours).
+
+**Séances guidées : revenir en arrière**
+- Sport : « ↶ Revenir à la série 2 » (ou « · Squat » si c'est l'exercice d'avant) sous les boutons, pendant une série, un repos et sur l'écran de fin. La série notée est annulée et ses valeurs restent affichées pour la corriger.
+- Routine à étapes : « ↶ Étape précédente ».
+
+**Focus**
+- Cadran : le petit carré gris qui suivait le point lumineux a disparu (le halo du point était coupé en carré).
+- Eau : une icône bouteille (module Eau actif) dans la rangée de boutons du Focus, en haut à droite du plein écran, et à côté de −30 s / +30 s pendant le repos d'une séance guidée. Elle ouvre l'écran d'eau (+250 / +500 / +750 ml) par-dessus, sans arrêter le minuteur ni le repos.
+- Le cadran tourne dans le sens des aiguilles d'une montre : le point part de midi et l'arc restant se vide derrière lui (onglet et plein écran).
+- Focus strict retiré (bouton, ligne de stats). Un Focus strict déjà activé est coupé au chargement. Le boss Seigneur du Scroll demande maintenant « une session entière sans quitter l'app ».
+- Sur PC, Focus prend la même largeur que les autres onglets (avant : une colonne de 420 px au milieu de l'écran). Toujours une seule colonne : boss, invocations, armée des ombres et « Mes heures » s'élargissent ; le cadran garde sa taille, et la saisie « Cette session, je vais… », Démarrer / Pause et Options restent groupés sous le cadran (460 px max). Rien ne change sur téléphone ni en plein écran.
+
+**Agenda**
+- Sur PC, les cases du calendrier « Mon mois » font 52 px de haut au lieu d'être carrées (99 px) : le mois tient sur un écran (276 px au lieu d'environ 620). Sur téléphone, elles restent carrées.
+
+**Sport : bibliothèque d'exercices**
+- 111 exercices reconnus, même écrits autrement (alias : « DC », « RDL », « OHP », « chin-up », « squat bulgare », « tirage dorsal », « biceps machine »…). Chaque exercice a ses muscles principaux et secondaires, parmi 15 groupes (dont trapèzes, lombaires, adducteurs, arrière d'épaule). Un muscle qui ne fait que stabiliser un peu ne compte pas.
+- Ajoutés le 09/12 (2e passe) : Crunch à la poulie (avec son propre nom, plus un alias de Crunch), crunch inversé, crunch obliques, bicycle crunch, toes to bar, hollow body, dead bug, V-up, essuie-glaces, flexion latérale, Pallof press, bûcheron / rotation buste, tirage bras tendus, rowing buste appuyé / machine, rack pull, soulevé de terre trap bar, front lever, landmine press, Y raise, rotation externe, équilibre sur les mains, curl inversé, Zottman, araignée, bayésien, squat sumo, fentes latérales, chaise, glute ham raise, pull-through, reverse hyper, wall ball, Turkish get-up, poussée de traîneau, battle rope, corde à sauter, jumping jacks.
+- Sources, en 3 niveaux : (1) free-exercise-db, base publique de ~870 exercices, pour la plupart des entrées ; (2) résumés d'études EMG (pas les articles complets) : squat pieds larges (McCaw & Melrose 1999, Paoli 2009), trap bar vs barre droite, curl en prise pronation / neutre, abdos (haut et bas du grand droit ensemble) ; (3) anatomie fonctionnelle, sans source directe : hollow body, essuie-glaces, fentes latérales, chaise, wall ball, front lever, Y raise. Aucune étude trouvée sur le crunch à la poulie lui-même : abdos seuls, comme la base. Corde à sauter et reverse hyper s'écartent de la base (mollets, fessiers en principal) : jugement, confiance moyenne. « Rotation externe » allume l'arrière d'épaule par approximation. ExRx n'a pas pu être lu (accès refusé) et n'est plus cité.
+- Corrigé : « Presse à épaules » était compté comme « Presse à cuisses ». « Reverse curl » / « curl inversé » passe de Curl poignets (avant-bras seul) à Curl inversé (biceps + avant-bras).
+
+**Sport : ajouter un exercice (nouveau panneau)**
+- « + Ajouter un exercice » ouvre un panneau dans la séance, à la place de la petite liste noire du téléphone (supprimée).
+- Sans rien taper : tes exercices habituels avec ta dernière perf (« Dernière fois : 3 × 8 · 60 kg »). Dès qu'un exercice est dans la séance : d'abord ceux que tu fais d'habitude avec lui (« Souvent avec Développé couché »). Un nouveau sans historique voit « Pour commencer » (pompes, squat, développé couché, tractions, gainage, fentes, course).
+- En tapant : nom, alias, abréviation (dc, rdl, ohp, sdt, hspu…), accents oubliés, mots dans le désordre, « l' » / « de » ignorés, et une ou deux fautes de frappe (« tracion » → Tractions). Tes exercices passent avant ceux de la bibliothèque ; ton exercice est aussi trouvé par les alias de la bibliothèque (ton « DC » sort en tapant « développé couché »).
+- Une ligne de muscles qui défile (« Tout », Pectoraux, Épaules…) : filtre seul (« Abdos · tes exercices » puis les autres) ou combiné avec la recherche.
+- Rien trouvé : « Créer « … » » avec les muscles au choix, facultatif (1 tap = principal ●, 2 = secondaire ◐, 3 = retiré ; si seulement des secondaires, le premier devient principal). Ces muscles sont enregistrés dans les réglages (synchronisés) et comptent dans « Muscles de la semaine ».
+- Toucher un exercice l'ajoute avec ta meilleure perf pré-remplie : la ligne passe au vert ✓, puis « ✓ Ajouté : … ». Le panneau reste ouvert pour enchaîner et ne bouge pas sous le doigt. Les exercices à distance (course, vélo, natation…) s'ajoutent en mode Distance. ✕ en haut replie le panneau.
+- Style Monarque : panneau en verre sombre, bord violet → émeraude, loupe dessinée, muscles en pastilles, en-têtes de section avec la barre violet → vert. Chaque ligne a une pastille de 3 lettres du muscle principal (PEC, DOS, QUA, ABS…), teintée par famille : violet = poussée, bleu = tirage, or = jambes, vert = tronc. La dernière perf est en vert, avec « hier » / « il y a 3 j » à droite.
+- Un muscle tapé dans la recherche écarte les exercices qui ne le travaillent pas (« presse pecs » ne propose plus Presse à cuisses).
+
+- **Muscles de la semaine**, dans le bilan « Ta semaine » (s'il y a eu au moins une séance) : un bloc « MUSCLES TRAVAILLÉS » montre le corps de face et de dos, et « Le plus : Épaules · Triceps · Pectoraux ». Le toucher (« Détail › ») ouvre « Sport // Muscles » :
+  - le corps sur fond lumineux, « FACE » / « DOS » ; chaque muscle travaillé se voit (ambre clair), le plus travaillé est rouge vif, gris = pas travaillé ;
+  - un muscle s'allume en entier (toutes les zones des abdos ensemble, etc.) ;
+  - le podium #1 #2 #3 (séries de la semaine), « Pas travaillé » en pastilles, les exercices inconnus (pas comptés), « Détail par muscle » replié, et « ‹ Bilan » pour revenir.
+- Rien d'autre dans l'app : on le voit dans le bilan du lundi, ou en allant le chercher.
+- Tuiles du bilan aux couleurs Monarque (verre violet, chiffres blancs).
 
 **Carte « Tes priorités du jour »**
 - Un seul ✎ (en haut, pour changer les priorités). Pour modifier une quête : toucher son nom.
@@ -12,8 +113,13 @@ Remplace le zip du 08/12 (il contient aussi ses changements). `APP_VERSION = '20
 - Quand la carte des priorités est affichée, la Prochaine quête ne répète plus une priorité : elle montre la prochaine routine, quête planifiée ou repas.
 - S'il ne reste que des priorités : « ▲ Ta prochaine quête est dans tes priorités, plus haut » (touche = remonte à la carte). Rien ne disparaît.
 
-**« Te revoilà » (retour après 4 h ou plus, le même jour)**
-- Fenêtre : eau (+250 / +500 / +750 ml), repas pas encore notés (si Nutrition active), séance (si aucune notée), routines du jour à cocher. Rien d'obligatoire.
+**« Te revoilà » (retour après 4 h ou plus, le même jour)** — refait le 09/12 (2), puis tenu sur UN écran le 09/12 (3)
+- Tout est visible sans défiler : 620 px sur un écran de 844 ; même sur un petit écran (360×640) avec 8 routines et 4 repas. Un seul bouton, en haut à droite : « Passer », qui devient « C'est noté ✓ » dès qu'on a coché ou ajouté quelque chose. Titre et sous-titre comme avant. Grand écran : noms des routines en entier (2 lignes) ; petit écran : une ligne, coupée avec « … ».
+- Routines du jour en grille de 2, cochées sur place : rond qui se remplit en vert avec le ✓ qui se dessine, onde, « +XP » qui monte. Toutes faites → la carte passe au vert, « Toutes faites ✓ » avec un éclat.
+- Eau en un tap : +150, +250, +330, +500 ajoutent directement ; la case « ml » + bouton bleu pour la quantité exacte (10 à 2 000 ml). La barre se remplit en animation ; « ↶ 330 ml » retire le dernier ajout. La fenêtre Eau ouverte par la bouteille (Focus, plein écran, séance guidée) garde le grand bloc.
+- Repas (si Nutrition active) : protéines du jour (barre orange, verte une fois l'objectif atteint), les repas passés en onglets (✓ s'ils sont notés), le repas du moment sélectionné. 5 aliments habituels en un tap : d'abord ceux que tu notes le plus souvent à ce repas (3 dernières semaines), puis tes favoris. Re-toucher un aliment ajouté le retire. « Autre » ouvre la nutrition sur ce repas.
+- La bande « moment » du haut ne recouvre plus la fenêtre : elle attend qu'on la ferme.
+- La séance de sport n'y est plus (pas pertinente au retour) et ne déclenche plus la fenêtre.
 - Pas le 1er jour, pas pendant l'initiation, pas si une autre fenêtre est ouverte. Désactivable : Réglages → Gameplay → « Le point au retour ».
 - L'heure de dernière visite est gardée sur l'appareil (`localStorage 'zk-seen'`).
 
@@ -58,7 +164,7 @@ Remplace le zip du 08/12 (il contient aussi ses changements). `APP_VERSION = '20
 **Comment vérifier**
 1. Jour avec des priorités « 1 par moment » : un seul ✎, ⏱ sur chaque priorité pas faite, « à rattraper » sur les moments passés ; la Prochaine quête ne répète pas la priorité.
 2. Toucher le nom d'une priorité → fenêtre de modification. ⏱ → onglet Focus, quête liée (comme dans Quêtes).
-3. Ouvrir l'app le matin, revenir 4 h plus tard → « Te revoilà ». +500 ml met la barre à jour ; cocher une routine la valide.
+3. Ouvrir l'app le matin, revenir 4 h plus tard → « Te revoilà » : tout tient sans défiler. Cocher une routine : le rond passe au vert avec l'animation et « +XP ». Eau : « +330 » → +330 ml tout de suite ; taper 175 dans « ml » puis le bouton bleu → +175 ml ; « ↶ » retire le dernier. Repas : toucher un aliment → vert, protéines qui montent ; le re-toucher → retiré. « Passer » devient « C'est noté ✓ » après la 1re action, et ferme.
 4. Changer de moment (12 h, 18 h) puis rouvrir l'app → la bande en haut, une seule fois.
 5. Réglages → Gameplay : « Vibrations » et « Le point au retour ».
 6. Android, app installée : appui long sur l'icône → 4 raccourcis.
@@ -66,6 +172,20 @@ Remplace le zip du 08/12 (il contient aussi ses changements). `APP_VERSION = '20
 8. Nouveau compte (bêta), « examens » + « sport », les 2 objectifs en « Plus tard » : la carte dit « Maintenant : fais ta première action. Ensuite : tes 2 objectifs à compléter… » ; pas de carte « À préciser ». Après la 1re action : les 2 objectifs dans la carte. Toucher « 12 séances ce mois » → formulaire rempli → Ajouter → +10 XP, la ligne part.
 9. Même compte : ✕ sur l'objectif examen → la confirmation annonce « Ajoute ton premier examen » ; Retirer → la carte le demande. Faire ensuite l'examen, un pomodoro, la séance et tenir la journée → toast « INITIATION TERMINÉE +30 XP », la carte disparaît. Tant qu'il reste une quête, la carte reste, même avec les 3 onglets ouverts.
 10. Console : zéro erreur JS au chargement.
+11. Focus : lancer une session, regarder le point au bout de l'arc : plus de carré gris autour.
+12. Module Eau actif : Focus → icône bouteille → « Tu as bu combien ? » s'ouvre, choisir 250 ml → « Ajouter » → le total monte, le minuteur continue. Pareil en plein écran, et pendant le repos d'une séance guidée.
+13. Séance guidée : 1re série faite → pendant le repos, « ↶ Revenir à la série 1 » → la série est à refaire avec les mêmes chiffres. Aller jusqu'à l'écran de fin → « ↶ Revenir à la série 2 · nom » marche aussi.
+14. Absence : impossible à tester en moins de 2 jours sur téléphone. Testé en simulation sur 3 semaines (serveur simulé) : 10/12 et 11/12 rappels normaux ; 12/12 rappels normaux + « Hier n'a pas compté… » ; 13/12 rappels normaux ; 14/12 « 4 jours sans toi… » seul ; 17/12 « Une semaine… » ; 24/12 « Dernier rappel… » ; puis plus rien jusqu'au 31/12. Deux appareils du même code, PC ouvert la veille : rappels normaux, pas de message d'absence.
+15. Après la mise en ligne : Netlify → Functions → send-reminders → les logs ne doivent montrer aucune erreur.
+16. Focus : lancer une session de 25 min ; après environ 6 min, le point est vers 3 h (à droite), pas vers 9 h. Pareil en plein écran.
+17. Focus au repos : « Options » n'affiche plus « strict », et le bouton Focus strict a disparu.
+18. Bilan « Ta semaine » (le lundi, ou le bouton « Voir mon récap de la semaine ») avec au moins une séance la semaine passée : le bloc « MUSCLES TRAVAILLÉS » montre le corps. Le toucher → la fenêtre Muscles avec le podium. « Détail par muscle » → les chiffres. « ‹ Bilan » → retour. Sur iPhone, vérifier que le corps s'affiche bien en couleur.
+19. Séance de sport → « + Ajouter un exercice » : le panneau s'ouvre, le clavier ne s'ouvre pas. Tes exercices habituels sont listés avec leur dernière perf. Toucher l'un d'eux : il est ajouté avec ta meilleure perf, la liste se met à jour (« Souvent avec … »).
+20. Taper « tracion » → Tractions. Taper « dc » → Développé couché. Taper « crunch » → Crunch à la poulie (ou ton propre nom) dans la liste.
+21. Toucher « Abdos » dans la ligne de muscles → tes exercices d'abdos puis les autres. Taper « crunch » en gardant Abdos → la recherche reste filtrée.
+22. Taper un nom inconnu (« Machine pec Technogym ») → « Créer », choisir Pectoraux (1 tap) et Triceps (2 taps), toucher « Créer » : l'exercice est ajouté. Après la séance, il apparaît dans « Muscles de la semaine ».
+23. Sur PC : onglet Focus → les blocs ont la même largeur que dans Jour ou Quêtes ; le cadran est centré, Démarrer n'est pas étiré sur toute la largeur. Sur téléphone, Focus est identique à avant.
+24. Sur PC : Agenda → « Mon mois » : cases plus larges que hautes, le mois entier visible sans défiler. Sur téléphone : cases carrées, comme avant.
 
 ## 08/12 — Priorités par moment, barres qui se remplissent, moment « Journée tenue » — index.html
 Remplace le zip du 07/12 (il contient aussi ses corrections).
