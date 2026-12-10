@@ -1,5 +1,25 @@
 # ZENKAI — build 78 (mise en ligne du 14/10/2026)
 
+## 10/12 (2) — Focus : plus de choix de compétence, minuteur simple retravaillé — index.html
+
+**XP du Pomodoro** (`pomoFocusSkill`, `pomoTargetSkill`)
+- Plus de choix de compétence dans Focus : la rangée « Focus · Force · Apprentissage… » et la ligne « Compétence » des réglages ⚙ sont retirées.
+- Une session donne toujours de l'XP à Focus, et en plus à la compétence de ce qui est lié : la quête liée, sinon le livre en cours, l'examen choisi, ou l'objectif d'une plage de l'Agenda lancée avec ▶.
+- La quête liée ne change pas (on la choisit toujours en tapant son nom dans « Cette session, je vais… »).
+- En-tête : « XP VERS : Focus » seul, ou « Focus + Force » quand une quête de Force est liée.
+- La pénalité « objectif pomodoro raté » tombe sur Focus.
+
+**Minuteur sans cadran** (Réglages ⚙ > « Cadran autour du minuteur » coupé)
+- Pastille d'état « ● SESSION DE FOCUS » (violet) ou « ● PAUSE » (vert) ; le point clignote quand ça tourne.
+- Chiffres plus grands et plus nets, barre de progression fine en dessous, « sur 25:00 ».
+- Boutons sur une seule ligne : ⧉, ⛶, 💧 et ⚙ deviennent des carrés de même taille. Sur téléphone, PAUSE · ARRÊTER · ⛶ · 💧 · ⚙ tiennent sur une ligne.
+- Le cadran (option activée) et le plein écran ne changent pas.
+
+**À vérifier**
+1. Focus, cadran coupé : lancer une session → le point clignote, la barre avance, les boutons sont sur une ligne (PC et téléphone).
+2. Taper le nom d'une quête dans « Cette session, je vais… » → l'en-tête affiche « Focus + » la compétence de la quête ; à la fin, les deux compétences gagnent l'XP.
+3. Sans quête liée : seule Focus gagne l'XP. ⚙ du Focus : plus de ligne « Compétence ».
+
 ## 10/12 — Prière en 1 toucher, blocus : matières du jour et échange de jours, mini-timer Focus sur PC — index.html
 
 **Prière en 1 toucher** (`prTap`)

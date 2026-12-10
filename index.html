@@ -3587,6 +3587,24 @@ body.zm2 #app > .panel > .today-card:has(.nu-hero){margin:12px 0 0;}
 body.zm2 .today-card .zp-row{background:rgba(0,0,0,.18) !important;}
 
 @media (prefers-reduced-motion: reduce){ body.zm2 #app .panel.head::after, .zd.run .zd-head{animation:none !important;} }
+/* 10/12 : minuteur simple (sans cadran) : pastille d'état, chiffres nets, barre de progression, boutons sur une ligne */
+.zt{display:flex; flex-direction:column; align-items:center; gap:10px; margin:16px auto 18px; max-width:440px;}
+body .zt .pomo-mode{margin:0; display:inline-flex; align-items:center; gap:8px; padding:5px 13px; border-radius:999px; font-size:11px; letter-spacing:3px; font-weight:800; color:#c4b5fd; background:rgba(167,139,250,.10); border:1px solid rgba(167,139,250,.28);}
+body .zt .pomo-mode::before{content:''; width:7px; height:7px; border-radius:50%; background:currentColor; opacity:.55;}
+body .zt.run .pomo-mode::before{opacity:1; box-shadow:0 0 8px currentColor; animation:ztBlink 1.6s ease-in-out infinite;}
+body .zt .pomo-mode.break{color:#6ee7b7; background:rgba(52,211,153,.10); border-color:rgba(52,211,153,.30);}
+@keyframes ztBlink{50%{opacity:.35;}}
+body .zt .pomo-timer{margin:0; font-family:var(--font-body); font-weight:600; font-size:clamp(68px, 19vw, 96px); letter-spacing:-1px; line-height:1; font-variant-numeric:tabular-nums; color:#fff; background:linear-gradient(180deg, #fff 40%, #cbbcff); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; text-shadow:none; filter:drop-shadow(0 6px 22px rgba(139,92,246,.40));}
+body .zt.is-break .pomo-timer{background:linear-gradient(180deg, #fff 40%, #a7f3d0); -webkit-background-clip:text; background-clip:text; filter:drop-shadow(0 6px 22px rgba(52,211,153,.35));}
+.zt-bar{width:min(300px, 78%); height:6px; border-radius:99px; background:rgba(255,255,255,.07); overflow:hidden; margin-top:4px;}
+.zt-bar i{display:block; height:100%; border-radius:inherit; background:linear-gradient(90deg, #7c3aed, #a78bfa); transition:width .9s linear;}
+.zt.is-break .zt-bar i{background:linear-gradient(90deg, #10b981, #6ee7b7);}
+.zt-sub{font-size:12px; color:var(--text-faint); font-variant-numeric:tabular-nums; letter-spacing:.5px;}
+.pomo-panel:not(.pomo-full) .pomo-controls{max-width:620px; flex-wrap:wrap; align-items:center;}
+.pomo-controls .btn.zt-ic{min-width:44px; width:44px; height:44px; padding:0; display:inline-flex; align-items:center; justify-content:center; border-radius:12px; flex:none;}
+@media (prefers-reduced-motion: reduce){ body .zt.run .pomo-mode::before{animation:none;} .zt-bar i{transition:none;} }
+@media (max-width:480px){ .pomo-panel:not(.pomo-full) .pomo-controls{gap:6px;} .pomo-panel:not(.pomo-full) .pomo-controls .btn:not(.zt-ic){padding-left:12px; padding-right:12px;} .pomo-controls .btn.zt-ic{min-width:40px; width:40px; height:42px;} }
+
 
 /* ==================== 28/11 : ERGONOMIE MONARQUE ==================== */
 /* Score de productivité (carte de Jour + 7 jours dans Stats) */
@@ -4176,7 +4194,7 @@ function checkDayRollover(){
       }
       if(!isReturn && !prevPaused && STATE.settings.penaltiesEnabled && modOn('focus') && STATE.settings.pomoPenaltyEnabled && pomoDatePrev === STATE.todayStats.date && pomoCompletedPrev < pomoGoalPrev){
         const penalty = Math.max(5, Math.round(pomoSessionXP()*PENALTY_RATE));
-        xpPenalty(STATE.pomo.skill, penalty);
+        xpPenalty(pomoFocusSkill(), penalty);
         histEntry.xpGained -= penalty;
         notifyIfEnabled('PÉNALITÉ // ZENKAI', `-${penalty} XP — Objectif pomodoro raté (${pomoCompletedPrev}/${pomoGoalPrev})`, 'hunter-log-penalty-pomo');
       }
@@ -7387,10 +7405,20 @@ const ZK_BOTTLE = '<svg class="zk-bottle" viewBox="0 0 24 24" aria-hidden="true"
 function zkWaterBtn(cls){ if(!modOn('water') || !STATE.water || !STATE.water.goalMl) return '';
   return `<button type="button" class="${cls} zk-wbtn" onclick="zkWaterOpen()" title="Hydratation" aria-label="Hydratation : noter de l'eau">${ZK_BOTTLE}</button>`; }
 function zkWaterOpen(){ modalWaterQuick(); document.getElementById('overlay').classList.add('zk-over'); }   // au-dessus du plein écran et de la séance guidée
+/* 10/12 : plus de choix de compétence dans Focus. Une session donne toujours de l'XP à Focus, et en plus à la compétence
+   de ce qui est lié : la quête liée, sinon le livre en cours, l'examen choisi ou l'objectif de la plage de l'Agenda. */
+function pomoFocusSkill(){ return STATE.skills.focus ? 'focus' : Object.keys(STATE.skills)[0]; }
+function pomoTargetSkill(){
+  const t = pomoLinkedTaskId && STATE.tasks.find(x=>x.id === pomoLinkedTaskId); if(t && STATE.skills[t.skill]) return t.skill;
+  try{ if(STATE.pomo.bookId && STATE.skills[zlSkill()]) return zlSkill(); }catch(e){}
+  const ex = STATE.pomo.examId && STATE.goals.find(g=>g.id === STATE.pomo.examId && g.exam && !g.done); if(ex && STATE.skills[ex.skill]) return ex.skill;
+  const c = STATE.pomo.ctxSk; if(c && STATE.skills[c.k] && c.intent === pomoIntent) return c.k;   // objectif d'une plage de l'Agenda, tant que l'intention n'a pas changé
+  return pomoFocusSkill();
+}
 function pomoCompleteWork(endedAt){
   const linkedTask = pomoLinkedTaskId ? STATE.tasks.find(x=>x.id===pomoLinkedTaskId) : null;
   if(!linkedTask) zlSessionDone();   // 16/11 : session de lecture comptée sur le livre
-  const targetSkill = linkedTask ? linkedTask.skill : STATE.pomo.skill;
+  const targetSkill = pomoTargetSkill();
   const c = STATE.pomo.combo || (STATE.pomo.combo = {count:0, lastAt:0});
   const gapMax = (STATE.pomo.workMin + Math.max(STATE.pomo.breakMin, STATE.pomo.longBreakMin||15) + 15) * 60000;
   c.count = (c.lastAt && endedAt - c.lastAt <= gapMax) ? c.count + 1 : 1;
@@ -7806,6 +7834,8 @@ function renderPomo(){
     ring.style.strokeDashoffset = (-C * (1 - frac)).toFixed(1);   // 09/12 : sens horaire, le temps restant part du point jusqu'à midi const cur = document.getElementById('pfCur'); if(cur) cur.style.width = ((1 - frac) * 100).toFixed(1) + '%';
     const hd = document.getElementById('zdHead'); if(hd){ const a = (1 - frac) * 2 * Math.PI; hd.setAttribute('cx', (140 + ZD_R * Math.sin(a)).toFixed(1)); hd.setAttribute('cy', (140 - ZD_R * Math.cos(a)).toFixed(1)); }
     const zd = document.querySelector('.zd'); if(zd){ zd.classList.toggle('run', !!pomoRunning); zd.classList.toggle('is-break', pomoMode === 'break'); } }
+  { const zb = document.getElementById('ztBar'); if(zb){ const fl = (pomoMode === 'work' ? STATE.pomo.workMin : pomoBreakNow()) * 60; zb.style.width = (Math.max(0, Math.min(1, 1 - pomoRemaining / fl)) * 100).toFixed(1) + '%';
+    const zs = document.getElementById('ztSub'); if(zs) zs.textContent = 'sur ' + fmtTime(fl); const bx = document.getElementById('ztBox'); if(bx){ bx.classList.toggle('is-break', pomoMode === 'break'); bx.classList.toggle('run', !!pomoRunning); } } }
   const mode = document.getElementById('pomoMode');
   mode.textContent = pomoMode==='work' ? 'SESSION DE FOCUS' : 'PAUSE';
   mode.className = 'pomo-mode' + (pomoMode==='break' ? ' break' : '');
@@ -14810,7 +14840,6 @@ function modalPomoSettings(){
     <div class="field-row"><label>Pause (min)</label><input type="number" id="mBreak" value="${STATE.pomo.breakMin}" min="1" max="30"></div>
     <div class="field-row"><label>Sessions par cycle</label><input type="number" id="mCycle" value="${pomoCycleLen()}" min="1" max="8"></div>
     <div class="field-row"><label>Grande pause (min)</label><input type="number" id="mLong" value="${STATE.pomo.longBreakMin || 15}" min="1" max="45"></div>
-    <div class="field-row"><label>Compétence</label><select id="mSkill">${skillOptions(STATE.pomo.skill)}</select></div>
     <div class="field-row"><label>XP/session</label><span id="mXpPreview" style="font-family:var(--font-mono); font-size:12px; color:var(--cyan);">${pomoSessionXP()} XP (fixe)</span></div>
     <div class="field-row"><label>Objectif/jour</label><input type="number" id="mGoal" value="${STATE.pomo.dailyGoal}" min="1" max="20"></div>
     <p style="font-family:var(--font-mono); font-size:9.5px; color:var(--text-faint); line-height:1.5; margin:2px 0 10px;">
@@ -14854,7 +14883,6 @@ function togglePomoPenaltyPref(){
 function submitPomoSettings(){
   const newWork = Math.min(POMO_MAX_WORK, Math.max(POMO_MIN_WORK, parseInt(document.getElementById('mWork').value)||25));
   STATE.pomo.breakMin = Math.min(30, Math.max(1, parseInt(document.getElementById('mBreak').value)||5));
-  STATE.pomo.skill = document.getElementById('mSkill').value;
   STATE.pomo.dailyGoal = Math.max(1, parseInt(document.getElementById('mGoal').value)||4);
   STATE.pomo.cycleLen = Math.min(8, Math.max(1, parseInt(document.getElementById('mCycle').value)||4));
   STATE.pomo.longBreakMin = Math.min(45, Math.max(1, parseInt(document.getElementById('mLong').value)||15));
@@ -16046,7 +16074,7 @@ function tabStats(hRank, cfg, nextRankLabel, nextRankLevel){
 function zkSkillFeeds(k){   // ce qui donne de l'XP à cette compétence, d'après les réglages réels
   const out = [];
   if(modOn('sport') && STATE.workouts.skill === k) out.push('séances de sport');
-  if(modOn('focus') && (STATE.pomo.skill === k || k === 'focus')) out.push('sessions de focus');   // 30/11 : toutes les sessions nourrissent Focus
+  if(modOn('focus') && k === pomoFocusSkill()) out.push('sessions de focus');   // 10/12 : + la compétence de la quête liée   // 30/11 : toutes les sessions nourrissent Focus
   try{ if(modOn('lecture') && zlSkill() === k) out.push('lecture'); }catch(e){}
   if(modOn('nutrition') && STATE.nutri && STATE.nutri.skill === k) out.push('repas notés');
   if(modOn('water') && STATE.water && STATE.water.skill === k) out.push('hydratation');   // 28/11 : l'eau donne de l'XP (25/50/75/100 %) mais n'était pas affichée
@@ -16472,7 +16500,7 @@ function schedStartPomo(id){
   const b = schedBlocks().find(x=>x.id===id), link = b && schedLinkObj(b); if(!link) return;
   if(link.kind === 'task') return startPomoForTask(link.obj.id);
   pomoLinkedTaskId = null; pomoIntent = ('🎯 ' + link.obj.name).slice(0, 80);
-  if(STATE.skills[link.obj.skill]) STATE.pomo.skill = link.obj.skill;   // l'XP du focus va à la compétence de l'objectif
+  if(STATE.skills[link.obj.skill]) STATE.pomo.ctxSk = {k: link.obj.skill, intent: pomoIntent};   // l'XP du focus va aussi à la compétence de l'objectif
   pomoPersist(); switchTab('pomodoro'); window.scrollTo(0, 0);
 }
 function schedCopyDay(){
@@ -17138,7 +17166,7 @@ function tabPomodoro(){
     </div>` : '';
   if(pomoFocusMode){   // 21/10 : plein écran dans le style des écrans guidés ; l'onglet normal ne change pas
     const full = (pomoMode==='work' ? STATE.pomo.workMin : pomoBreakNow()) * 60, C = 2*Math.PI*118, cy = pomoCyclePos(), done = cy.done, goal = cy.L;   // 22/10 : segments = sessions du cycle en cours
-    const frac = Math.max(0, Math.min(1, pomoRemaining / full)), sk = STATE.skills[linked ? linked.skill : STATE.pomo.skill];
+    const frac = Math.max(0, Math.min(1, pomoRemaining / full)), sk = STATE.skills[pomoTargetSkill()];
     const title = linked ? linked.name : (pomoIntent || (pomoMode==='work' ? 'Concentration' : 'Respire, bois un verre'));
     const ts = STATE.todayStats || {}, heldSoon = !ts.dayHeld && pomoMode==='work' && dayActions() + 1 >= dayHeldMin();
     return `<div class="panel full pomo-panel pomo-full pomo-fs2 ${pomoMode==='break' ? 'is-break' : ''}">
@@ -17163,7 +17191,7 @@ function tabPomodoro(){
       <div class="c-tl"></div><div class="c-br"></div>
       <div class="eyebrow pomo-hide-fs">ENTRAÎNEMENT</div>
       <h2 class="pomo-hide-fs">Pomodoro ${zkHelp(5)}</h2>
-      <div class="sub pomo-hide-fs">XP VERS : <span style="color:var(--cyan)">${escapeHtml(STATE.skills[linked ? linked.skill : STATE.pomo.skill]?.name || '—')}</span>${(linked ? linked.skill : STATE.pomo.skill) !== 'focus' && STATE.skills.focus ? ' + Focus' : ''} · ${pomoSessionXP()} XP / SESSION</div>
+      <div class="sub pomo-hide-fs">XP VERS : <span style="color:var(--cyan)">${escapeHtml(STATE.skills[pomoFocusSkill()]?.name || '—')}</span>${pomoTargetSkill() !== pomoFocusSkill() ? ` + <span style="color:var(--cyan)">${escapeHtml(STATE.skills[pomoTargetSkill()].name)}</span>` : ''} · ${pomoSessionXP()} XP / SESSION</div>
       ${linked ? `<div class="pomo-quest pomo-hide-fs">
           <div class="pq-top"><span class="pq-label">QUÊTE EN COURS</span>
             <button class="pq-x" title="Détacher la quête" aria-label="Détacher la quête" onclick="unlinkPomoTask()">✕</button></div>
@@ -17171,8 +17199,10 @@ function tabPomodoro(){
           <div class="pq-meta"><span class="pq-chip">${escapeHtml(STATE.skills[linked.skill]?.name || '')}</span>${linked.focusMinutes ? `<span>⏱ ${fmtHoursMin(linked.focusMinutes)} déjà faites</span>` : '<span>1re session sur cette quête</span>'}</div>
         </div>` : ''}
       ${zaRevealHtml()}${zaFocusHtml(false)}${currentTab === 'pomodoro' ? zlAskHtml() : ''}
-      ${zkDialOn() ? zkDialHtml() : `<div class="pomo-mode" id="pomoMode">SESSION DE FOCUS</div>
-      <div class="pomo-timer" id="pomoTimer">00:00</div>`}
+      ${zkDialOn() ? zkDialHtml() : (()=>{ const fl = (pomoMode === 'work' ? STATE.pomo.workMin : pomoBreakNow()) * 60, el = Math.max(0, Math.min(1, 1 - pomoRemaining / fl));   // 10/12 : minuteur simple retravaillé
+        return `<div class="zt${pomoMode === 'break' ? ' is-break' : ''}${pomoRunning ? ' run' : ''}" id="ztBox"><div class="pomo-mode${pomoMode === 'break' ? ' break' : ''}" id="pomoMode">${pomoMode === 'work' ? 'SESSION DE FOCUS' : 'PAUSE'}</div>
+        <div class="pomo-timer" id="pomoTimer">${fmtTime(pomoRemaining)}</div>
+        <div class="zt-bar" aria-hidden="true"><i id="ztBar" style="width:${(el * 100).toFixed(1)}%"></i></div><div class="zt-sub" id="ztSub">sur ${fmtTime(fl)}</div></div>`; })()}
       ${intentBlock}
       <div class="pomo-combo ${comboOn ? 'on' : ''}" id="pomoCombo">${comboOn
         ? `COMBO ×${combo} · prochaine session XP ×${nextMult.toFixed(1).replace('.', ',')}`
@@ -17181,13 +17211,12 @@ function tabPomodoro(){
         <button class="btn" id="pomoToggleBtn" onclick="pomoToggle()">DÉMARRER</button>
         ${zmMode() && pomoMode === 'break' ? `<button class="btn ghost" onclick="zmSkipBreak()">⏭ Passer la pause</button>` : ''}
         <button class="btn ghost" onclick="pomoReset()">ARRÊTER</button>
-        ${zpipOk() ? `<button class="btn ghost pomo-hide-fs" onclick="zpipOpen()" title="Mini-timer : reste visible par-dessus tes autres fenêtres" aria-label="Mini-timer">⧉</button>` : ''}
-        <button class="btn ghost" onclick="togglePomoFocusMode()" title="${pomoFocusMode ? 'Quitter le plein écran' : 'Plein écran'}" aria-label="${pomoFocusMode ? 'Quitter le plein écran' : 'Plein écran'}">${pomoFocusMode ? '✕' : '⛶'}</button>
-        ${zkWaterBtn('btn ghost')}
-        <button class="btn ghost pomo-hide-fs" onclick="modalPomoSettings()" aria-label="Réglages du pomodoro">⚙</button>
+        ${zpipOk() ? `<button class="btn ghost zt-ic pomo-hide-fs" onclick="zpipOpen()" title="Mini-timer : reste visible par-dessus tes autres fenêtres" aria-label="Mini-timer">⧉</button>` : ''}
+        <button class="btn ghost zt-ic" onclick="togglePomoFocusMode()" title="${pomoFocusMode ? 'Quitter le plein écran' : 'Plein écran'}" aria-label="${pomoFocusMode ? 'Quitter le plein écran' : 'Plein écran'}">${pomoFocusMode ? '✕' : '⛶'}</button>
+        ${zkWaterBtn('btn ghost zt-ic')}
+        <button class="btn ghost zt-ic pomo-hide-fs" onclick="modalPomoSettings()" aria-label="Réglages du pomodoro">⚙</button>
       </div>
-      ${zkFocusIdle() ? `<button type="button" class="btn ghost wide zk-optb pomo-hide-fs" aria-expanded="${zkFocusOpt}" onclick="zkFocusOpt = !zkFocusOpt; render()"><span>⚙ Options</span><em>${escapeHtml(STATE.skills[linked ? linked.skill : STATE.pomo.skill]?.name || '')} · ${STATE.pomo.workMin} min ${zkFocusOpt ? '▴' : '▾'}</em></button>` : ''}
-      ${!pomoRunning && !linked && zkBeta() ? `<div class="zw-skpick pomo-hide-fs zk-opt" aria-label="Ce focus compte pour">${Object.keys(STATE.skills).map(k=>`<button type="button" class="${k===STATE.pomo.skill ? 'on' : ''}" onclick="zwSkillPick('${k}')">${escapeHtml(STATE.skills[k].name)}</button>`).join('')}</div>` : ''}
+      ${zkFocusIdle() ? `<button type="button" class="btn ghost wide zk-optb pomo-hide-fs" aria-expanded="${zkFocusOpt}" onclick="zkFocusOpt = !zkFocusOpt; render()"><span>⚙ Options</span><em>${STATE.pomo.workMin} min ${zkFocusOpt ? '▴' : '▾'}</em></button>` : ''}
       ${!zkBeta() ? '' : `<div class="pomo-hide-fs zk-opt" style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">${!pomoRunning ? `<button type="button" class="zw-strict" onclick="zwBreathe()">🫁 Reset 2 min</button>` : ''}</div>`}
       ${review}
       <div class="pomo-count" id="pomoCount"></div>
